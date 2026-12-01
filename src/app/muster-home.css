@@ -2443,3 +2443,50 @@
     display: none;
   }
 }
+
+/* ---------------- Backed by (grant programs) ---------------- */
+.mh-backers {
+  padding: 40px 0 8px;
+  text-align: center;
+}
+.mh-backers ul {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px 48px;
+}
+.mh-backers img {
+  display: block;
+  width: 220px;
+  height: auto;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+.mh-backers a:hover img,
+.mh-backers a:focus-visible img {
+  opacity: 1;
+}
+@media (max-width: 600px) {
+  .mh-backers img {
+    width: 180px;
+  }
+}
+.mh-backer-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-interface, system-ui, sans-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1c1424;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+.mh-backers a:hover .mh-backer-text {
+  opacity: 1;
+}
