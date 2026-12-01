@@ -6,7 +6,6 @@ import ProductTabs from "@/components/marketing/muster-home/ProductTabs";
 import ProductTour from "@/components/marketing/muster-home/ProductTour";
 import Connectors from "@/components/marketing/muster-home/Connectors";
 import Faq from "@/components/marketing/muster-home/Faq";
-import Backers from "@/components/marketing/muster-home/Backers";
 import SignalBento from "@/components/marketing/SignalBento";
 import "./signal-surfaces.css";
 import "./muster-home.css";
@@ -23,7 +22,6 @@ export default function Home() {
   return (
     <div className="mh">
       <Hero />
-      <Backers />
 
       <section className="mh-section" id="product" aria-labelledby="product-title">
         <div className="mh-wrap">

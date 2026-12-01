@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import SoftAurora from "./SoftAurora";
+import Backers from "./Backers";
 import { BOOK_DEMO_LINK } from "@/lib/booking";
 
 /**
@@ -77,6 +78,7 @@ export default function Hero() {
           clickPulse={false}
           opacity={0.9}
         />
+        <Backers />
         <p className="mh-eyebrow mh-eyebrow-dark">
           <span className="mh-live" /> AI customer success manager
         </p>
