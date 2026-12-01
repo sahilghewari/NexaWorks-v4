@@ -11,40 +11,38 @@ const BACKERS: Backer[] = [
   {
     name: "ElevenLabs Grants",
     href: "https://elevenlabs.io/startup-grants",
-    src: "https://eleven-public-cdn.elevenlabs.io/payloadcms/pwsc4vchsqt-ElevenLabsGrants.webp",
+    // The white version ElevenLabs supplies for dark backgrounds.
+    src: "https://eleven-public-cdn.elevenlabs.io/payloadcms/cy7rxce8uki-IIElevenLabsGrants%201.webp",
     alt: "ElevenLabs Grants",
   },
   { name: "Claude for Startups", href: "https://claude.com/programs/startups", mark: CLAUDE_PATH, color: "#D97757" },
 ];
 
+/** A compact "Backed by" row for the top of the dark hero. */
 export default function Backers() {
   return (
-    <section className="mh-backers" aria-labelledby="backers-title">
-      <div className="mh-wrap">
-        <p className="mh-eyebrow" id="backers-title">
-          Backed by
-        </p>
-        <ul>
-          {BACKERS.map((b) => (
-            <li key={b.name}>
-              <a href={b.href} target="_blank" rel="noopener noreferrer">
-                {b.src ? (
-                  <img src={b.src} alt={b.alt} width={220} height={44} loading="lazy" />
-                ) : (
-                  <span className="mh-backer-text">
-                    {b.mark && (
-                      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-                        <path d={b.mark} fill={b.color} />
-                      </svg>
-                    )}
-                    {b.name}
-                  </span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <div className="mh-backers">
+      <span className="mh-backers-label">Backed by</span>
+      <ul>
+        {BACKERS.map((b) => (
+          <li key={b.name}>
+            <a href={b.href} target="_blank" rel="noopener noreferrer">
+              {b.src ? (
+                <img src={b.src} alt={b.alt} width={150} height={13} />
+              ) : (
+                <span className="mh-backer-text">
+                  {b.mark && (
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path d={b.mark} fill={b.color} />
+                    </svg>
+                  )}
+                  {b.name}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
