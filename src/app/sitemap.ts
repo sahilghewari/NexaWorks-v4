@@ -111,6 +111,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: 'https://nexaworks.tech/blog/your-csm-has-80-accounts',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://mustercs.com/blog/your-csm-has-80-accounts',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: 'https://nexaworks.tech/guides/customer-health-score',
       lastModified: new Date(),
       changeFrequency: 'monthly',
