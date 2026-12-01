@@ -1,5 +1,21 @@
 export const blogPosts = [
   {
+    slug: 'your-csm-has-80-accounts',
+    title: 'Your CSM Has 80 Accounts. Which 10 Need Them Today?',
+    excerpt: 'Why Customer Success is becoming less about monitoring dashboards and more about prioritising the right actions — and how Muster AI helps CSMs focus on the accounts that need attention today.',
+    date: 'December 1, 2026',
+    category: 'Customer Success',
+    content: `
+      <p style="margin-bottom: 24px;">Imagine starting your day as a Customer Success Manager (CSM) with 80 accounts to manage. Some customers are actively using your product, some have upcoming renewals, while others may be showing early signs of churn. With so much information to monitor, one question becomes important: which accounts need attention today?</p>
+      <h2 class="heading-lg" style="margin: 48px 0 24px;">The Challenge of Managing Multiple Accounts</h2>
+      <p style="margin-bottom: 24px;">Dashboards help CSMs understand what's happening across their accounts. But knowing what's happening and knowing what to do next are two different things. A dashboard might highlight declining customer activity, but the CSM still needs to investigate the issue and decide on the next step. The real need is not more data. It's better prioritisation.</p>
+      <h2 class="heading-lg" style="margin: 48px 0 24px;">From Insights to Action</h2>
+      <p style="margin-bottom: 24px;">Imagine beginning your day with a clear view of the accounts that need attention first. Whether it's a potential churn risk, an upcoming renewal or a customer engagement issue, identifying these signals early can help CSMs focus their time where it matters most. This is where AI can help. Muster AI aims to help Customer Success teams identify important customer signals, highlight potential risks and opportunities, and prepare relevant drafts and recommendations for CSMs to review and approve. The goal is simple: help CSMs spend less time figuring out what needs attention and more time taking meaningful action.</p>
+      <h2 class="heading-lg" style="margin: 48px 0 24px;">The Bigger Picture</h2>
+      <p style="margin-bottom: 24px;">Customer Success isn't about giving equal attention to every account every day. It's about understanding customer needs and knowing where attention matters most. So, if your CSM has 80 accounts, the question isn't how to monitor all 80. It's which 10 need attention today, and what should happen next?</p>
+    `
+  },
+  {
     slug: 'death-of-legacy-ocr-agentic-pipelines',
     title: 'The Death of Legacy OCR: Why Agentic Pipelines Won in 2026',
     excerpt: 'Traditional template-based OCR systems have entirely collapsed under the weight of unstructured enterprise data. Here is how visual-language models (VLMs) replaced them.',
