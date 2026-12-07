@@ -157,21 +157,21 @@ export default function SignalStackAudit() {
         >
           <h3 className="text-2xl mb-4 text-white">Want these signals watched every morning?</h3>
           <p className="mb-8" style={{ color: 'var(--nw-dark-soft)' }}>
-            Signal Seat applies this same signal logic to your live accounts every
+            Muster applies this same signal logic to your live accounts every
             working day: a daily 8am Risk Brief in Slack or email, a weekly Renewal
-            Radar, and drafts your CSMs approve. $50 per CSM per month — and the
+            Radar, and drafts your CSMs approve. Plans start at $100 a month, and the
             first 14 days are free, with no card.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href="/signal-seat"
+              href="/pricing"
               className="inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-medium text-white"
               style={{ backgroundColor: 'var(--nw-accent)' }}
             >
-              See Signal Seat <ArrowRight size={18} className="ml-2" />
+              See pricing <ArrowRight size={18} className="ml-2" />
             </Link>
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-medium text-white"
               style={{ border: '1px solid var(--nw-line-dark)' }}
             >

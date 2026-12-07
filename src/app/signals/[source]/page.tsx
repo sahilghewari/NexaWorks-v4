@@ -186,7 +186,7 @@ export default async function SignalSourcePage({
 
           <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "var(--nw-ink)", color: "white" }}
             >

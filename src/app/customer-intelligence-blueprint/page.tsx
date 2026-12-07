@@ -1,7 +1,7 @@
 import { permanentRedirect } from "next/navigation";
 
 // The Intelligence Blueprint is no longer sold as a front-door engagement.
-// Signal Seat proves itself live in a 14-day free trial instead.
+// Muster pricing (14-day free trial).
 export default function BlueprintPage() {
-  permanentRedirect("/signal-seat");
+  permanentRedirect("/pricing");
 }

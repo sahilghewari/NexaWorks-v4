@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "Can we try it before committing?",
-    a: "Signal Seat is the fastest way to see the output format: each CSM's top 5 at-risk accounts in a daily 8am brief, with the signals behind each one. The first 14 days are free. The meeting brief is the same intelligence, per account, whenever you need it.",
+    a: "Muster is the fastest way to see the output format: each CSM's top 5 at-risk accounts in a daily 8am brief, with the signals behind each one. The first 14 days are free. The meeting brief is the same intelligence, per account, whenever you need it.",
   },
 ];
 
@@ -78,7 +78,7 @@ export default function MeetingPrepPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 pb-4">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
@@ -179,7 +179,7 @@ export default function MeetingPrepPage() {
           </div>
           <div className="mt-12">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >

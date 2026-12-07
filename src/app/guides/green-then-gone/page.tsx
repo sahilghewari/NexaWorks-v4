@@ -129,7 +129,7 @@ export default function GreenThenGonePage() {
           </div>
           <div className="mt-12">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >

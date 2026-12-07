@@ -55,7 +55,6 @@ export const metadata: Metadata = {
     "customer success signals",
     "renewal risk alerts",
     "daily risk brief for CSMs",
-    "Signal Seat",
     "B2B SaaS customer success",
   ],
   metadataBase: new URL("https://nexaworks.tech"),
@@ -120,12 +119,12 @@ export default function RootLayout({
       {
         "@type": "Service",
         "@id": "https://nexaworks.tech/#service",
-        name: "NexaWorks Signal Seat",
+        name: "Muster AI",
         provider: {
           "@id": "https://nexaworks.tech/#organization",
         },
         description:
-          "A daily churn early-warning service for B2B SaaS CS teams: an 8am Risk Brief in Slack or email with each CSM's top 5 at-risk accounts, the signals behind each one, a weekly Renewal Radar, expansion signals and ready-to-approve drafts. $50 per CSM per month.",
+          "An AI customer success manager for B2B SaaS CS teams: health scores with proof, a daily risk brief in Slack or email, renewal and expansion signals, and drafts your team approves. Starter $100 a month, Pro $625 a month, 14-day free trial.",
       },
     ],
   };

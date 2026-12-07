@@ -88,21 +88,27 @@ export default function Hero() {
         <p className="mh-hero-sub">
           Muster watches every account, explains every score and drafts the work. Your team approves.
         </p>
+        <p className="mh-hero-fit">
+          For B2B SaaS teams with 5 to 30 CSMs. Your first risk brief within 48 hours.
+        </p>
         <div className="mh-hero-ctas">
           <Link
-            {...BOOK_DEMO_LINK}
+            href="/pricing#signup"
             className="mh-btn mh-btn-light"
             onMouseEnter={() => setBoost(true)}
             onMouseLeave={() => setBoost(false)}
             onFocus={() => setBoost(true)}
             onBlur={() => setBoost(false)}
           >
-            Book a demo <ArrowUpRight size={16} />
+            Start free trial
           </Link>
-          <Link href="#tour" className="mh-btn mh-btn-outline">
-            Try the live demo
+          <Link {...BOOK_DEMO_LINK} className="mh-btn mh-btn-outline">
+            Book a 15-min call <ArrowUpRight size={16} />
           </Link>
         </div>
+        <p className="mh-hero-note">
+          14 days free, no card needed. Or <Link href="#tour">try the live demo</Link>.
+        </p>
       </div>
 
       <div className="mh-film-stage">

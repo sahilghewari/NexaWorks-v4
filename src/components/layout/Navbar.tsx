@@ -10,6 +10,7 @@ const LINKS = [
   { name: "Product", href: "/#product" },
   { name: "Live demo", href: "/#tour" },
   { name: "Integrations", href: "/#integrations" },
+  { name: "Pricing", href: "/pricing" },
   { name: "FAQ", href: "/#faq" },
 ];
 
@@ -17,7 +18,14 @@ const LINKS = [
  * Muster AI site header. On the homepage it floats over the dark hero and turns into
  * light glass once the page scrolls; everywhere else it is light from the start.
  */
-export default function Navbar({ enterprise = false }: { enterprise?: boolean }) {
+export default function Navbar({
+  enterprise = false,
+  darkPage = false,
+}: {
+  enterprise?: boolean;
+  /** The whole page is dark (e.g. /pricing): the header stays dark and turns into dark glass on scroll. */
+  darkPage?: boolean;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(!enterprise);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,12 +58,12 @@ export default function Navbar({ enterprise = false }: { enterprise?: boolean })
     };
   }, [isOpen]);
 
-  const dark = enterprise && !scrolled;
+  const dark = darkPage || (enterprise && !scrolled);
 
   return (
     <>
       <header
-        className={`mx-header ${enterprise ? "is-overlay" : ""} ${dark ? "is-dark" : "is-light"}`}
+        className={`mx-header ${enterprise ? "is-overlay" : ""} ${dark ? "is-dark" : "is-light"} ${darkPage && scrolled ? "is-dark-glass" : ""}`}
       >
         <div className="mx-header-inner">
           <Link href="/" aria-label="Muster AI home" className="mx-header-logo">

@@ -11,6 +11,9 @@ export default function MarketingChrome({
 }) {
   const pathname = usePathname();
   if (pathname === "/ai") return <>{children}</>;
+  // Pages with a dark top get the overlay header and skip the light inner-page styles.
+  const darkPage = ["/pricing", "/security", "/roi-calculator"].includes(pathname);
+  const darkTop = pathname === "/" || darkPage;
   return (
     <>
       <div className="nw-designed-site contents">
@@ -20,11 +23,11 @@ export default function MarketingChrome({
         >
           Skip to content
         </a>
-        <Navbar enterprise={pathname === "/"} />
+        <Navbar enterprise={darkTop} darkPage={darkPage} />
         <main
           id="main-content"
           tabIndex={-1}
-          className={`flex-1 ${pathname === "/" ? "" : "nw-inner"}`}
+          className={`flex-1 ${darkTop ? "" : "nw-inner"}`}
         >
           {children}
         </main>

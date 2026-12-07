@@ -1,0 +1,202 @@
+/* Muster security page. Same dark warm palette as /pricing. Scoped to .sec. */
+.sec {
+  --sec-bg: #1f1919;
+  --sec-surface: #2a2222;
+  --sec-line: rgba(244, 241, 226, 0.12);
+  --sec-text: #f4f1e2;
+  --sec-muted: rgba(244, 241, 226, 0.7);
+  --sec-violet: #5b2a7b;
+  --sec-violet-soft: #b896d6;
+  background: var(--sec-bg);
+  color: var(--sec-text);
+  font-family: var(--font-interface), Inter, system-ui, sans-serif;
+  padding: 132px 16px 96px;
+  overflow-x: clip;
+}
+.sec :is(h1, h2, h3) {
+  font-family: var(--font-interface), Inter, system-ui, sans-serif;
+  color: var(--sec-text);
+  letter-spacing: -0.02em;
+}
+.sec p {
+  color: inherit;
+}
+.sec a {
+  color: var(--sec-violet-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sec a:hover {
+  color: var(--sec-text);
+}
+.sec :is(a, [tabindex]):focus-visible {
+  outline: 2px solid var(--sec-violet-soft);
+  outline-offset: 3px;
+}
+
+.sec-hero,
+.sec-section {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.sec-hero {
+  max-width: 760px;
+  text-align: center;
+}
+.sec-eyebrow {
+  font: 500 12px/1 var(--font-technical), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sec-violet-soft) !important;
+}
+.sec-hero h1 {
+  margin-top: 18px;
+  font-size: clamp(34px, 5.6vw, 56px);
+  line-height: 1.06;
+  font-weight: 600;
+}
+.sec-sub {
+  margin-top: 18px;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.6;
+  color: var(--sec-muted) !important;
+}
+.sec-status {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  background: rgba(91, 42, 123, 0.28);
+  border: 1px solid rgba(184, 150, 214, 0.4);
+}
+
+.sec-section {
+  margin-top: 88px;
+}
+.sec-section h2 {
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.15;
+  font-weight: 600;
+  text-align: center;
+}
+.sec-lead {
+  margin: 14px auto 0;
+  max-width: 680px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sec-muted) !important;
+}
+
+.sec-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.sec-card {
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: var(--sec-surface);
+  border: 1px solid var(--sec-line);
+}
+.sec-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.sec-card ul,
+.sec-next {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+.sec-card li,
+.sec-next li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(244, 241, 226, 0.86);
+}
+.sec-card svg {
+  margin-top: 3px;
+  color: var(--sec-violet-soft);
+}
+
+.sec-table-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid var(--sec-line);
+  background: var(--sec-surface);
+}
+.sec-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.sec-table :is(th, td) {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--sec-line);
+  line-height: 1.45;
+}
+.sec-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.sec-table thead th {
+  font-weight: 600;
+  background: #332a2a;
+}
+.sec-table tbody th {
+  font-weight: 500;
+}
+
+.sec-next {
+  margin: 28px auto 0;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--sec-surface);
+  border: 1px solid var(--sec-line);
+}
+.sec-next svg {
+  margin-top: 3px;
+  color: #e0b86a;
+}
+
+.sec-contact {
+  max-width: 680px;
+  text-align: center;
+}
+.sec-contact p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sec-muted) !important;
+}
+
+@media (max-width: 960px) {
+  .sec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sec {
+    padding-top: 112px;
+  }
+  .sec-section {
+    margin-top: 64px;
+  }
+  .sec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec-card,
+  .sec-next {
+    padding: 22px 18px;
+  }
+}
