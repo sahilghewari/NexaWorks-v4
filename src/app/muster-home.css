@@ -142,8 +142,29 @@
   line-height: 1.6;
   color: rgba(246, 239, 230, 0.74);
 }
+.mh-hero-fit {
+  margin-top: 14px;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(246, 239, 230, 0.92);
+}
+.mh-hero-note {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: rgba(246, 239, 230, 0.62);
+}
+.mh-hero-note a {
+  color: rgba(246, 239, 230, 0.92);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mh-hero-note a:hover {
+  color: #fff;
+}
 .mh-hero-ctas {
-  margin-top: 34px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

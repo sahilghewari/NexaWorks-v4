@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     // poller dedupes), so a lead is never silently lost.
     const isSnapshot = source === "ai-visibility-snapshot";
     const isRiskSnapshot = source === "account-risk-snapshot";
-    const isSignalSeatTrial = source === "signal-seat-trial";
+    const isSignalSeatTrial = source === "muster-trial" || source === "signal-seat-trial";
     try {
       await transporter.sendMail({
       from: `"NexaWorks Leads" <${smtpUser}>`,
@@ -73,14 +73,14 @@ export async function POST(req: Request) {
       bcc: isRiskSnapshot || isSignalSeatTrial ? "sahilghewari6@gmail.com" : undefined,
       replyTo: email, // clicking reply will reply to the visitor
       subject: isSignalSeatTrial
-        ? `New Signal Seat Trial Request: ${name} — ${company || "no company"} (${csmSeats || "?"} CSMs)`
+        ? `New Muster AI Trial Request: ${name}, ${company || "no company"} (${csmSeats || "?"} CSMs)`
         : isRiskSnapshot
           ? `New Account Risk Snapshot Request: ${name} — ${company || "no company"}`
           : isSnapshot
             ? `New Snapshot Lead: ${name} — ${company || "no company"}`
             : `New Lead: ${name}`,
       html: `
-        <h2>New Lead Registration${isSignalSeatTrial ? " (Signal Seat Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
+        <h2>New Lead Registration${isSignalSeatTrial ? " (Muster AI Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         ${company ? `<p><strong>Company:</strong> ${company}</p>` : ""}
@@ -161,7 +161,7 @@ export async function POST(req: Request) {
       }
     }
 
-    // 1d. Confirm the Signal Seat trial request to the lead (a confirmation
+    // 1d. Confirm the Muster AI trial request to the lead (a confirmation
     // failure must not break lead capture — the founder notification above
     // already landed).
     if (isSignalSeatTrial) {
@@ -170,18 +170,18 @@ export async function POST(req: Request) {
           from: `"NexaWorks" <${smtpUser}>`,
           to: email,
           replyTo: "hello@nexaworks.tech",
-          subject: "Your Signal Seat trial request is in",
+          subject: "Your Muster AI trial request is in",
           html: `
             <p>Hi ${name},</p>
-            <p>We got your request — your 14 free days of Signal Seat for <strong>${company || "your company"}</strong> are being set up.</p>
+            <p>We got your request. Your 14 free days of Muster AI for <strong>${company || "your company"}</strong> are being set up.</p>
             <p>Here's what happens next:</p>
             <ol>
-              <li>We reply within <strong>one business day</strong> to arrange read-only access to your CRM, support, calls and product data — or a simple CSV start.</li>
-              <li>Your first 8am Risk Brief can land within <strong>48 hours</strong> of access being in place.</li>
-              <li>No card and no contract for the trial. If we do not flag at least <strong>3 genuine risks your team had not already caught</strong> in the first 14 days, month 1 is free.</li>
+              <li>We reply within <strong>one business day</strong> to arrange read-only access to your CRM, support, calls and product data, or a simple CSV start.</li>
+              <li>Your first daily risk brief can land within <strong>48 hours</strong> of access being in place.</li>
+              <li>No card and no contract for the trial.</li>
             </ol>
             <p>Nothing else to do for now. If you don't hear from us, reply to this email.</p>
-            <p>— Sahil, Co-founder @ NexaWorks</p>
+            <p>Sahil, Co-founder, NexaWorks</p>
           `,
         });
       } catch (confirmError) {
@@ -203,7 +203,7 @@ export async function POST(req: Request) {
             <p>As promised — your <strong>${a.title}</strong> is attached.</p>
             <p>${a.intro}</p>
             <p>If you want to see what this looks like built from <i>your</i> data, try
-            <a href="https://nexaworks.tech/signal-seat">Signal Seat</a> — a daily 8am Risk Brief with your
+            <a href="https://nexaworks.tech/pricing">Muster AI</a>, which sends a daily 8am risk brief with your
             top 5 at-risk accounts. 14 days free, no card.</p>
             <p>— Sahil, Co-founder @ NexaWorks</p>
           `,

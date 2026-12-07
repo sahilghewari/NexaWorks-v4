@@ -49,6 +49,12 @@
 .mx-header.is-dark {
   background: transparent;
 }
+.mx-header.is-dark-glass {
+  background: rgba(31, 25, 25, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(244, 241, 226, 0.08);
+}
 .mx-header-inner {
   max-width: 1200px;
   margin: 0 auto;

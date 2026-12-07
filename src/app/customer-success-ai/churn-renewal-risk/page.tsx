@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "Can you prove this works on our data before we pay?",
-    a: "That's what Signal Seat does every morning: each CSM's top 5 at-risk accounts, ranked, with the signals behind each one. The first 14 days are free, before any contract. If it doesn't surface risk your current process missed, don't pay us.",
+    a: "That's what Muster does every morning: each CSM's top 5 at-risk accounts, ranked, with the signals behind each one. The first 14 days are free, before any contract. If it doesn't surface risk your current process missed, don't pay us.",
   },
 ];
 
@@ -69,7 +69,7 @@ export default function ChurnRenewalRiskPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 pb-4">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
@@ -147,7 +147,7 @@ export default function ChurnRenewalRiskPage() {
           </div>
           <div className="mt-12 flex flex-col sm:flex-row gap-6">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >

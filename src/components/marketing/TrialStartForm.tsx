@@ -44,7 +44,7 @@ export default function TrialStartForm() {
           email,
           company,
           csmSeats,
-          source: "signal-seat-trial",
+          source: "muster-trial",
           dataSources: tools,
           referrer,
           submissionId,
@@ -122,7 +122,7 @@ export default function TrialStartForm() {
           <input
             type="number"
             id="trial-seats"
-            min={3}
+            min={1}
             max={500}
             step={1}
             required
@@ -132,9 +132,6 @@ export default function TrialStartForm() {
             className="w-full px-4 py-3 rounded-md border focus:outline-none focus:ring-2"
             style={inputStyle}
           />
-          <p className="mt-2 text-xs" style={{ color: "var(--nw-ink-soft)" }}>
-            Founding terms start at 3 seats.
-          </p>
         </div>
       </div>
 
@@ -178,7 +175,7 @@ export default function TrialStartForm() {
         <label className="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" required className="h-4 w-4 mt-1 accent-black" />
           <span className="text-sm" style={{ color: "var(--nw-ink-soft)" }}>
-            I agree to be contacted about starting my Signal Seat trial.
+            I agree to be contacted about starting my Muster AI trial.
           </span>
         </label>
       </div>
@@ -207,7 +204,7 @@ export default function TrialStartForm() {
       )}
       {status === "success" && (
         <p role="status" className="text-sm text-center mt-2" style={{ color: "var(--nw-ink)" }}>
-          Got it — we will reply within one business day. Once access or a CSV is in place, your first Risk Brief can land within 48 hours.
+          Got it. We will reply within one business day. Once access or a CSV is in place, your first risk brief can land within 48 hours.
         </p>
       )}
     </form>

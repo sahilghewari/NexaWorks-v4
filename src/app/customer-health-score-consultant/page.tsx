@@ -1,7 +1,7 @@
 import { permanentRedirect } from "next/navigation";
 
 // This consulting page sold the retired Blueprint / Pilot ladder. The live
-// offer is now Signal Seat.
+// offer is now Muster pricing (14-day free trial).
 export default function CustomerHealthScoreConsultantPage() {
-  permanentRedirect("/signal-seat");
+  permanentRedirect("/pricing");
 }

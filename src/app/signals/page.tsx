@@ -243,13 +243,13 @@ export default function SignalsHubPage() {
             Want these signals running on your accounts?
           </h2>
           <p className="text-lg mb-10" style={{ color: "var(--nw-dark-soft)" }}>
-            Signal Seat watches these signals across your CRM, tickets, calls
+            Muster watches these signals across your CRM, tickets, calls
             and product data, and sends each CSM their top 5 at-risk accounts
-            every morning at 8am. $50 per CSM per month.
+            every morning at 8am. Plans start at $100 a month.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link
-              href="/signal-seat"
+              href="/pricing#signup"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "var(--nw-accent)", color: "white" }}
             >
