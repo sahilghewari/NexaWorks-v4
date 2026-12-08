@@ -190,7 +190,7 @@ export default async function SignalSourcePage({
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "var(--nw-ink)", color: "white" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
             <p className="text-sm" style={{ color: "var(--nw-ink-soft)" }}>
               We run signals like these against your 20 riskiest accounts — before

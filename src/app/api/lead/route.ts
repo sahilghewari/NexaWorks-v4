@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { appendToSheet, type SheetStatus } from "@/lib/sheet-webhook";
 
 // Lead-magnet PDFs, embedded as base64 so they travel with the serverless
 // function and can be attached to fulfillment emails directly.
@@ -25,9 +26,19 @@ const ASSETS: Record<string, { filename: string; content: string; title: string;
   },
 };
 
+// Escape visitor input before it goes into an HTML email.
+function esc(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(req: Request) {
   try {
-    const { name, email, source, asset, company, website, competitors, role, csmSeats, dataSources, referrer, submissionId } = await req.json();
+    const { name, email, source, asset, company, website, competitors, role, csmSeats, dataSources, referrer, submissionId, productEmails } = await req.json();
     // Idempotency key: retries of the same form attempt reuse it. Included in
     // the notification so the CRM poller can dedupe duplicate submissions.
     const sid = submissionId || `no-sid-${Date.now()}`;
@@ -36,6 +47,35 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
+    const isSnapshot = source === "ai-visibility-snapshot";
+    const isRiskSnapshot = source === "account-risk-snapshot";
+    const isFreeMonth = source === "muster-free-month";
+    const isSignalSeatTrial = isFreeMonth || source === "muster-trial" || source === "signal-seat-trial";
+
+    // 0. Trial signups are also saved to the "Trial signups" tab of the Google Sheet, so a
+    // lead survives even if email fails. The signup counts as received if the sheet or the
+    // founder email lands.
+    let sheet: SheetStatus | "skipped" = "skipped";
+    if (isSignalSeatTrial) {
+      const tools = Array.isArray(dataSources) ? dataSources.map(String).join(", ") : "";
+      sheet = await appendToSheet(
+        {
+          type: "trial",
+          name: String(name).slice(0, 120),
+          email: String(email).slice(0, 200),
+          company: String(company || "").slice(0, 200),
+          role: String(role || "").slice(0, 120),
+          teamSize: String(csmSeats || "").slice(0, 40),
+          tools: tools.slice(0, 300),
+          productEmails: productEmails === true,
+          page: isFreeMonth ? "/free-trial" : "/pricing",
+          submissionId: String(sid).slice(0, 80),
+        },
+        "lead:sheet",
+      );
+    }
+    const savedToSheet = sheet === "saved";
+
     // Try multiple common env variable names
     const smtpHost = process.env.SMTP_HOST || process.env.EMAIL_HOST || "smtp.gmail.com";
     const smtpPort = process.env.SMTP_PORT || process.env.EMAIL_PORT || "465";
@@ -43,6 +83,10 @@ export async function POST(req: Request) {
     const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS || process.env.EMAIL_PASSWORD || process.env.MAIL_PASS;
 
     if (!smtpUser || !smtpPass) {
+      if (savedToSheet) {
+        console.error(`[lead:capture] sid=${sid} source=${source} no SMTP credentials; saved to sheet only`);
+        return NextResponse.json({ success: true, sheet });
+      }
       // Fail loudly: silently "simulating success" would drop real leads.
       console.error("Lead API misconfigured: no SMTP credentials. Refusing to accept lead rather than silently dropping it.");
       return NextResponse.json({ error: "Lead capture temporarily unavailable. Please email hello@nexaworks.tech directly." }, { status: 500 });
@@ -58,12 +102,9 @@ export async function POST(req: Request) {
       },
     });
 
-    // 1. Notify the founder — the durable capture step. A failure here fails the
-    // request (the applicant retries with the SAME submissionId, which the CRM
-    // poller dedupes), so a lead is never silently lost.
-    const isSnapshot = source === "ai-visibility-snapshot";
-    const isRiskSnapshot = source === "account-risk-snapshot";
-    const isSignalSeatTrial = source === "muster-trial" || source === "signal-seat-trial";
+    // 1. Notify the founder: the durable capture step (with the sheet, for trials). If it
+    // fails and nothing reached the sheet, the request fails (the applicant retries with
+    // the SAME submissionId, which the CRM poller dedupes), so a lead is never silently lost.
     try {
       await transporter.sendMail({
       from: `"NexaWorks Leads" <${smtpUser}>`,
@@ -72,7 +113,9 @@ export async function POST(req: Request) {
       // CRM automatically (Zoho Mail API scopes do not permit inbox reads).
       bcc: isRiskSnapshot || isSignalSeatTrial ? "sahilghewari6@gmail.com" : undefined,
       replyTo: email, // clicking reply will reply to the visitor
-      subject: isSignalSeatTrial
+      subject: isFreeMonth
+        ? `New Muster Free Month Signup: ${name}, ${company || "no company"} (${role || "no role"}, CS team ${csmSeats || "?"})`
+        : isSignalSeatTrial
         ? `New Muster AI Trial Request: ${name}, ${company || "no company"} (${csmSeats || "?"} CSMs)`
         : isRiskSnapshot
           ? `New Account Risk Snapshot Request: ${name} — ${company || "no company"}`
@@ -80,19 +123,21 @@ export async function POST(req: Request) {
             ? `New Snapshot Lead: ${name} — ${company || "no company"}`
             : `New Lead: ${name}`,
       html: `
-        <h2>New Lead Registration${isSignalSeatTrial ? " (Muster AI Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        ${company ? `<p><strong>Company:</strong> ${company}</p>` : ""}
-        ${website ? `<p><strong>Website:</strong> ${website}</p>` : ""}
-        ${competitors ? `<p><strong>Competitors:</strong> ${competitors}</p>` : ""}
-        ${role ? `<p><strong>Role:</strong> ${role}</p>` : ""}
-        ${csmSeats ? `<p><strong>CSM seats requested:</strong> ${csmSeats}</p>` : ""}
-        ${dataSources && dataSources.length ? `<p><strong>Data sources available:</strong> ${dataSources.join(", ")}</p>` : ""}
-        <p><strong>How they heard about us:</strong> ${referrer || source || "Not provided"}</p>
+        <h2>New Lead Registration${isFreeMonth ? " (Muster Free Month, /free-trial)" : isSignalSeatTrial ? " (Muster AI Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
+        <p><strong>Name:</strong> ${esc(name)}</p>
+        <p><strong>Email:</strong> ${esc(email)}</p>
+        ${company ? `<p><strong>Company:</strong> ${esc(company)}</p>` : ""}
+        ${website ? `<p><strong>Website:</strong> ${esc(website)}</p>` : ""}
+        ${competitors ? `<p><strong>Competitors:</strong> ${esc(competitors)}</p>` : ""}
+        ${role ? `<p><strong>Role:</strong> ${esc(role)}</p>` : ""}
+        ${csmSeats ? `<p><strong>${isFreeMonth ? "CS team size" : "CSM seats requested"}:</strong> ${esc(csmSeats)}</p>` : ""}
+        ${dataSources && dataSources.length ? `<p><strong>Data sources available:</strong> ${esc(dataSources.join(", "))}</p>` : ""}
+        ${isFreeMonth ? `<p><strong>Product emails:</strong> ${productEmails ? "Yes, opted in" : "No"}</p>` : ""}
+        <p><strong>How they heard about us:</strong> ${esc(referrer || source || "Not provided")}</p>
         <p><strong>Asset requested:</strong> ${asset && ASSETS[asset] ? ASSETS[asset].title : "None"}</p>
         <p><strong>Time:</strong> ${new Date().toISOString()}</p>
-        <p><strong>Submission ID:</strong> ${sid}</p>
+        <p><strong>Submission ID:</strong> ${esc(sid)}</p>
+        ${isSignalSeatTrial ? `<p>${savedToSheet ? "Saved to the Trial signups tab of the Muster Community Applications sheet." : `Not saved to the sheet (${sheet}); add it by hand.`}</p>` : ""}
       `,
       });
       console.log(`[lead:capture] sid=${sid} source=${source} email=${email} founder-notified`);
@@ -101,7 +146,9 @@ export async function POST(req: Request) {
       // retries. Retries reuse the same submissionId and the CRM poller dedupes,
       // so this is safely retryable and independently observable via [lead:capture].
       console.error(`[lead:capture] sid=${sid} source=${source} email=${email} FAILED`, notifyError);
-      return NextResponse.json({ error: "Could not record your request. Please try again." }, { status: 500 });
+      if (!savedToSheet) {
+        return NextResponse.json({ error: "Could not record your request. Please try again." }, { status: 500 });
+      }
     }
 
     // 1b. Confirm the snapshot request to the lead (a confirmation failure must
@@ -164,7 +211,31 @@ export async function POST(req: Request) {
     // 1d. Confirm the Muster AI trial request to the lead (a confirmation
     // failure must not break lead capture — the founder notification above
     // already landed).
-    if (isSignalSeatTrial) {
+    if (isFreeMonth) {
+      try {
+        await transporter.sendMail({
+          from: `"NexaWorks" <${smtpUser}>`,
+          to: email,
+          replyTo: "hello@nexaworks.tech",
+          subject: "Your free month of Muster is on its way",
+          html: `
+            <p>Hi ${esc(name)},</p>
+            <p>Thanks for signing up. We are setting up a Muster workspace for <strong>${esc(company || "your company")}</strong>.</p>
+            <p>Here's what happens next:</p>
+            <ol>
+              <li>We reply within <strong>one business day</strong> to book a short setup call.</li>
+              <li>We help you connect your CRM, support desk, email, calls and product data with read-only access, or start from a spreadsheet.</li>
+              <li>Your 30 days start when your workspace is ready. Up to 5 people from your team can use it.</li>
+            </ol>
+            <p>No card is needed, and nothing is charged automatically when the month ends. The full trial terms are at <a href="https://nexaworks.tech/trial-terms">nexaworks.tech/trial-terms</a>.</p>
+            <p>Questions? Just reply to this email.</p>
+            <p>Sahil, Co-founder, NexaWorks</p>
+          `,
+        });
+      } catch (confirmError) {
+        console.error(`[lead:confirm] sid=${sid} source=${source} email=${email} FAILED (lead already captured)`, confirmError);
+      }
+    } else if (isSignalSeatTrial) {
       try {
         await transporter.sendMail({
           from: `"NexaWorks" <${smtpUser}>`,
@@ -173,7 +244,7 @@ export async function POST(req: Request) {
           subject: "Your Muster AI trial request is in",
           html: `
             <p>Hi ${name},</p>
-            <p>We got your request. Your 14 free days of Muster AI for <strong>${company || "your company"}</strong> are being set up.</p>
+            <p>We got your request. Your free month of Muster AI for <strong>${company || "your company"}</strong> are being set up.</p>
             <p>Here's what happens next:</p>
             <ol>
               <li>We reply within <strong>one business day</strong> to arrange read-only access to your CRM, support, calls and product data, or a simple CSV start.</li>
@@ -204,7 +275,7 @@ export async function POST(req: Request) {
             <p>${a.intro}</p>
             <p>If you want to see what this looks like built from <i>your</i> data, try
             <a href="https://nexaworks.tech/pricing">Muster AI</a>, which sends a daily 8am risk brief with your
-            top 5 at-risk accounts. 14 days free, no card.</p>
+            top 5 at-risk accounts. One month free, no card.</p>
             <p>— Sahil, Co-founder @ NexaWorks</p>
           `,
           attachments: [

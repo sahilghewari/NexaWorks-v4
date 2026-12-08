@@ -107,7 +107,7 @@ export default function Hero() {
           </Link>
         </div>
         <p className="mh-hero-note">
-          14 days free, no card needed. Or <Link href="#tour">try the live demo</Link>.
+          1 month free, no card needed. Or <Link href="#tour">try the live demo</Link>.
         </p>
       </div>
 

@@ -3,14 +3,14 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-// The ad landing page supplies its own focused navigation and footer.
+// The ad landing pages supply its own focused navigation and footer.
 export default function MarketingChrome({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  if (pathname === "/ai") return <>{children}</>;
+  if (pathname === "/ai" || pathname === "/free-trial") return <>{children}</>;
   // Pages with a dark top get the overlay header and skip the light inner-page styles.
   const darkPage = ["/pricing", "/security", "/roi-calculator"].includes(pathname);
   const darkTop = pathname === "/" || darkPage;

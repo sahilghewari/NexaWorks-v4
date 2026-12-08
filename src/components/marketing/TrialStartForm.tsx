@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const CURRENT_TOOLS = [
   "HubSpot",
@@ -51,6 +52,7 @@ export default function TrialStartForm() {
         }),
       });
       if (!res.ok) throw new Error("Failed to submit");
+      trackEvent("sign_up", { method: "free_trial", form_location: "pricing_page" });
       setStatus("success");
       setName("");
       setEmail("");
@@ -194,7 +196,7 @@ export default function TrialStartForm() {
           ? "Sending..."
           : status === "success"
             ? "Trial request received!"
-            : "Start my 14 free days"}
+            : "Start my free month"}
       </button>
 
       {status === "error" && (

@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "Can we try it before committing?",
-    a: "Muster is the fastest way to see the output format: each CSM's top 5 at-risk accounts in a daily 8am brief, with the signals behind each one. The first 14 days are free. The meeting brief is the same intelligence, per account, whenever you need it.",
+    a: "Muster is the fastest way to see the output format: each CSM's top 5 at-risk accounts in a daily 8am brief, with the signals behind each one. The first month is free. The meeting brief is the same intelligence, per account, whenever you need it.",
   },
 ];
 
@@ -183,7 +183,7 @@ export default function MeetingPrepPage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
           </div>
         </div>

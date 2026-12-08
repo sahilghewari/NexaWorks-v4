@@ -198,7 +198,7 @@ export default function HealthScorePage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ border: "1px solid var(--nw-line-light)", color: "var(--nw-ink)" }}
             >
-              Start your 14 free days
+              Start your free month
             </Link>
           </div>
           <div className="mt-10">

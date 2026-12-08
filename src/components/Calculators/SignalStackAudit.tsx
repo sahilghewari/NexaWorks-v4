@@ -160,7 +160,7 @@ export default function SignalStackAudit() {
             Muster applies this same signal logic to your live accounts every
             working day: a daily 8am Risk Brief in Slack or email, a weekly Renewal
             Radar, and drafts your CSMs approve. Plans start at $100 a month, and the
-            first 14 days are free, with no card.
+            first month is free, with no card.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
@@ -175,7 +175,7 @@ export default function SignalStackAudit() {
               className="inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-medium text-white"
               style={{ border: '1px solid var(--nw-line-dark)' }}
             >
-              Start your 14 free days
+              Start your free month
             </Link>
           </div>
         </div>

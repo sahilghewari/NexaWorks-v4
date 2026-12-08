@@ -36,7 +36,7 @@ export const PLANS: Plan[] = [
     monthly: 100,
     limits: "Up to 50 customer accounts · 5 users included",
     cta: { label: "Start free trial", href: TRIAL_URL },
-    ctaNote: "14 days, no card needed",
+    ctaNote: "1 month free, no card needed",
     includesLead: "Includes:",
     features: [
       "5 users included, then $20 a month each",
@@ -60,7 +60,7 @@ export const PLANS: Plan[] = [
     monthly: 625,
     limits: "Up to 500 customer accounts · 5 users included",
     cta: { label: "Start free trial", href: TRIAL_URL },
-    ctaNote: "14 days, no card needed",
+    ctaNote: "1 month free, no card needed",
     featured: true,
     includesLead: "Everything in Starter, plus:",
     features: [
@@ -153,7 +153,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I try it first?",
-    a: "Yes. Every plan has a 14-day free trial, and no card is needed.",
+    a: "Yes. Every plan starts with a free month (30 days) for up to 5 users, and no card is needed. Nothing is charged automatically when it ends.",
   },
   {
     q: "Can I switch plans?",
