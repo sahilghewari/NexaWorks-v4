@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "How long before we see value?",
-    a: "Muster shows each CSM their top 5 at-risk accounts every morning at 8am, starting within 48 hours. The first 14 days are free, before any contract, and there is no multi-month implementation.",
+    a: "Muster shows each CSM their top 5 at-risk accounts every morning at 8am, starting within 48 hours. The first month is free, before any contract, and there is no multi-month implementation.",
   },
   {
     q: "Who is this for?",
@@ -90,7 +90,7 @@ export default function CustomerSuccessAIPage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
             <Link
               href="/signals"
@@ -236,7 +236,7 @@ export default function CustomerSuccessAIPage() {
           <p className="text-lg leading-relaxed mb-10" style={{ color: "var(--nw-ink-soft)" }}>
             Muster works on your accounts every morning: each CSM&apos;s top 5
             at-risk accounts, ranked, with the signals behind each one. The first
-            14 days are free. If it doesn&apos;t show you something your health score
+            month is free. If it doesn&apos;t show you something your health score
             missed, don&apos;t pay us.
           </p>
           <Link
@@ -244,7 +244,7 @@ export default function CustomerSuccessAIPage() {
             className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
             style={{ backgroundColor: "var(--nw-ink)" }}
           >
-            Start your 14 free days <ArrowRight size={18} className="ml-2" />
+            Start your free month <ArrowRight size={18} className="ml-2" />
           </Link>
         </div>
       </section>

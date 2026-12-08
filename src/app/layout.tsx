@@ -124,7 +124,7 @@ export default function RootLayout({
           "@id": "https://nexaworks.tech/#organization",
         },
         description:
-          "An AI customer success manager for B2B SaaS CS teams: health scores with proof, a daily risk brief in Slack or email, renewal and expansion signals, and drafts your team approves. Starter $100 a month, Pro $625 a month, 14-day free trial.",
+          "An AI customer success manager for B2B SaaS CS teams: health scores with proof, a daily risk brief in Slack or email, renewal and expansion signals, and drafts your team approves. Starter $100 a month, Pro $625 a month, 1-month free trial.",
       },
     ],
   };

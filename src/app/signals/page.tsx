@@ -253,7 +253,7 @@ export default function SignalsHubPage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "var(--nw-accent)", color: "white" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
             <Link
               href="/contact"

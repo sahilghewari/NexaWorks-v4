@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "Can you prove this works on our data before we pay?",
-    a: "That's what Muster does every morning: each CSM's top 5 at-risk accounts, ranked, with the signals behind each one. The first 14 days are free, before any contract. If it doesn't surface risk your current process missed, don't pay us.",
+    a: "That's what Muster does every morning: each CSM's top 5 at-risk accounts, ranked, with the signals behind each one. The first month is free, before any contract. If it doesn't surface risk your current process missed, don't pay us.",
   },
 ];
 
@@ -151,7 +151,7 @@ export default function ChurnRenewalRiskPage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
           </div>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">

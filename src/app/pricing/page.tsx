@@ -124,7 +124,7 @@ export default function PricingPage() {
 
       <section className="pr-section pr-signup" id="signup" aria-labelledby="pr-signup-title">
         <div className="pr-signup-copy">
-          <h2 id="pr-signup-title">Start your 14-day free trial</h2>
+          <h2 id="pr-signup-title">Start your free month</h2>
           <p>
             No card needed. Tell us about your team and we reply within one business day to connect your CRM
             and billing read-only, or start from a CSV. Your first risk brief can land within 48 hours.

@@ -28,6 +28,7 @@ const COLUMNS = [
     links: [
       { name: "Terms of Service", href: "/terms" },
       { name: "Privacy Policy", href: "/privacy" },
+      { name: "Trial Terms", href: "/trial-terms" },
       { name: "Refund Policy", href: "/refund-policy" },
       { name: "Cancellation Policy", href: "/cancellation-policy" },
     ],

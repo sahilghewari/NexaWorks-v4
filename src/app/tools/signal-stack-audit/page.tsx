@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "What do I do with the results?",
-    a: "The three blind spots are ordered by impact, each linked to the signal guide for that source with concrete detection logic. If you want those signals watched on your live accounts every morning, that is Muster, with the first 14 days free and no card needed.",
+    a: "The three blind spots are ordered by impact, each linked to the signal guide for that source with concrete detection logic. If you want those signals watched on your live accounts every morning, that is Muster, with the first month free and no card needed.",
   },
   {
     q: "How honest should I be?",
@@ -76,7 +76,7 @@ export default function SignalStackAuditPage() {
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
-              Start your 14 free days <ArrowRight size={18} className="ml-2" />
+              Start your free month <ArrowRight size={18} className="ml-2" />
             </Link>
           </div>
         </div>
