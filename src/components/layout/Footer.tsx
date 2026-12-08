@@ -50,7 +50,7 @@ export default function Footer({}: { enterprise?: boolean }) {
       <div className="mx-footer-inner">
         <div className="mx-footer-brand">
           <MusterLockup />
-          <p>The AI customer success manager.</p>
+          <p>The revenue retention assistant for CS teams.</p>
         </div>
         <div className="mx-footer-cols">
           {COLUMNS.map((col) => (
@@ -74,7 +74,7 @@ export default function Footer({}: { enterprise?: boolean }) {
         </div>
       </div>
       <div className="mx-footer-base">
-        <span>© {year} NexaWorks. Muster AI is a NexaWorks product.</span>
+        <span>© {year} NexaWorks Technologies. Muster AI is a product of NexaWorks Technologies.</span>
       </div>
     </footer>
   );

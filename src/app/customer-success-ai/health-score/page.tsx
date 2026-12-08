@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: "How is this different from the back-tester tool?",
-    a: "The Health Score Back-tester is a free, client-side tool that shows you how your current score performs — catch rate, false alarms, threshold effects. It answers 'is our score broken?' The consulting engagement answers 'what should replace it, and prove it first.'",
+    a: "The Health Score Back-tester is a free, client-side tool that shows you how your current score performs — catch rate, false alarms, threshold effects. It answers 'is our score broken?' Muster answers 'which accounts are at risk right now, and why', with the evidence behind every flag.",
   },
 ];
 

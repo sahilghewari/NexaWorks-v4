@@ -2,9 +2,9 @@ import { ChevronDown } from "lucide-react";
 import RoiCalculator from "./RoiCalculator";
 import "./roi.css";
 
-const TITLE = "Customer Success ROI Calculator | Muster AI";
+const TITLE = "ROI Calculator | Muster AI: Revenue Retention Assistant for CS Teams";
 const DESCRIPTION =
-  "Work out what an AI customer success manager is worth to your team: revenue kept from churn, CSM hours handed back, and what Muster costs. Every assumption is editable.";
+  "Test your own assumptions: what keeping more renewals and handing CSMs hours back could be worth, against what Muster costs. Every number is yours to change.";
 
 export const metadata = {
   title: { absolute: TITLE },
@@ -16,7 +16,7 @@ export const metadata = {
 const FAQS = [
   {
     q: "How is the return worked out?",
-    a: "Two gains, minus the cost. Revenue kept is your accounts × average revenue × churn rate × the share of churn Muster helps prevent. CSM time back is your CSMs × their yearly cost × the share of a 40-hour week Muster saves. Then we take off the price of the Muster plan your account count needs. Open “Show the working” to see each step with your numbers.",
+    a: "Two gains, minus the cost. Revenue you could keep is your accounts × average revenue × churn rate × the share of churn you assume Muster helps prevent. CSM time back is your CSMs × their yearly cost × the share of a 40-hour week Muster saves. Then we take off the price of the Muster plan your account count needs. Open “Show the working” to see each step with your numbers.",
   },
   {
     q: "Where do the Conservative, Expected and Strong numbers come from?",
@@ -43,8 +43,8 @@ export default function RoiCalculatorPage() {
         <p className="roi-eyebrow">ROI calculator</p>
         <h1 id="roi-title">What is Muster worth to your team?</h1>
         <p className="roi-sub">
-          Enter five numbers about your team. We estimate what Muster changes, take off what it costs, and show the
-          revenue you keep, the hours you get back, and how fast it pays for itself.
+          Enter five numbers about your team and pick what you assume Muster changes. We take off what it costs and
+          show what that would be worth. These are your assumptions, not results we promise.
         </p>
       </section>
 

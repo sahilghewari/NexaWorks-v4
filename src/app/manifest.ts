@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Muster AI',
     short_name: 'Muster AI',
-    description: 'The AI customer success manager',
+    description: 'The revenue retention assistant for CS teams',
     start_url: '/',
     display: 'standalone',
     background_color: '#0d0d0d',

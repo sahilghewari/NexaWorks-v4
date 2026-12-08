@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Terms of Service",
   description:
-    "The terms under which NexaWorks provides its AI visibility audits, snapshots, and customer intelligence consulting services.",
+    "The terms for using Muster AI, the revenue retention assistant for CS teams by NexaWorks Technologies, and for our one-time AI Visibility Audits.",
   alternates: { canonical: "/terms" },
 };
 
@@ -9,53 +9,55 @@ const sections = [
   {
     h: "1. Who we are",
     p: [
-      "NexaWorks (“we”, “us”) is a consulting practice operated by Sahil Sanjay Ghewari, based in Mumbai, India. These terms govern your use of nexaworks.tech and any paid engagement with us, including the AI Visibility Audit, Account Risk Snapshot, Signal Stack Audit, Intelligence Blueprint, and Intelligence Pilot (collectively, the “Services”).",
+      "NexaWorks Technologies (“NexaWorks”, “we”, “us”), operated by Sahil Sanjay Ghewari and based in Mumbai, Maharashtra, India, builds and runs Muster AI (“Muster”), the revenue retention assistant for CS teams. These terms govern your use of Muster, our websites, and our one-time AI Visibility Audits.",
     ],
   },
   {
-    h: "2. What we sell",
+    h: "2. Muster AI",
     p: [
-      "We sell fixed-scope, expert-delivered digital services: audits, snapshots, diagnostics, and consulting engagements. Each engagement’s scope, deliverables, and delivery timeline are confirmed in writing (email or proposal) before payment.",
-      "The free AI Visibility Snapshot is provided as-is for informational purposes and does not constitute a paid engagement.",
+      "Muster is software you subscribe to. It watches your customer accounts across the tools you connect, warns your team about risk and drafts work for approval. Nothing reaches a customer without approval from a person on your team, and messages about pricing, legal, security, cancellation or complaints always go to a person.",
+      "Plans and prices are published on our pricing page. There is no implementation fee. Every plan includes 5 users, and each extra user is billed as shown on the pricing page.",
+      "Free trials are covered by our Trial Terms. A trial is never converted to a paid plan without your clear agreement.",
     ],
   },
   {
-    h: "3. Payment",
+    h: "3. Billing, plan changes and cancellation",
     p: [
-      "Paid engagements are billed upfront in INR or USD as quoted. Payments are processed securely through Razorpay; we never see or store your card, UPI, or bank credentials.",
-      "Work begins only after payment is confirmed. Prices quoted are exclusive of any applicable taxes unless stated otherwise.",
+      "Paid plans are billed monthly or yearly, as you choose. Upgrades apply straight away; downgrades apply from your next billing period.",
+      "Monthly plans can be cancelled at any time. You can export all your data and ask for full deletion. Prices are exclusive of any applicable taxes unless stated otherwise.",
     ],
   },
   {
-    h: "4. No refunds",
+    h: "4. Your data",
     p: [
-      "All payments are final. Because our Services are custom, expert-delivered digital work that begins immediately upon payment, we do not offer refunds once a payment is completed. See our Refund Policy for the full statement.",
+      "You own the data you connect or upload. We use it only to provide Muster to you, as described in our Privacy Policy. It is not used to train AI models and is not shared with other customers.",
     ],
   },
   {
     h: "5. Your responsibilities",
     p: [
-      "You agree to provide accurate information requested for the engagement (company details, competitors, access needed for diagnostics) and to respond to reasonable follow-up questions within the engagement window. Delays on your side may extend delivery timelines.",
-      "You agree not to misuse the site, attempt to disrupt the Services, or misrepresent our work as your own.",
+      "Only connect data you have the right to share with us, keep your sign-in details to yourself, and review drafts before you approve them. Decisions about your customers remain yours.",
+      "Do not misuse the service: no attempts to disrupt, overload or get around its security, no reverse engineering, and no use of Muster to build a competing product.",
     ],
   },
   {
-    h: "6. Intellectual property",
+    h: "6. AI Visibility Audits (one-time NexaWorks service)",
     p: [
-      "Deliverables created specifically for you (audit reports, snapshots, briefs) are yours to use internally once paid in full. Our underlying methods, frameworks, scoring models, and templates remain our intellectual property.",
-      "You may not resell or redistribute our deliverables as a competing commercial product without written permission.",
+      "Our AI Visibility Audits are a separate, one-time NexaWorks service and are not part of Muster. Each audit's scope, deliverables and delivery timeline are shown before you pay.",
+      "Audits are billed upfront in INR or USD as quoted. Payments are processed through Razorpay; we never see or store your card, UPI or bank credentials. Work begins once payment is confirmed. Our Refund Policy and Cancellation Policy explain how audit payments are handled.",
+      "Audit reports created for you are yours to use internally once paid. Our underlying methods, scoring models and templates remain our intellectual property.",
     ],
   },
   {
     h: "7. Limitation of liability",
     p: [
-      "Our Services provide analysis and recommendations; business decisions remain yours. To the maximum extent permitted by law, our total liability for any engagement is limited to the fee paid for that engagement. We are not liable for indirect, incidental, or consequential losses.",
+      "Muster and our audits provide analysis, warnings, drafts and recommendations; business decisions remain yours. To the maximum extent permitted by law, our total liability is limited to the fees you paid us for the service in question, and we are not liable for indirect, incidental or consequential losses.",
     ],
   },
   {
     h: "8. Changes and contact",
     p: [
-      "We may update these terms; the version in force at the time of your purchase applies to that purchase. For questions, contact hello@nexaworks.tech or +91 83569 54152.",
+      "We may update these terms. For questions, contact hello@nexaworks.tech or +91 83569 54152.",
       "These terms are governed by the laws of India, with jurisdiction in Mumbai, Maharashtra.",
     ],
   },
@@ -72,7 +74,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="text-sm mb-16" style={{ color: "var(--nw-ink-soft)" }}>
-          Last updated: October 8, 2026
+          Last updated: December 8, 2026
         </p>
         <div className="space-y-12">
           {sections.map((s) => (

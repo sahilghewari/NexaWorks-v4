@@ -1,7 +1,7 @@
 export const MUSTER_FAQS = [
   {
     q: "What is Muster AI?",
-    a: "An AI customer success manager for B2B SaaS. It watches every account, explains health with the records behind it, and drafts outreach, save plays, renewal plans and QBR prep for your team to approve.",
+    a: "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
   },
   {
     q: "Does Muster contact customers on its own?",
@@ -17,7 +17,7 @@ export const MUSTER_FAQS = [
   },
   {
     q: "Does it replace our CS platform?",
-    a: "Yes. Accounts, health, renewals, onboarding, plays, approvals, reports and Ask AI live in one product.",
+    a: "No. Muster is an assistant for your CS team, not a replacement for your CSMs or the tools you already run. It watches your accounts across the tools you connect, warns you early, and drafts the work. Your team keeps the relationships, the judgement, and the final say.",
   },
   {
     q: "What does it connect to?",
@@ -29,6 +29,6 @@ export const MUSTER_FAQS = [
   },
   {
     q: "Who is Muster for?",
-    a: "B2B SaaS teams with roughly 50 to 2,000 customer accounts, from a founder-led CS team to 30 CSMs.",
+    a: "B2B SaaS teams, from founder-led CS to teams of up to 30 CSMs.",
   },
 ];

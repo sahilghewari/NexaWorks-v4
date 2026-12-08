@@ -56,7 +56,7 @@ export const PLANS: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    tagline: "For CS teams that want the full AI Customer Success Manager",
+    tagline: "For CS teams that want every renewal watched",
     monthly: 625,
     limits: "Up to 500 customer accounts · 5 users included",
     cta: { label: "Start free trial", href: TRIAL_URL },
@@ -64,7 +64,7 @@ export const PLANS: Plan[] = [
     featured: true,
     includesLead: "Everything in Starter, plus:",
     features: [
-      "All 13 AI agents, including Renewal Manager, Expansion Finder, Onboarding Manager, Adoption Coach, Meeting & QBR Agent, Outreach Agent, Digital CSM and Leader Reporter",
+      "AI agents that watch every account, including Renewal Manager, Expansion Finder, Onboarding Manager, Adoption Coach, Meeting & QBR Agent, Outreach Agent, Long-tail Coverage and Leader Reporter",
       "AI proposes your health model from your own churn history, with a back-test before you go live",
       "All 15 ready-made plays, plus a play builder with a safety check before publishing",
       "Auto-send for safe steps, with built-in guards (quiet hours, no double emails, never on pricing, legal, cancellation or complaints)",
@@ -93,7 +93,7 @@ export const PLANS: Plan[] = [
       "Custom pricing for more than 500 accounts",
       "Custom number of users",
       "Higher AI usage limits",
-      "Dedicated customer success manager",
+      "A dedicated contact on our team",
       "Health model and plays reviewed with our team",
       "Security review and Data Processing Agreement (DPA)",
       "Custom contract terms and invoicing",

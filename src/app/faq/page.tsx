@@ -4,7 +4,7 @@ import { BOOK_DEMO_LINK } from "@/lib/booking";
 
 export const metadata = {
   title: "FAQ: Muster AI",
-  description: "Frequently asked questions about Muster AI, the AI customer success manager: approvals, setup, health scores, integrations and data.",
+  description: "Frequently asked questions about Muster AI, the revenue retention assistant for CS teams: approvals, setup, health scores, integrations and data.",
   alternates: { canonical: "/faq" },
 };
 

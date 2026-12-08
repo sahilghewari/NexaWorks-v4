@@ -2,9 +2,9 @@ import { CONNECTORS, type Connector } from "./connector-logos";
 
 /**
  * Headline number for the integrations section. Keep it in step with what the product
- * actually connects to (native connectors plus CSV, webhooks and the Usage API).
+ * actually connects to: it counts the tools shown in the marquee.
  */
-export const CONNECTOR_TOTAL = "100+";
+export const CONNECTOR_TOTAL = String(CONNECTORS.length);
 
 function Logo({ c }: { c: Connector }) {
   return (

@@ -5,12 +5,12 @@ import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./pricing.css";
 
 export const metadata = {
-  title: { absolute: "Pricing | Muster AI Customer Success Manager" },
+  title: { absolute: "Pricing | Muster AI: Revenue Retention Assistant for CS Teams" },
   description:
     "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Pricing | Muster AI Customer Success Manager",
+    title: "Pricing | Muster AI: Revenue Retention Assistant for CS Teams",
     description:
       "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
     url: "/pricing",

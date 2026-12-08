@@ -80,16 +80,16 @@ export default function Hero() {
         />
         <Backers />
         <p className="mh-eyebrow mh-eyebrow-dark">
-          <span className="mh-live" /> AI customer success manager
+          <span className="mh-live" /> Revenue retention for CS teams
         </p>
         <h1 id="mh-hero-title">
-          The CSM, <em>not CSM software.</em>
+          Protect the revenue <em>you already won.</em>
         </h1>
         <p className="mh-hero-sub">
-          Muster watches every account, explains every score and drafts the work. Your team approves.
+          Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save, for CSM approval.
         </p>
         <p className="mh-hero-fit">
-          For B2B SaaS teams with 5 to 30 CSMs. Your first risk brief within 48 hours.
+          For B2B SaaS teams, from founder-led CS to teams of up to 30 CSMs. Your first risk brief within 48 hours.
         </p>
         <div className="mh-hero-ctas">
           <Link

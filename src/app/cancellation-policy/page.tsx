@@ -1,34 +1,41 @@
 export const metadata = {
   title: "Cancellation Policy",
   description:
-    "NexaWorks cancellation policy: paid engagements cannot be cancelled for a refund once payment is completed.",
+    "How to cancel a Muster AI trial or subscription, and how cancellations work for our one-time AI Visibility Audits.",
   alternates: { canonical: "/cancellation-policy" },
 };
 
 const sections = [
   {
-    h: "Paid engagements cannot be cancelled for a refund",
+    h: "Cancelling a Muster trial",
     p: [
-      "Once payment for an engagement (AI Visibility Audit, Account Risk Snapshot, Signal Stack Audit, Intelligence Blueprint, or Intelligence Pilot) is completed, the engagement cannot be cancelled in exchange for a refund. Our work begins immediately and the effort is committed to your account.",
-      "If you need to pause an engagement for a genuine reason (team unavailability, data access delays), write to hello@nexaworks.tech — we will make a reasonable effort to reschedule delivery, but the fee remains non-refundable.",
+      "You can end a free trial at any time, with nothing to pay, by emailing hello@nexaworks.tech. Our Trial Terms explain what happens to your data.",
     ],
   },
   {
-    h: "Before payment",
+    h: "Cancelling a Muster subscription",
     p: [
-      "You may cancel or decline any proposed engagement at any time before paying, with no charge and no obligation. A discovery call or proposal is never a commitment.",
+      "Monthly plans can be cancelled at any time. You can export all your data before you go and ask for full deletion. Downgrades apply from your next billing period.",
+    ],
+  },
+  {
+    h: "AI Visibility Audits",
+    p: [
+      "Once payment for an AI Visibility Audit is completed, it cannot be cancelled in exchange for a refund. Work begins immediately.",
+      "If you need to pause an audit for a genuine reason, write to hello@nexaworks.tech and we will make a reasonable effort to reschedule delivery, but the fee remains non-refundable.",
+      "You may decline any audit at any time before paying, with no charge and no obligation.",
     ],
   },
   {
     h: "Free snapshot requests",
     p: [
-      "The free AI Visibility Snapshot can be withdrawn at any time — just email hello@nexaworks.tech and we will delete your request and any associated data.",
+      "A free AI Visibility Snapshot request can be withdrawn at any time. Email hello@nexaworks.tech and we will delete your request and any associated data.",
     ],
   },
   {
     h: "Cancellation by us",
     p: [
-      "In the rare case we cannot deliver an engagement (for example, a conflict of interest or inability to access required data through no fault of yours), we will cancel and refund the payment in full. This is the only circumstance in which a refund is issued.",
+      "In the rare case we cannot deliver a paid audit (for example, a conflict of interest, or no access to the data we need through no fault of yours), we will cancel it and refund the payment in full.",
     ],
   },
   {
@@ -50,7 +57,7 @@ export default function CancellationPolicyPage() {
           Cancellation Policy
         </h1>
         <p className="text-sm mb-16" style={{ color: "var(--nw-ink-soft)" }}>
-          Last updated: October 8, 2026
+          Last updated: December 8, 2026
         </p>
         <div className="space-y-12">
           {sections.map((s) => (

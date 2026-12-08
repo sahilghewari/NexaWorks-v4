@@ -4,7 +4,7 @@ import FoundingTeam from "@/components/marketing/FoundingTeam";
 export const metadata = {
   title: "About the Founders",
   description:
-    "Meet NexaWorks’ founding team: Sahil, Mangala Sawant (Marketing & Sales), and Pavan Babar (Technology). Learn about our approach to customer intelligence.",
+    "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams. Meet the founding team: Sahil, Mangala Sawant (Marketing & Sales) and Pavan Babar (Technology).",
   alternates: { canonical: "/about" },
 };
 
@@ -45,24 +45,23 @@ export default function AboutPage() {
               className="text-xl md:text-2xl"
               style={{ color: "var(--nw-ink)" }}
             >
-              NexaWorks was built on a simple premise: B2B SaaS companies have
-              enough software. What they lack is a reliable way to make their
-              unstructured data tell the commercial truth.
+              NexaWorks Technologies is the company. Muster AI is our product:
+              the revenue retention assistant for CS teams. We built it to help
+              teams protect the revenue they already won.
             </p>
 
             <p>
-              When you hire NexaWorks, you aren&apos;t buying a SaaS platform
-              with a long implementation cycle, and you aren&apos;t dealing with
-              an agency that hands your project down to junior associates. You
-              are working directly with the founding team.
+              A CSM looks after 50 to 100 accounts and cannot watch all of them
+              every day. Accounts quietly go at risk and do not renew. Muster
+              watches every account, warns the CSM while the renewal can still be
+              saved, and drafts the save. The CSM approves.
             </p>
 
             <p>
-              CS teams struggle to predict churn because the signals are buried
-              in Gong calls and Zendesk tickets. The solution isn&apos;t another
-              dashboard. The solution is a tailored intelligence pipeline that
-              reads the data, surfaces the risk, and provides the evidence so
-              your team can act.
+              Muster is a helper, not a replacement. It works alongside the
+              tools your team already runs, and your CSMs keep the relationships
+              and the judgement. When you talk to us, you talk directly with the
+              founding team.
             </p>
           </div>
 
@@ -98,9 +97,9 @@ export default function AboutPage() {
                 style={{ backgroundColor: "var(--nw-accent)" }}
               />
               <div>
-                <strong style={{ color: "var(--nw-ink)" }}>Fixed Scope:</strong>{" "}
-                We believe in clear, bounded engagements. You should know
-                exactly what you&apos;re paying for.
+                <strong style={{ color: "var(--nw-ink)" }}>Clear Pricing:</strong>{" "}
+                One published monthly price per plan and no implementation fee.
+                You should know exactly what you&apos;re paying for.
               </div>
             </li>
             <li className="flex gap-4">
@@ -112,9 +111,9 @@ export default function AboutPage() {
                 <strong style={{ color: "var(--nw-ink)" }}>
                   Human-in-the-Loop:
                 </strong>{" "}
-                We don&apos;t believe in autonomous systems making unsupervised
-                commercial decisions. We believe in empowering humans with
-                better context.
+                Nothing reaches a customer without CSM approval, and pricing,
+                legal, security, cancellation and complaints always go to a
+                person. We give humans better context, not fewer decisions.
               </div>
             </li>
           </ul>
@@ -127,14 +126,14 @@ export default function AboutPage() {
             }}
           >
             <h3 className="mb-6" style={{ color: "var(--nw-ink)" }}>
-              Ready to discuss your workflow?
+              See Muster on your own accounts.
             </h3>
             <Link
               href="/contact"
               className="inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
               style={{ backgroundColor: "var(--nw-ink)" }}
             >
-              Book a discovery call
+              Book a 15-min call
             </Link>
           </div>
         </div>

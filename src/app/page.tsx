@@ -12,9 +12,9 @@ import "./muster-home.css";
 import { BOOK_DEMO_LINK } from "@/lib/booking";
 
 export const metadata: Metadata = {
-  title: { absolute: "Muster AI · The AI customer success manager" },
+  title: { absolute: "Muster AI | Revenue Retention Assistant for CS Teams" },
   description:
-    "Muster AI watches every account, explains every health score with its records, and drafts the work. Your team approves.",
+    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
   alternates: { canonical: "/" },
 };
 
@@ -28,7 +28,7 @@ export default function Home() {
           <header className="mh-head">
             <p className="mh-eyebrow">Inside Muster</p>
             <h2 id="product-title">
-              Where the CS work <em>gets done.</em>
+              Where revenue <em>gets protected.</em>
             </h2>
           </header>
           <ProductTabs />

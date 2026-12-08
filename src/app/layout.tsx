@@ -42,15 +42,15 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Muster AI · The AI customer success manager",
-    template: "%s | Muster AI",
+    default: "Muster AI | Revenue Retention Assistant for CS Teams",
+    template: "%s | Muster AI: Revenue Retention Assistant for CS Teams",
   },
   description:
-    "Muster AI by NexaWorks is an AI customer success manager for B2B SaaS: it watches every account, shows the reason behind every health score, and drafts the follow-ups, renewals and QBRs. Your team approves. Free 2-month pilot, no implementation fee.",
+    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
   keywords: [
-    "AI customer success manager",
+    "revenue retention",
     "Muster AI",
-    "AI CSM",
+    "AI assistant for CSMs",
     "churn early warning",
     "customer success signals",
     "renewal risk alerts",
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nexaworks.tech"),
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Muster AI · The AI customer success manager",
+    title: "Muster AI | Revenue Retention Assistant for CS Teams",
     description:
-      "Muster AI is the CSM, not CSM software: it watches every account, explains every score and drafts the work. Free 2-month pilot.",
+      "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
     siteName: "NexaWorks",
     type: "website",
     locale: "en_US",
@@ -71,14 +71,14 @@ export const metadata: Metadata = {
         url: "/og-image.webp",
         width: 1024,
         height: 1024,
-        alt: "Muster AI · The AI customer success manager",
+        alt: "Muster AI, the revenue retention assistant for CS teams",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muster AI · The AI customer success manager",
-    description: "Muster AI: an AI customer success manager that drafts the work. Your team approves it.",
+    title: "Muster AI | Revenue Retention Assistant for CS Teams",
+    description: "Protect the revenue you already won. Muster watches every account, warns you early and drafts the save. Your CSMs approve.",
     images: ["/og-image.webp"],
   },
 };
@@ -94,10 +94,10 @@ export default function RootLayout({
       {
         "@type": "Organization",
         "@id": "https://nexaworks.tech/#organization",
-        name: "NexaWorks",
+        name: "NexaWorks Technologies",
         url: "https://nexaworks.tech",
         logo: "https://nexaworks.tech/logo.png",
-        description: "Customer Intelligence for B2B SaaS",
+        description: "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams.",
         contactPoint: {
           "@type": "ContactPoint",
           email: "hello@nexaworks.tech",
@@ -109,12 +109,12 @@ export default function RootLayout({
         "@id": "https://nexaworks.tech/#muster",
         name: "Muster AI",
         applicationCategory: "BusinessApplication",
-        url: "https://nexaworks.tech/muster",
+        url: "https://mustercs.com",
         publisher: {
           "@id": "https://nexaworks.tech/#organization",
         },
         description:
-          "An AI customer success manager for B2B SaaS. It watches every account across CRM, billing, support and product data, shows the reason behind every health score, and drafts outreach, save plays, renewal plans and QBR prep for human approval.",
+          "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
       },
       {
         "@type": "Service",
@@ -124,7 +124,7 @@ export default function RootLayout({
           "@id": "https://nexaworks.tech/#organization",
         },
         description:
-          "An AI customer success manager for B2B SaaS CS teams: health scores with proof, a daily risk brief in Slack or email, renewal and expansion signals, and drafts your team approves. Starter $100 a month, Pro $625 a month, 1-month free trial.",
+          "Muster AI, the revenue retention assistant for CS teams: it watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval. Starter $100 a month, Pro $625 a month, Enterprise custom. No implementation fee. 1-month free trial, no card needed.",
       },
     ],
   };
