@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import "./free-trial-form.css";
 
 const ROLES = [
   "VP of Customer Success",
@@ -34,7 +35,8 @@ function newId() {
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export default function FreeTrialForm() {
+/** The one trial signup form, used on /free-trial and on /pricing#signup. */
+export default function FreeTrialForm({ placement }: { placement: "free-trial" | "pricing" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -67,6 +69,7 @@ export default function FreeTrialForm() {
           dataSources: otherTools.trim() ? [...tools, otherTools.trim()] : tools,
           productEmails,
           source: "muster-free-month",
+          page: `/${placement}`,
           submissionId,
         }),
       });
@@ -74,7 +77,7 @@ export default function FreeTrialForm() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
-      trackEvent("sign_up", { method: "free_trial", form_location: "free_trial_page", team_size: teamSize });
+      trackEvent("sign_up", { method: "free_trial", form_location: `${placement.replace("-", "_")}_page`, team_size: teamSize });
       setStatus("success");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -172,7 +175,7 @@ export default function FreeTrialForm() {
         <span>Send me occasional product updates and tips by email. You can unsubscribe at any time. (optional)</span>
       </label>
 
-      <button className="ft-btn ft-btn-primary ft-submit" type="submit" disabled={status === "loading"}>
+      <button className="ft-submit" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Sending..." : "Start your free month"}
         {status !== "loading" && <ArrowRight size={17} aria-hidden="true" />}
       </button>

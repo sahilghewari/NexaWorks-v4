@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { COMPARISON, DEMO_URL, FAQS, NOT_INCLUDED, TRIAL_URL, USERS_NOTE } from "./plans";
 import { PlansSection } from "./PricingClient";
-import TrialStartForm from "@/components/marketing/TrialStartForm";
+import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./pricing.css";
 
 export const metadata = {
@@ -131,7 +131,7 @@ export default function PricingPage() {
           </p>
         </div>
         <div className="pr-signup-card">
-          <TrialStartForm />
+          <FreeTrialForm placement="pricing" />
         </div>
       </section>
     </div>
