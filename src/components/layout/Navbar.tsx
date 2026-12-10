@@ -9,7 +9,9 @@ import { BOOK_DEMO_LINK } from "@/lib/booking";
 const LINKS = [
   { name: "Product", href: "/#product" },
   { name: "Live demo", href: "/#tour" },
+  { name: "Use cases", href: "/use-cases" },
   { name: "Integrations", href: "/#integrations" },
+  { name: "Compare", href: "/compare" },
   { name: "Pricing", href: "/pricing" },
   { name: "FAQ", href: "/#faq" },
 ];

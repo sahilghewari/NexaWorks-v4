@@ -120,7 +120,12 @@
   color: #fff;
 }
 
-@media (min-width: 768px) {
+/* Desktop menu from 1024px: with 7 links it wraps onto two lines below that. */
+.mx-header-nav > a,
+.mx-header-cta {
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
   .mx-header-nav,
   .mx-header-cta {
     display: inline-flex;

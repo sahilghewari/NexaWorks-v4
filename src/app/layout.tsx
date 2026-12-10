@@ -6,23 +6,34 @@ import "./globals.css";
 import "./muster-brand.css";
 import "./marketing-system.css";
 
+/* Headlines: Bricolage Grotesque (OFL). Existing heading styles ask for weight 400, so the
+   SemiBold file is registered as 400/500 and Bold as 600/700. Italic is browser-slanted. */
 const displayFont = localFont({
   src: [
-    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
-    {
-      path: "./fonts/instrument-serif-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
+    { path: "./fonts/bricolage-600.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/bricolage-600.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/bricolage-700.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/bricolage-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-editorial",
   display: "swap",
-  fallback: ["Georgia"],
+  fallback: ["Arial"],
 });
+/* Body and interface text: Public Sans (OFL), variable weight. */
 const sansFont = localFont({
-  src: "./fonts/inter.woff2",
-  weight: "400 600",
+  src: [
+    { path: "./fonts/public-sans.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/public-sans-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   variable: "--font-interface",
+  display: "swap",
+  fallback: ["Arial"],
+});
+/* Card and small titles: Inter (OFL). */
+const titleFont = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 700",
+  variable: "--font-title",
   display: "swap",
   fallback: ["Arial"],
 });
@@ -57,7 +68,7 @@ export const metadata: Metadata = {
     "daily risk brief for CSMs",
     "B2B SaaS customer success",
   ],
-  metadataBase: new URL("https://nexaworks.tech"),
+  metadataBase: new URL("https://mustercs.com"),
   robots: { index: true, follow: true },
   openGraph: {
     title: "Muster AI | Revenue Retention Assistant for CS Teams",
@@ -93,10 +104,10 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://nexaworks.tech/#organization",
+        "@id": "https://mustercs.com/#organization",
         name: "NexaWorks Technologies",
-        url: "https://nexaworks.tech",
-        logo: "https://nexaworks.tech/logo.png",
+        url: "https://mustercs.com",
+        logo: "https://mustercs.com/logo.png",
         description: "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams.",
         contactPoint: {
           "@type": "ContactPoint",
@@ -106,22 +117,22 @@ export default function RootLayout({
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://nexaworks.tech/#muster",
+        "@id": "https://mustercs.com/#muster",
         name: "Muster AI",
         applicationCategory: "BusinessApplication",
         url: "https://mustercs.com",
         publisher: {
-          "@id": "https://nexaworks.tech/#organization",
+          "@id": "https://mustercs.com/#organization",
         },
         description:
           "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
       },
       {
         "@type": "Service",
-        "@id": "https://nexaworks.tech/#service",
+        "@id": "https://mustercs.com/#service",
         name: "Muster AI",
         provider: {
-          "@id": "https://nexaworks.tech/#organization",
+          "@id": "https://mustercs.com/#organization",
         },
         description:
           "Muster AI, the revenue retention assistant for CS teams: it watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval. Starter $100 a month, Pro $625 a month, Enterprise custom. No implementation fee. 1-month free trial, no card needed.",
@@ -132,7 +143,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${sansFont.variable} ${titleFont.variable} ${monoFont.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Hero from "@/components/marketing/muster-home/Hero";
+import WhyMuster from "@/components/marketing/muster-home/WhyMuster";
 import ProductTabs from "@/components/marketing/muster-home/ProductTabs";
 import ProductTour from "@/components/marketing/muster-home/ProductTour";
 import Connectors from "@/components/marketing/muster-home/Connectors";
@@ -22,6 +23,7 @@ export default function Home() {
   return (
     <div className="mh">
       <Hero />
+      <WhyMuster />
 
       <section className="mh-section" id="product" aria-labelledby="product-title">
         <div className="mh-wrap">

@@ -9,6 +9,8 @@ const COLUMNS = [
       { name: "Inside Muster", href: "/#product" },
       { name: "Live demo", href: "/#tour" },
       { name: "Integrations", href: "/#integrations" },
+      { name: "Use cases", href: "/use-cases" },
+      { name: "Compare", href: "/compare" },
       { name: "Pricing", href: "/pricing" },
       { name: "ROI calculator", href: "/roi-calculator" },
       { name: "Security", href: "/security" },
@@ -18,8 +20,10 @@ const COLUMNS = [
   {
     title: "Get started",
     links: [
+      { name: "Start free trial", href: "/free-trial" },
+      { name: "Free risk check", href: "/tools/risk-check" },
       { name: "Book a demo", href: BOOK_DEMO_URL },
-      { name: "Watch the film", href: "/#film" },
+      { name: "Why Muster", href: "/#why" },
       { name: "Community", href: "/community" },
     ],
   },

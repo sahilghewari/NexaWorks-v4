@@ -1,0 +1,111 @@
+.rc-drop {
+  border: 1.5px dashed rgba(195, 163, 224, 0.45);
+  border-radius: 22px;
+  background: rgba(91, 42, 123, 0.14);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--sx-violet-soft);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.rc-drop.is-dragging {
+  background: rgba(91, 42, 123, 0.32);
+  border-color: var(--sx-violet-soft);
+}
+.rc-drop > svg {
+  display: block;
+  margin: 0 auto;
+}
+.rc-drop p {
+  margin: 6px auto 0;
+  max-width: 52ch;
+}
+.rc-drop .rc-drop-title {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--sx-text);
+}
+.rc-drop button {
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+}
+.rc-drop .sx-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--sx-line);
+}
+.rc-private {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px !important;
+  font-size: 13px;
+}
+.rc-error {
+  margin-top: 14px;
+  color: var(--sx-bad) !important;
+}
+.rc-fields {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.rc-fields strong {
+  color: var(--sx-text);
+  font-weight: 500;
+}
+.rc-fields span {
+  color: var(--sx-muted);
+}
+.rc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--sx-violet-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rc-link:hover {
+  text-decoration: underline;
+}
+.rc-stat p {
+  font-size: 14px !important;
+}
+.rc-stat strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--sx-text);
+}
+.rc-table td:first-child {
+  width: 40px;
+}
+.rc-band {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.rc-band-high {
+  background: rgba(240, 165, 138, 0.18);
+  color: var(--sx-bad);
+}
+.rc-band-watch {
+  background: rgba(240, 210, 138, 0.16);
+  color: #f0d28a;
+}
+.rc-band-low {
+  background: rgba(143, 214, 180, 0.14);
+  color: var(--sx-good);
+}
