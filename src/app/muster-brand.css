@@ -72,21 +72,178 @@
 }
 .mx-header-nav {
   display: none;
-  gap: 34px;
+  align-items: center;
+  gap: 4px;
   font: 500 14px/1 var(--font-interface), system-ui, sans-serif;
 }
-.mx-header-nav a {
-  color: #4a3f55;
-  transition: color 0.2s ease;
+.mx-dd {
+  position: relative;
 }
-.mx-header-nav a:hover {
+.mx-dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font: inherit;
+  color: #4a3f55;
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.mx-dd-trigger:hover,
+.mx-dd[data-open] > .mx-dd-trigger {
+  color: var(--mx-violet);
+  background: rgba(91, 42, 122, 0.07);
+}
+.mx-header.is-dark .mx-dd-trigger {
+  color: rgba(246, 239, 230, 0.78);
+}
+.mx-header.is-dark .mx-dd-trigger:hover,
+.mx-header.is-dark .mx-dd[data-open] > .mx-dd-trigger {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.mx-dd-chev {
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+.mx-dd[data-open] .mx-dd-chev {
+  transform: rotate(180deg);
+}
+/* The positioner's top padding bridges the gap so the pointer can travel into the panel. */
+.mx-dd-pos {
+  position: absolute;
+  top: 100%;
+  left: -8px;
+  padding-top: 10px;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+.mx-dd[data-open] > .mx-dd-pos {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+}
+.mx-dd-panel {
+  width: 360px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(61, 26, 85, 0.1);
+  box-shadow:
+    0 1px 2px rgba(20, 12, 28, 0.04),
+    0 18px 40px -12px rgba(20, 12, 28, 0.22);
+  color: var(--mx-night);
+}
+.mx-dd-panel.is-wide {
+  width: 620px;
+}
+.mx-dd-groups {
+  display: grid;
+  gap: 4px;
+}
+.mx-dd-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mx-dd-title {
+  margin: 8px 12px 6px;
+  font: 600 11px/1 var(--font-interface), system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a7f95;
+}
+.mx-dd-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--mx-night);
+  transition: background-color 0.15s ease;
+}
+.mx-dd-item:hover,
+.mx-dd-item:focus-visible {
+  background: #f6f2f9;
+}
+.mx-dd-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f3eef7;
   color: var(--mx-violet);
 }
-.mx-header.is-dark .mx-header-nav a {
-  color: rgba(246, 239, 230, 0.72);
-}
-.mx-header.is-dark .mx-header-nav a:hover {
+.mx-dd-item:hover .mx-dd-icon {
+  background: var(--mx-violet);
   color: #fff;
+}
+.mx-dd-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mx-dd-name {
+  font: 500 14px/1.25 var(--font-interface), system-ui, sans-serif;
+  color: var(--mx-night);
+}
+.mx-dd-desc {
+  font: 400 13px/1.4 var(--font-interface), system-ui, sans-serif;
+  color: #6b6175;
+}
+.mx-dd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  padding: 12px;
+  border-top: 1px solid rgba(61, 26, 85, 0.08);
+  font: 500 14px/1 var(--font-interface), system-ui, sans-serif;
+  color: var(--mx-violet);
+  border-radius: 0 0 10px 10px;
+}
+.mx-dd-foot:hover {
+  background: #f6f2f9;
+}
+/* Resources sits near the right edge: anchor its panel so it stays on screen. */
+.mx-dd:nth-child(3) > .mx-dd-pos {
+  left: auto;
+  right: -180px;
+}
+.mx-header-ghost {
+  display: none;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: 500 14px/1 var(--font-interface), system-ui, sans-serif;
+  color: var(--mx-violet-deep);
+  border: 1px solid rgba(61, 26, 85, 0.18);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mx-header-ghost:hover {
+  border-color: var(--mx-violet);
+  background: rgba(91, 42, 122, 0.05);
+}
+.mx-header.is-dark .mx-header-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.mx-header.is-dark .mx-header-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 .mx-header-actions {
   display: flex;
@@ -120,14 +277,14 @@
   color: #fff;
 }
 
-/* Desktop menu from 1024px: with 7 links it wraps onto two lines below that. */
-.mx-header-nav > a,
+/* Desktop menu from 1024px; below that the hamburger opens the accordion menu. */
 .mx-header-cta {
   white-space: nowrap;
 }
 @media (min-width: 1024px) {
   .mx-header-nav,
-  .mx-header-cta {
+  .mx-header-cta,
+  .mx-header-ghost {
     display: inline-flex;
   }
   .mx-header-toggle {
@@ -225,24 +382,71 @@
 /* Neutralise the legacy ".nw-designed-site header nav > a" rules for the Muster header. */
 .nw-designed-site .mx-header .mx-header-nav {
   align-items: center;
+  gap: 4px;
 }
 .nw-designed-site .mx-header .mx-header-nav > a,
-.nw-designed-site .mx-header .mx-header-nav > a:last-child {
+.nw-designed-site .mx-header .mx-header-nav > a:last-child,
+.nw-designed-site .mx-header .mx-header-nav > a:last-child:hover {
   font-size: 14px;
   min-height: 0;
-  padding-inline: 0;
-  border-radius: 0;
+  padding-inline: 12px;
+  border-radius: 999px;
   background: transparent !important;
-}
-.nw-designed-site .mx-header .mx-header-nav > a:last-child {
   color: #4a3f55 !important;
 }
+.nw-designed-site .mx-header .mx-header-nav > a:hover {
+  color: var(--mx-violet) !important;
+  background: rgba(91, 42, 122, 0.07) !important;
+}
 .nw-designed-site .mx-header.is-dark .mx-header-nav > a:last-child {
-  color: rgba(246, 239, 230, 0.72) !important;
+  color: rgba(246, 239, 230, 0.78) !important;
 }
-.nw-designed-site .mx-header .mx-header-nav {
-  gap: 34px;
+.nw-designed-site .mx-header.is-dark .mx-header-nav > a:last-child:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
 }
-.nw-designed-site .mx-header .mx-header-nav > a:last-child:hover {
-  background: transparent !important;
+
+/* ---------- mobile accordion menu ---------- */
+.mx-mnav-list {
+  display: flex;
+  flex-direction: column;
 }
+.mx-mnav-group,
+.mobile-navigation.mx-mnav nav .mx-mnav-top {
+  border-bottom: 1px solid rgba(61, 26, 85, 0.1);
+}
+.mobile-navigation.mx-mnav .mx-mnav-group summary,
+.mobile-navigation.mx-mnav nav .mx-mnav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 2px;
+  list-style: none;
+  cursor: pointer;
+  font: 600 22px/1.1 var(--font-interface), system-ui, sans-serif !important;
+  letter-spacing: -0.02em !important;
+  color: var(--mx-night) !important;
+}
+.mx-mnav-group summary::-webkit-details-marker {
+  display: none;
+}
+.mx-mnav-group summary svg {
+  transition: transform 0.2s ease;
+  opacity: 0.6;
+}
+.mx-mnav-group[open] summary svg {
+  transform: rotate(180deg);
+}
+.mx-mnav-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 14px;
+}
+.mobile-navigation.mx-mnav nav .mx-mnav-group a {
+  display: block;
+  padding: 10px 2px;
+  font: 400 17px/1.3 var(--font-interface), system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  color: #4a3f55 !important;
+}
+
