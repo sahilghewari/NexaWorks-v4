@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 export const metadata = {
   title: "Automate CSM Meeting Prep and QBRs",
   description:
-    "Your CSMs spend half a day preparing for every QBR — stitching together call notes, tickets, and usage reports by hand. NexaWorks automates meeting prep: one brief per account with what changed, why it matters, and what to do next.",
+    "Stop spending half a day on every QBR. Muster writes one brief per account: what changed, why it matters and what to do next, from your own data.",
   alternates: { canonical: "/customer-success-ai/meeting-prep" },
 };
 

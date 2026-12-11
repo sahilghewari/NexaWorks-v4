@@ -54,10 +54,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: "Muster AI | Revenue Retention Assistant for CS Teams",
-    template: "%s | Muster AI: Revenue Retention Assistant for CS Teams",
+    template: "%s | Muster AI",
   },
   description:
-    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
+    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
   keywords: [
     "revenue retention",
     "Muster AI",
@@ -73,8 +73,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Muster AI | Revenue Retention Assistant for CS Teams",
     description:
-      "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
-    siteName: "NexaWorks",
+      "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
+    siteName: "Muster AI",
     type: "website",
     locale: "en_US",
     images: [

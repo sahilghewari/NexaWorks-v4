@@ -7,9 +7,9 @@ import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
 export const metadata: Metadata = {
-  title: { absolute: "Compare Muster: Gainsight, ChurnZero, Vitally Alternatives | Muster AI" },
+  title: { absolute: "Gainsight, ChurnZero and Vitally Alternative | Muster AI" },
   description:
-    "How Muster compares with Gainsight, ChurnZero, Vitally, Planhat, HubSpot and spreadsheets: published flat pricing, a free month, live in 48 hours, and AI that drafts for CSM approval.",
+    "How Muster compares with Gainsight, ChurnZero, Vitally, Planhat, HubSpot and spreadsheets: published pricing, a free month and live in 48 hours.",
   alternates: { canonical: "/compare" },
 };
 

@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How NexaWorks Technologies collects, uses and protects personal data across Muster AI, our websites and our AI Visibility Audits, including your rights under India's Digital Personal Data Protection Act, 2023.",
+    "How NexaWorks Technologies collects, uses and protects personal data across Muster AI and our websites, and your rights under India's DPDP Act, 2023.",
   alternates: { canonical: "/privacy" },
 };
 

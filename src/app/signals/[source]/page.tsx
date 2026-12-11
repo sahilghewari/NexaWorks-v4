@@ -7,6 +7,8 @@ export function generateStaticParams() {
   return signalSources.map((s) => ({ source: s.page }));
 }
 
+const titleCase = (s: string) => s.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+
 export async function generateMetadata({
   params,
 }: {
@@ -17,8 +19,8 @@ export async function generateMetadata({
   if (!info) return { title: "Signals" };
   const count = signals.filter((s) => s.source === info.slug).length;
   return {
-    title: `${info.label} Churn Signals: ${count} Early-Warning Signals`,
-    description: `The ${count} churn, renewal, and expansion signals hiding in ${info.label} — each with definition, detection logic, and false-positive notes. ${info.blurb}`,
+    title: `${titleCase(info.label)} Churn Signals: ${count} Early Warnings`,
+    description: `${count} churn and renewal warning signs hiding in ${info.label.toLowerCase()}, with how to detect each one and when it gives a false alarm.`,
     alternates: { canonical: `/signals/${info.page}` },
   };
 }

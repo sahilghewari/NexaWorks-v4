@@ -4,7 +4,7 @@ import FoundingTeam from "@/components/marketing/FoundingTeam";
 export const metadata = {
   title: "About the Founders",
   description:
-    "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams. Meet the founding team: Sahil, Mangala Sawant (Marketing & Sales) and Pavan Babar (Technology).",
+    "Meet the team behind Muster AI, the revenue retention assistant for CS teams, built by NexaWorks Technologies.",
   alternates: { canonical: "/about" },
 };
 

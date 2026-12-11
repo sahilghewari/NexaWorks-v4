@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 export const metadata = {
   title: "Health Scores Your CSMs Will Trust",
   description:
-    "Most health scores measure activity around the product, not value from it — which is why green accounts churn. NexaWorks designs and back-tests health scores against your actual renewal history, on the stack you already own.",
+    "Green accounts still churn because most health scores measure activity, not value. Muster gives every score its reasons and tests it against your renewals.",
   alternates: { canonical: "/customer-success-ai/health-score" },
 };
 

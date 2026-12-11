@@ -3,9 +3,9 @@ import { CheckCircle2, Clock3 } from "lucide-react";
 import "./security.css";
 
 export const metadata = {
-  title: { absolute: "Security | Muster AI: Revenue Retention Assistant for CS Teams" },
+  title: { absolute: "Security and Data Protection | Muster AI" },
   description:
-    "How Muster AI protects your customer data: separate workspaces, role-based access, encrypted credentials, an append-only audit trail and human approval before any customer email.",
+    "How Muster AI protects your data: separate workspaces, role-based access, encrypted credentials, a full audit trail and human approval on every email.",
   alternates: { canonical: "/security" },
 };
 

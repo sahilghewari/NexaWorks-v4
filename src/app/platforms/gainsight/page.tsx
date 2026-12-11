@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 export const metadata = {
   title: "For Gainsight Customers",
   description:
-    "Already on Gainsight? NexaWorks works alongside it — back-tested health scores, evidence-backed account briefs, and signal-layer intelligence delivered into the platform you own. No rip-and-replace.",
+    "Already on Gainsight? Muster works alongside it with health scores that show their reasons and account briefs backed by evidence. Nothing to rip out.",
   alternates: { canonical: "/platforms/gainsight" },
 };
 
