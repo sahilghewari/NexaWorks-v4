@@ -1,40 +1,42 @@
 export const metadata = {
   title: "Refund Policy",
   description:
-    "NexaWorks refund policy: all payments for our audits and consulting engagements are final and non-refundable.",
+    "How NexaWorks Technologies handles refunds for Muster AI subscriptions and for our one-time AI Visibility Audits.",
   alternates: { canonical: "/refund-policy" },
 };
 
 const sections = [
   {
-    h: "No refunds",
+    h: "Muster AI subscriptions",
     p: [
-      "All payments made to NexaWorks are final. We do not offer refunds once a payment has been completed — no exceptions for change of mind, delayed internal review, or results you disagree with.",
-      "This is because our work is custom, expert-delivered digital service: the AI Visibility Audit, Account Risk Snapshot, Signal Stack Audit, Intelligence Blueprint, and Intelligence Pilot all begin immediately upon payment confirmation, and the effort cannot be recovered or resold.",
+      "The Muster free trial needs no card, so there is nothing to refund: nothing is charged automatically when it ends.",
+      "Monthly plans can be cancelled at any time, so you are not billed again after you cancel. For any question about a subscription charge, write to hello@nexaworks.tech with your invoice and we will look into it.",
     ],
   },
   {
-    h: "Before you pay",
+    h: "AI Visibility Audits: no refunds",
     p: [
-      "To make sure the engagement is right for you before any money changes hands, we offer a free AI Visibility Snapshot and a pre-purchase discovery call. Please use them — and ask every question you have — before paying, because the payment cannot be reversed afterward.",
+      "Payments for our one-time AI Visibility Audits are final. We do not offer refunds once a payment has been completed, including for change of mind, delayed internal review or results you disagree with.",
+      "This is because each audit is custom, expert-delivered digital work that begins as soon as payment is confirmed, and the effort cannot be recovered or resold.",
+      "Please ask every question you have before you pay, because the payment cannot be reversed afterwards.",
     ],
   },
   {
     h: "Duplicate or erroneous charges",
     p: [
-      "If you were charged twice for the same engagement due to a technical error on our side, write to hello@nexaworks.tech within 7 days with your payment receipt. Genuine duplicate charges will be corrected; this is not a refund of the engagement itself.",
+      "If you were charged twice for the same purchase because of a technical error on our side, write to hello@nexaworks.tech within 7 days with your payment receipt. Genuine duplicate charges will be corrected.",
     ],
   },
   {
     h: "Chargebacks",
     p: [
-      "Initiating a chargeback or payment dispute with your bank instead of contacting us first is a violation of these terms and will end the engagement immediately, with no deliverable owed.",
+      "Please contact us before raising a chargeback or payment dispute with your bank. For audits, a chargeback raised without contacting us first ends the engagement immediately, with no deliverable owed.",
     ],
   },
   {
     h: "Questions",
     p: [
-      "If anything about scope, timeline, or deliverables is unclear before you pay, ask us first: hello@nexaworks.tech or +91 83569 54152.",
+      "hello@nexaworks.tech or +91 83569 54152.",
     ],
   },
 ];
@@ -50,7 +52,7 @@ export default function RefundPolicyPage() {
           Refund Policy
         </h1>
         <p className="text-sm mb-16" style={{ color: "var(--nw-ink-soft)" }}>
-          Last updated: October 8, 2026
+          Last updated: December 8, 2026
         </p>
         <div className="space-y-12">
           {sections.map((s) => (

@@ -119,7 +119,7 @@ export default function BacktesterPage() {
               Get a score that passes <ArrowRight size={18} className="ml-2" />
             </Link>
             <p className="text-sm self-center" style={{ color: "var(--nw-ink-soft)" }}>
-              Fixed scope. Fixed price. Built on your stack.
+              One published price. No implementation fee. 1 month free.
             </p>
           </div>
         </div>

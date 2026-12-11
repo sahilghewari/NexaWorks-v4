@@ -4,8 +4,8 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "NexaWorks",
-    "url": "https://nexaworks.tech",
-    "logo": "https://nexaworks.tech/logo.png",
+    "url": "https://mustercs.com",
+    "logo": "https://mustercs.com/logo.png",
     "description": "Elite AI automation agency specializing in production-grade agentic workflows, RAG systems, and enterprise Python pipelines.",
     "founder": {
       "@type": "Person",
@@ -22,7 +22,7 @@ export default function SchemaMarkup() {
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "Technical Sales",
-      "url": "https://nexaworks.tech/contact"
+      "url": "https://mustercs.com/contact"
     },
     "sameAs": [
       "https://www.linkedin.com/company/nexaworks"
@@ -33,8 +33,8 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "NexaWorks Engineering Hub",
-    "image": "https://nexaworks.tech/logo.png",
-    "url": "https://nexaworks.tech",
+    "image": "https://mustercs.com/logo.png",
+    "url": "https://mustercs.com",
     "telephone": "+918356954152",
     "address": {
       "@type": "PostalAddress",
@@ -53,10 +53,10 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "NexaWorks",
-    "url": "https://nexaworks.tech",
+    "url": "https://mustercs.com",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://nexaworks.tech/docs?q={search_term_string}",
+      "target": "https://mustercs.com/docs?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

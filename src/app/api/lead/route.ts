@@ -38,7 +38,7 @@ function esc(value: unknown): string {
 
 export async function POST(req: Request) {
   try {
-    const { name, email, source, asset, company, website, competitors, role, csmSeats, dataSources, referrer, submissionId, productEmails } = await req.json();
+    const { name, email, source, asset, company, website, competitors, role, csmSeats, dataSources, referrer, submissionId, productEmails, page } = await req.json();
     // Idempotency key: retries of the same form attempt reuse it. Included in
     // the notification so the CRM poller can dedupe duplicate submissions.
     const sid = submissionId || `no-sid-${Date.now()}`;
@@ -55,6 +55,7 @@ export async function POST(req: Request) {
     // 0. Trial signups are also saved to the "Trial signups" tab of the Google Sheet, so a
     // lead survives even if email fails. The signup counts as received if the sheet or the
     // founder email lands.
+    const signupPage = page === "/free-trial" || page === "/pricing" ? page : isFreeMonth ? "/free-trial" : "/pricing";
     let sheet: SheetStatus | "skipped" = "skipped";
     if (isSignalSeatTrial) {
       const tools = Array.isArray(dataSources) ? dataSources.map(String).join(", ") : "";
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
           teamSize: String(csmSeats || "").slice(0, 40),
           tools: tools.slice(0, 300),
           productEmails: productEmails === true,
-          page: isFreeMonth ? "/free-trial" : "/pricing",
+          page: signupPage,
           submissionId: String(sid).slice(0, 80),
         },
         "lead:sheet",
@@ -123,7 +124,7 @@ export async function POST(req: Request) {
             ? `New Snapshot Lead: ${name} — ${company || "no company"}`
             : `New Lead: ${name}`,
       html: `
-        <h2>New Lead Registration${isFreeMonth ? " (Muster Free Month, /free-trial)" : isSignalSeatTrial ? " (Muster AI Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
+        <h2>New Lead Registration${isFreeMonth ? ` (Muster Free Month, ${signupPage})` : isSignalSeatTrial ? " (Muster AI Trial)" : isRiskSnapshot ? " (Account Risk Snapshot)" : isSnapshot ? " (AI Visibility Snapshot)" : ""}</h2>
         <p><strong>Name:</strong> ${esc(name)}</p>
         <p><strong>Email:</strong> ${esc(email)}</p>
         ${company ? `<p><strong>Company:</strong> ${esc(company)}</p>` : ""}

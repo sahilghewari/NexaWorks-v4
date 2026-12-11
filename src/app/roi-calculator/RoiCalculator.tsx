@@ -226,8 +226,8 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
             Your estimated return
           </h2>
           <div className="roi-scenario">
-            <p className="roi-scenario-label">How much Muster helps</p>
-            <div className="roi-seg" role="group" aria-label="How much Muster helps">
+            <p className="roi-scenario-label">Your assumption</p>
+            <div className="roi-seg" role="group" aria-label="Your assumption">
               {(Object.keys(SCENARIOS) as ScenarioId[]).map((k) => (
                 <button
                   key={k}
@@ -243,15 +243,16 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
               {scenario === "custom" && <span className="roi-custom">Your own</span>}
             </div>
             <p className="roi-scenario-text">
-              Muster helps prevent <b>{inputs.churnCut}%</b> of your churn and saves each CSM{" "}
-              <b>{inputs.hoursSaved} hours</b> a week.
+              If you prevented <b>{inputs.churnCut}%</b> of your churn and saved each CSM{" "}
+              <b>{inputs.hoursSaved} hours</b> a week. These are starting points, not promises: a trial on your own
+              accounts shows the revenue at risk Muster actually catches.
             </p>
             <details className="roi-assume">
               <summary>
                 Change these numbers <ChevronDown size={15} aria-hidden="true" />
               </summary>
               <Field
-                label="Churn Muster helps prevent"
+                label="Churn you assume is prevented"
                 hint="Accounts saved because risk was spotted earlier and acted on."
                 value={inputs.churnCut}
                 onChange={set("churnCut")}
@@ -273,7 +274,7 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
             </details>
           </div>
 
-          <p className="roi-big-label">{r.net !== null ? "Net gain per year" : "Gain per year"}</p>
+          <p className="roi-big-label">{r.net !== null ? "Estimated net gain per year" : "Estimated gain per year"}</p>
           <p className="roi-big">{usd(r.net ?? r.gain)}</p>
 
           <div className="roi-kpis">
@@ -282,7 +283,7 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
               <strong>{r.roiMultiple !== null ? `${r.roiMultiple >= 100 ? Math.round(r.roiMultiple) : r.roiMultiple.toFixed(1)}x` : "Custom"}</strong>
             </div>
             <div>
-              <span>Pays for itself in</span>
+              <span>Would pay back in</span>
               <strong>
                 {r.paybackDays !== null
                   ? r.paybackDays > 365
@@ -306,7 +307,7 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
           <dl className="roi-lines">
             <div>
               <dt>
-                <i className="is-rev" /> Revenue kept
+                <i className="is-rev" /> Revenue you could keep
               </dt>
               <dd>{usd(r.revenueSaved)}</dd>
             </div>
@@ -334,7 +335,7 @@ function Calculator({ initial, syncUrl }: { initial: Inputs; syncUrl: boolean })
                 <b>{usdFull(r.revenueAtRisk)} lost a year</b>
               </li>
               <li>
-                <span>× {inputs.churnCut}% prevented with Muster</span>
+                <span>× {inputs.churnCut}% you assume is prevented</span>
                 <b>{usdFull(r.revenueSaved)} kept</b>
               </li>
               <li>

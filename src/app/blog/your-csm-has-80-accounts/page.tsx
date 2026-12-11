@@ -194,7 +194,7 @@ export default function Csm80AccountsBlogPage() {
             </p>
             <div className="mt-8">
               <Link
-                href="/muster"
+                href="/"
                 className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
                 style={{ backgroundColor: "var(--mx-violet)" }}
               >
@@ -262,7 +262,7 @@ export default function Csm80AccountsBlogPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6">
             <Link
-              href="/muster"
+              href="/"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "#fff", color: "#3d1a55" }}
             >

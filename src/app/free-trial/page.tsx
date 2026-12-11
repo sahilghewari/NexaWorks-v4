@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { MusterLockup } from "@/components/brand/MusterMark";
-import FreeTrialForm from "./FreeTrialForm";
+import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./free-trial.css";
 
 const TITLE = "Start a free month of Muster AI | Customer Success Platform";
@@ -331,7 +331,7 @@ export default function FreeTrialPage() {
               </ul>
             </div>
             <div className="ft-form-card">
-              <FreeTrialForm />
+              <FreeTrialForm placement="free-trial" />
             </div>
           </div>
         </section>

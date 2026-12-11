@@ -1,36 +1,47 @@
 import Link from "next/link";
-import { MusterLockup } from "@/components/brand/MusterMark";
+import { MusterMark } from "@/components/brand/MusterMark";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
-const COLUMNS = [
+/*
+ * Quiet footer in the style of steep.app: logo mark, four columns of small links on one grid,
+ * and a bottom row that lines up with the columns above. External links get a small arrow.
+ */
+
+const LINKEDIN = "https://www.linkedin.com/company/nexaworks";
+
+type FooterLink = { name: string; href: string };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { name: "Inside Muster", href: "/#product" },
+      { name: "Overview", href: "/#product" },
       { name: "Live demo", href: "/#tour" },
+      { name: "Use cases", href: "/use-cases" },
       { name: "Integrations", href: "/#integrations" },
+      { name: "Compare", href: "/compare" },
       { name: "Pricing", href: "/pricing" },
-      { name: "ROI calculator", href: "/roi-calculator" },
-      { name: "Security", href: "/security" },
-      { name: "FAQ", href: "/faq" },
     ],
   },
   {
-    title: "Get started",
+    title: "Resources",
     links: [
-      { name: "Book a demo", href: BOOK_DEMO_URL },
-      { name: "Watch the film", href: "/#film" },
+      { name: "Free risk check", href: "/tools/risk-check" },
+      { name: "ROI calculator", href: "/roi-calculator" },
+      { name: "How it works", href: "/#how" },
+      { name: "Security", href: "/security" },
       { name: "Community", href: "/community" },
+      { name: "FAQ", href: "/faq" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { name: "Terms of Service", href: "/terms" },
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Trial Terms", href: "/trial-terms" },
-      { name: "Refund Policy", href: "/refund-policy" },
-      { name: "Cancellation Policy", href: "/cancellation-policy" },
+      { name: "Terms of service", href: "/terms" },
+      { name: "Privacy policy", href: "/privacy" },
+      { name: "Trial terms", href: "/trial-terms" },
+      { name: "Refund policy", href: "/refund-policy" },
+      { name: "Cancellation policy", href: "/cancellation-policy" },
     ],
   },
   {
@@ -38,43 +49,62 @@ const COLUMNS = [
     links: [
       { name: "hello@nexaworks.tech", href: "mailto:hello@nexaworks.tech" },
       { name: "+91 83569 54152", href: "tel:+918356954152" },
+      { name: "Start free trial", href: "/free-trial" },
+      { name: "Book a demo", href: BOOK_DEMO_URL },
+      { name: "LinkedIn", href: LINKEDIN },
     ],
   },
 ];
+
+function FooterAnchor({ link }: { link: FooterLink }) {
+  if (link.href.startsWith("http")) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.name}
+        <span className="mx-footer-ext" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+    );
+  }
+  if (link.href.startsWith("mailto:") || link.href.startsWith("tel:")) {
+    return <a href={link.href}>{link.name}</a>;
+  }
+  return <Link href={link.href}>{link.name}</Link>;
+}
 
 // `enterprise` is kept for the shared chrome's signature; the footer is the same on every page.
 export default function Footer({}: { enterprise?: boolean }) {
   const year = new Date().getFullYear();
   return (
     <footer className="mx-footer">
-      <div className="mx-footer-inner">
-        <div className="mx-footer-brand">
-          <MusterLockup />
-          <p>The AI customer success manager.</p>
-        </div>
-        <div className="mx-footer-cols">
-          {COLUMNS.map((col) => (
-            <div key={col.title}>
-              <p className="mx-footer-h">{col.title}</p>
-              <ul>
-                {col.links.map((l) => (
-                  <li key={l.name}>
-                    {l.href.startsWith("http") ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer">
-                        {l.name}
-                      </a>
-                    ) : (
-                      <Link href={l.href}>{l.name}</Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div className="mx-footer-grid">
+        <Link href="/" className="mx-footer-mark" aria-label="Muster AI home">
+          <MusterMark height={26} />
+        </Link>
+        {COLUMNS.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <p className="mx-footer-h">{col.title}</p>
+            <ul>
+              {col.links.map((l) => (
+                <li key={l.name}>
+                  <FooterAnchor link={l} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="mx-footer-base">
-        <span>© {year} NexaWorks. Muster AI is a NexaWorks product.</span>
+
+      <div className="mx-footer-grid mx-footer-base">
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="mx-footer-social" aria-label="Muster on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+          </svg>
+        </a>
+        <span>© {year} NexaWorks Technologies</span>
+        <span>A NexaWorks product</span>
+        <span>1 month free, no card needed</span>
       </div>
     </footer>
   );

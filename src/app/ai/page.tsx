@@ -3,10 +3,10 @@ import AuditLanding from "@/components/marketing/ai-audit/AuditLanding";
 import "./audit.css";
 
 export const metadata: Metadata = {
-  title: "AI Visibility Audits",
+  title: { absolute: "AI Visibility Audits | NexaWorks Technologies" },
   description:
     "See how ChatGPT, Perplexity, Gemini and Claude describe your brand. Choose a $49 visibility diagnosis or a $99 detailed audit and prioritized action plan.",
-  alternates: { canonical: "/ai" },
+  alternates: { canonical: "https://nexaworks.tech/ai" },
   openGraph: {
     title: "AI Visibility Audits | NexaWorks",
     description:

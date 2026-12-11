@@ -25,7 +25,7 @@ const signalFirstWhen = [
 const faqs = [
   {
     q: "Isn't this page biased? You sell the signal layer.",
-    a: "We sell Muster, an AI customer success manager, and we will tell you honestly when a platform is the right answer instead. A customer who bought the wrong architecture churns, and we know what churn looks like. The 'when to buy' list above is real; we've sent prospects to platforms when they were the right answer.",
+    a: "We sell Muster, a revenue retention assistant for CS teams, and we will tell you honestly when a platform is the right answer instead. A customer who bought the wrong architecture churns, and we know what churn looks like. The 'when to buy' list above is real; we've sent prospects to platforms when they were the right answer.",
   },
   {
     q: "What does a CS platform implementation actually cost?",

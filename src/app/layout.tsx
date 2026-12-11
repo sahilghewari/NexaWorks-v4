@@ -6,23 +6,34 @@ import "./globals.css";
 import "./muster-brand.css";
 import "./marketing-system.css";
 
+/* Headlines: Bricolage Grotesque (OFL). Existing heading styles ask for weight 400, so the
+   SemiBold file is registered as 400/500 and Bold as 600/700. Italic is browser-slanted. */
 const displayFont = localFont({
   src: [
-    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
-    {
-      path: "./fonts/instrument-serif-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
+    { path: "./fonts/bricolage-600.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/bricolage-600.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/bricolage-700.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/bricolage-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-editorial",
   display: "swap",
-  fallback: ["Georgia"],
+  fallback: ["Arial"],
 });
+/* Body and interface text: Public Sans (OFL), variable weight. */
 const sansFont = localFont({
-  src: "./fonts/inter.woff2",
-  weight: "400 600",
+  src: [
+    { path: "./fonts/public-sans.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/public-sans-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   variable: "--font-interface",
+  display: "swap",
+  fallback: ["Arial"],
+});
+/* Card and small titles: Inter (OFL). */
+const titleFont = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 700",
+  variable: "--font-title",
   display: "swap",
   fallback: ["Arial"],
 });
@@ -42,27 +53,27 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Muster AI · The AI customer success manager",
-    template: "%s | Muster AI",
+    default: "Muster AI | Revenue Retention Assistant for CS Teams",
+    template: "%s | Muster AI: Revenue Retention Assistant for CS Teams",
   },
   description:
-    "Muster AI by NexaWorks is an AI customer success manager for B2B SaaS: it watches every account, shows the reason behind every health score, and drafts the follow-ups, renewals and QBRs. Your team approves. Free 2-month pilot, no implementation fee.",
+    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
   keywords: [
-    "AI customer success manager",
+    "revenue retention",
     "Muster AI",
-    "AI CSM",
+    "AI assistant for CSMs",
     "churn early warning",
     "customer success signals",
     "renewal risk alerts",
     "daily risk brief for CSMs",
     "B2B SaaS customer success",
   ],
-  metadataBase: new URL("https://nexaworks.tech"),
+  metadataBase: new URL("https://mustercs.com"),
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Muster AI · The AI customer success manager",
+    title: "Muster AI | Revenue Retention Assistant for CS Teams",
     description:
-      "Muster AI is the CSM, not CSM software: it watches every account, explains every score and drafts the work. Free 2-month pilot.",
+      "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
     siteName: "NexaWorks",
     type: "website",
     locale: "en_US",
@@ -71,14 +82,14 @@ export const metadata: Metadata = {
         url: "/og-image.webp",
         width: 1024,
         height: 1024,
-        alt: "Muster AI · The AI customer success manager",
+        alt: "Muster AI, the revenue retention assistant for CS teams",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muster AI · The AI customer success manager",
-    description: "Muster AI: an AI customer success manager that drafts the work. Your team approves it.",
+    title: "Muster AI | Revenue Retention Assistant for CS Teams",
+    description: "Protect the revenue you already won. Muster watches every account, warns you early and drafts the save. Your CSMs approve.",
     images: ["/og-image.webp"],
   },
 };
@@ -93,11 +104,11 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://nexaworks.tech/#organization",
-        name: "NexaWorks",
-        url: "https://nexaworks.tech",
-        logo: "https://nexaworks.tech/logo.png",
-        description: "Customer Intelligence for B2B SaaS",
+        "@id": "https://mustercs.com/#organization",
+        name: "NexaWorks Technologies",
+        url: "https://mustercs.com",
+        logo: "https://mustercs.com/logo.png",
+        description: "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams.",
         contactPoint: {
           "@type": "ContactPoint",
           email: "hello@nexaworks.tech",
@@ -106,25 +117,25 @@ export default function RootLayout({
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://nexaworks.tech/#muster",
+        "@id": "https://mustercs.com/#muster",
         name: "Muster AI",
         applicationCategory: "BusinessApplication",
-        url: "https://nexaworks.tech/muster",
+        url: "https://mustercs.com",
         publisher: {
-          "@id": "https://nexaworks.tech/#organization",
+          "@id": "https://mustercs.com/#organization",
         },
         description:
-          "An AI customer success manager for B2B SaaS. It watches every account across CRM, billing, support and product data, shows the reason behind every health score, and drafts outreach, save plays, renewal plans and QBR prep for human approval.",
+          "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
       },
       {
         "@type": "Service",
-        "@id": "https://nexaworks.tech/#service",
+        "@id": "https://mustercs.com/#service",
         name: "Muster AI",
         provider: {
-          "@id": "https://nexaworks.tech/#organization",
+          "@id": "https://mustercs.com/#organization",
         },
         description:
-          "An AI customer success manager for B2B SaaS CS teams: health scores with proof, a daily risk brief in Slack or email, renewal and expansion signals, and drafts your team approves. Starter $100 a month, Pro $625 a month, 1-month free trial.",
+          "Muster AI, the revenue retention assistant for CS teams: it watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval. Starter $100 a month, Pro $625 a month, Enterprise custom. No implementation fee. 1-month free trial, no card needed.",
       },
     ],
   };
@@ -132,7 +143,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${sansFont.variable} ${titleFont.variable} ${monoFont.variable}`}
       suppressHydrationWarning
     >
       <head>

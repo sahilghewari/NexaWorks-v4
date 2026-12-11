@@ -18,7 +18,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.label,
-      "item": `https://nexaworks.tech${item.href}`
+      "item": `https://mustercs.com${item.href}`
     }))
   };
 

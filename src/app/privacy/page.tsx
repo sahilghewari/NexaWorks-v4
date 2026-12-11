@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How NexaWorks collects, uses, and protects your information across nexaworks.tech and our paid engagements.",
+    "How NexaWorks Technologies collects, uses and protects personal data across Muster AI, our websites and our AI Visibility Audits, including your rights under India's Digital Personal Data Protection Act, 2023.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -9,48 +9,59 @@ const sections = [
   {
     h: "1. Who we are",
     p: [
-      "NexaWorks (“we”, “us”) is a consulting practice operated by Sahil Sanjay Ghewari, based in Mumbai, India. This policy explains what information we collect through nexaworks.tech and how we use it.",
+      "NexaWorks Technologies (“NexaWorks”, “we”, “us”), operated by Sahil Sanjay Ghewari and based in Mumbai, Maharashtra, India, builds and runs Muster AI (“Muster”), the revenue retention assistant for CS teams. This policy explains what personal data we collect through Muster, our websites (mustercs.com and nexaworks.tech) and our one-time AI Visibility Audits, and how we use it.",
+      "For the purposes of India's Digital Personal Data Protection Act, 2023 (the “DPDP Act”), NexaWorks is the data fiduciary for the personal data described here. Where we process your customers' data inside Muster on your behalf, your company decides why that data is processed, and we process it only to provide Muster to you.",
     ],
   },
   {
     h: "2. Information we collect",
     p: [
-      "Information you give us: when you request a snapshot, audit, or other engagement, we collect your name, work email, company name, website, competitors, and any details you include in our forms.",
-      "Payment information: payments are processed by Razorpay. We never see, receive, or store your card numbers, UPI IDs, or bank credentials — those go directly to Razorpay under their own privacy policy.",
-      "Automatic information: basic, anonymized analytics (pages visited, device type) to understand how the site is used. We do not run cross-site advertising trackers.",
+      "Information you give us: when you sign up for a trial, book a call, apply to our community or request an audit, we collect your name, work email, company, role, team size, the tools you use and anything else you include in our forms.",
+      "Workspace data: when you connect tools to Muster or upload a file, Muster stores the account, ticket, billing, email and other records those sources send, so it can watch your accounts and draft work for your team.",
+      "Payment information: audit payments are processed by Razorpay. We never see or store your card numbers, UPI IDs or bank credentials.",
+      "Usage information: our websites use Google Analytics to count visits and see which pages people use. We do not run cross-site advertising trackers.",
     ],
   },
   {
-    h: "3. How we use it",
+    h: "3. Why we use it",
     p: [
-      "To deliver what you asked for: snapshots, audits, reports, and follow-up communication about your engagement.",
-      "To notify you about your order status, delivery, and one follow-up to make sure your deliverable landed.",
-      "We do not sell your information, and we do not send marketing emails unless you explicitly ask for them.",
+      "To provide Muster: watching your accounts, warning your team about risk, drafting work for approval, and supporting you during setup.",
+      "To respond to your requests: setting up your trial, booking calls, delivering audits and replying to your questions.",
+      "To send product emails only if you opted in. You can unsubscribe at any time.",
+      "Your workspace data is used only to serve your own company. It is not used to train AI models and is never shared with other customers. We do not sell personal data.",
     ],
   },
   {
-    h: "4. Sharing",
+    h: "4. Who we share it with",
     p: [
-      "We share the minimum necessary with service providers who help us operate: Razorpay (payment processing) and our email provider (deliverable fulfillment). We do not share your data with data brokers or advertisers.",
-      "We may disclose information if required by law or to protect our legal rights.",
+      "We share the minimum needed with the service providers that help us run Muster and our websites: our hosting provider (India), Anthropic (AI processing, US), Resend (email delivery, US), Slack (notifications you turn on, US), Google (analytics and our internal records of signups) and Razorpay (audit payments). Our security page lists the providers that process workspace data.",
+      "We may disclose information if the law requires it or to protect our legal rights.",
     ],
   },
   {
-    h: "5. Retention and your rights",
+    h: "5. How long we keep it",
     p: [
-      "We keep engagement records for as long as needed to serve you and meet legal obligations. You may ask us at any time to correct or delete your personal information by writing to hello@nexaworks.tech — we will act on it promptly.",
+      "We keep personal data only as long as we need it for the purpose it was collected for, or as the law requires.",
+      "Muster workspace data: admins can export all workspace data at any time. Deleting a workspace starts a 7-day grace period, after which its data and files are permanently removed. If a free trial ends and you do not choose a plan, we keep the workspace for 30 days and then permanently delete it, as our trial terms describe.",
     ],
   },
   {
-    h: "6. Security",
+    h: "6. Your rights under the DPDP Act",
     p: [
-      "The site is served over HTTPS. Access to your information is limited to the founder and the systems needed to deliver your engagement. No system is perfectly secure, but we take reasonable steps to protect your data.",
+      "As a data principal, you can ask us to: tell you what personal data we hold about you and how we use it; correct, complete or update it; erase it when it is no longer needed for the purpose it was collected for; and withdraw consent you have given, with no effect on processing done before you withdrew it. You can also nominate another person to exercise these rights on your behalf.",
+      "To use any of these rights, or to raise a grievance, write to hello@nexaworks.tech. If you are not satisfied with our response, you may complain to the Data Protection Board of India.",
     ],
   },
   {
-    h: "7. Changes and contact",
+    h: "7. Security",
     p: [
-      "We may update this policy; the current version will always be posted here with its effective date.",
+      "Each company's Muster data is kept in its own workspace with role-based access. Data is encrypted in transit, and connected-app credentials and sign-in tokens are encrypted with AES-256-GCM before they are stored. Our security page describes what is in place today and what we are still working on.",
+    ],
+  },
+  {
+    h: "8. Changes and contact",
+    p: [
+      "We may update this policy. The current version is always posted here with the date it was last updated.",
       "Questions about your privacy: hello@nexaworks.tech or +91 83569 54152.",
     ],
   },
@@ -67,7 +78,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm mb-16" style={{ color: "var(--nw-ink-soft)" }}>
-          Last updated: October 8, 2026
+          Last updated: December 8, 2026
         </p>
         <div className="space-y-12">
           {sections.map((s) => (
