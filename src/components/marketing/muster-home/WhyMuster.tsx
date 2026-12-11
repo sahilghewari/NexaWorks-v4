@@ -124,7 +124,7 @@ export default function WhyMuster() {
   }, []);
 
   return (
-    <section ref={ref} id="why" className={`wm${seen ? " is-in" : ""}`} aria-labelledby="why-title">
+    <section ref={ref} id="product" className={`wm${seen ? " is-in" : ""}`} aria-labelledby="why-title">
       <div className="wm-wrap">
         <h2 id="why-title" className="wm-title">
           A new kind of <em>retention platform</em>

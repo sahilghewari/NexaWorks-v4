@@ -51,6 +51,8 @@ const ease = (t: number) =>
 const ASSEMBLED = 0.42;
 const SWAP_FROM = 0.56;
 const SWAP_LEN = 0.18;
+const TYPE_FROM = 0.1;
+const TYPE_LEN = 0.38;
 
 function useAssembly(sectionRef: React.RefObject<HTMLElement | null>) {
   const [isStatic, setStatic] = useState(false);
@@ -63,9 +65,11 @@ function useAssembly(sectionRef: React.RefObject<HTMLElement | null>) {
     const cards = Array.from(
       section.querySelectorAll<HTMLElement>("[data-card]"),
     );
+    const typed = section.querySelector<HTMLElement>(".ah-typed")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const narrow = window.matchMedia("(max-width: 899px)");
     let raf = 0;
+    let shown = -1;
 
     // Where each card starts: its centre as a fraction of the stage, turned into a pixel offset
     // from the card's final slot. Measured on load and on resize.
@@ -97,6 +101,14 @@ function useAssembly(sectionRef: React.RefObject<HTMLElement | null>) {
       section.style.setProperty("--out", clamp01(swap * 2).toFixed(4));
       section.style.setProperty("--in", clamp01(swap * 2 - 1).toFixed(4));
       section.dataset.copyGone = copy < 0.5 ? "true" : "false";
+      // The question types itself in as you scroll: placeholder first, then letter by letter
+      // while the cards fly in, finished just after the Ask bar lands.
+      const n = Math.round(QUESTION.length * clamp01((p - TYPE_FROM) / TYPE_LEN));
+      if (n !== shown) {
+        shown = n;
+        typed.textContent = QUESTION.slice(0, n);
+        section.dataset.typing = n === 0 ? "empty" : n === QUESTION.length ? "done" : "on";
+      }
       for (const c of cards) {
         const d = Number(c.dataset.delay ?? 0);
         c.style.setProperty(
@@ -443,8 +455,9 @@ function Slots() {
       <Card name="ask" fx={0.62} fy={0.8} delay={0.06}>
         <Sparkles className="ah-violet" />
         <span className="ah-ask-text">
-          {QUESTION}
+          <span className="ah-typed" />
           <i className="ah-caret" />
+          <span className="ah-ph">Ask anything about your accounts</span>
         </span>
         <span className="ah-send">
           <ArrowUp />
@@ -515,6 +528,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
+      data-typing="empty"
       className={`ah${isStatic ? " is-static" : ""}`}
       aria-labelledby="mh-hero-title"
     >
@@ -538,9 +552,6 @@ export default function Hero() {
 
         <div className="ah-copy">
           <Backers />
-          <p className="mh-eyebrow mh-eyebrow-dark">
-            <span className="mh-live" /> Revenue retention for CS teams
-          </p>
           <h1 id="mh-hero-title">
             Protect the revenue <em>you already won.</em>
           </h1>

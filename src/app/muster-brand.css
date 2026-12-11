@@ -135,63 +135,90 @@
   }
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer (quiet, one grid, steep.app style) ---------- */
 .mx-footer {
-  background: #fbf9fd;
-  border-top: 1px solid rgba(61, 26, 85, 0.08);
+  background: #f4f2f6;
   font-family: var(--font-interface), Inter, system-ui, sans-serif;
-  color: #5d5368;
+  color: #6f6679;
 }
-.mx-footer-inner {
-  max-width: 1160px;
+.mx-footer-grid {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 72px 24px 48px;
+  padding: 88px 24px 72px;
   display: grid;
-  grid-template-columns: 1fr 2.4fr;
-  gap: 48px;
-}
-.mx-footer-brand p {
-  margin-top: 14px;
-  font-size: 14px;
-}
-.mx-footer-cols {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.35fr;
+  grid-template-columns: 1.1fr repeat(4, 1fr);
   gap: 32px;
 }
+.mx-footer-mark {
+  align-self: start;
+  display: inline-flex;
+  color: #1d1526;
+}
 .mx-footer-h {
-  font: 500 11px/1 var(--font-technical), ui-monospace, monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9a90a4;
-  margin-bottom: 16px;
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1526;
 }
 .mx-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
   font-size: 14px;
 }
 .mx-footer a {
-  color: #3a3045;
+  color: #6f6679;
   transition: color 0.2s ease;
 }
 .mx-footer a:hover {
-  color: var(--mx-violet);
+  color: #1d1526;
+}
+.mx-footer-ext {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.7;
 }
 .mx-footer-base {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 22px 24px 32px;
-  border-top: 1px solid rgba(61, 26, 85, 0.08);
-  font-size: 12px;
-  color: #9a90a4;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  align-items: center;
+  font-size: 13px;
+  color: #8a8195;
+  position: relative;
 }
-@media (max-width: 860px) {
-  .mx-footer-inner {
-    grid-template-columns: 1fr;
-  }
-  .mx-footer-cols {
+.mx-footer-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  border-top: 1px solid rgba(29, 21, 38, 0.1);
+}
+.mx-footer-social {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+.mx-footer-social svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+@media (max-width: 900px) {
+  .mx-footer-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 40px 24px;
+    padding: 64px 24px 48px;
+  }
+  .mx-footer-mark {
+    grid-column: 1 / -1;
+  }
+  .mx-footer-base {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 24px;
   }
 }
 

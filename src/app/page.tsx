@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Hero from "@/components/marketing/muster-home/Hero";
 import WhyMuster from "@/components/marketing/muster-home/WhyMuster";
-import ProductTabs from "@/components/marketing/muster-home/ProductTabs";
+import { LogoStrip, Problem, HowItWorks, Guardrails, UseCasesStrip } from "@/components/marketing/muster-home/HomeSections";
+import SmoothScroll from "@/components/marketing/muster-home/SmoothScroll";
+import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import ProductTour from "@/components/marketing/muster-home/ProductTour";
 import Connectors from "@/components/marketing/muster-home/Connectors";
 import Faq from "@/components/marketing/muster-home/Faq";
-import SignalBento from "@/components/marketing/SignalBento";
 import "./signal-surfaces.css";
 import "./muster-home.css";
-import { BOOK_DEMO_LINK } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: { absolute: "Muster AI | Revenue Retention Assistant for CS Teams" },
@@ -22,33 +20,13 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="mh">
+      <SmoothScroll />
       <Hero />
+      <LogoStrip />
       <WhyMuster />
 
-      <section className="mh-section" id="product" aria-labelledby="product-title">
-        <div className="mh-wrap">
-          <header className="mh-head">
-            <p className="mh-eyebrow">Inside Muster</p>
-            <h2 id="product-title">
-              Where revenue <em>gets protected.</em>
-            </h2>
-          </header>
-          <ProductTabs />
-        </div>
-      </section>
-
-      <section className="mh-section mh-section-tint" aria-labelledby="story-title">
-        <div className="mh-wrap">
-          <header className="mh-head">
-            <p className="mh-eyebrow">Health with proof</p>
-            <h2 id="story-title">
-              A healthy score. <em>An incomplete story.</em>
-            </h2>
-            <p>The score says green. The signals say otherwise. Muster reads them all.</p>
-          </header>
-          <SignalBento />
-        </div>
-      </section>
+      <Problem />
+      <HowItWorks />
 
       <section className="mh-section" id="tour" aria-labelledby="tour-title">
         <div className="mh-wrap">
@@ -62,6 +40,9 @@ export default function Home() {
         </div>
         <ProductTour />
       </section>
+
+      <Guardrails />
+      <UseCasesStrip />
 
       <section className="mh-section mh-section-tint" id="integrations" aria-labelledby="int-title">
         <div className="mh-wrap">
@@ -88,22 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mh-final" aria-labelledby="final-title">
-        <div className="mh-hero-glow" aria-hidden="true" />
-        <div className="mh-wrap">
-          <h2 id="final-title">
-            See Muster on <em>your own accounts.</em>
-          </h2>
-          <div className="mh-hero-ctas">
-            <Link {...BOOK_DEMO_LINK} className="mh-btn mh-btn-light">
-              Book a demo <ArrowUpRight size={16} />
-            </Link>
-            <Link href="#tour" className="mh-btn mh-btn-outline">
-              Try the live demo
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FreeMonth />
     </div>
   );
 }
