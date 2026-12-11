@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata = {
   title: "Your CSM Has 80 Accounts. Which 10 Need Them Today?",
   description:
-    "Why Customer Success is becoming less about monitoring dashboards and more about prioritising the right actions. How Muster AI helps CSMs focus on the accounts that need attention today.",
+    "Customer success is moving from watching dashboards to picking the right actions. How Muster helps CSMs focus on the accounts that need them today.",
   alternates: { canonical: "/blog/your-csm-has-80-accounts" },
   openGraph: {
     title: "Your CSM Has 80 Accounts. Which 10 Need Them Today?",

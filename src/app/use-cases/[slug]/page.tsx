@@ -6,6 +6,7 @@ import { USE_CASES, useCaseBySlug as findUseCase } from "@/data/use-cases";
 import { FlagCard, lookFor } from "@/components/marketing/use-cases/UseCaseParts";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
+import { OG_IMAGES } from "@/lib/og";
 
 export function generateStaticParams() {
   return USE_CASES.map((u) => ({ slug: u.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${u.metaTitle} | Muster AI` },
     description: u.metaDescription,
     alternates: { canonical: `/use-cases/${u.slug}` },
-    openGraph: { title: `${u.metaTitle} | Muster AI`, description: u.metaDescription },
+    openGraph: { title: `${u.metaTitle} | Muster AI`, description: u.metaDescription, images: OG_IMAGES },
   };
 }
 

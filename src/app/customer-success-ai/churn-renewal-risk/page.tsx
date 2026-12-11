@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 export const metadata = {
   title: "Churn and Renewal Risk Detection for B2B SaaS",
   description:
-    "Churn doesn't start at renewal — it starts months earlier in signals your team can see but isn't reading together. How NexaWorks detects renewal risk across CRM, calls, tickets, and product data, and what to do about it.",
+    "Churn starts months before the renewal date. See how Muster spots renewal risk across your CRM, calls, tickets and product data, and what to do next.",
   alternates: { canonical: "/customer-success-ai/churn-renewal-risk" },
 };
 
