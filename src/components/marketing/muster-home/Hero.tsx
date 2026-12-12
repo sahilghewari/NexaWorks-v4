@@ -148,13 +148,24 @@ function useAssembly(sectionRef: React.RefObject<HTMLElement | null>) {
     };
 
     setup();
-    // Fonts change card sizes slightly once loaded.
-    void document.fonts?.ready.then(() => {
+    // Cards stay hidden until they are measured with the final fonts, then fade in at their
+    // start spots, so they never flash in the wrong place or jump.
+    let cancelled = false;
+    const fontsReady = Promise.race([
+      document.fonts?.ready ?? Promise.resolve(),
+      new Promise((r) => setTimeout(r, 900)),
+    ]);
+    void fontsReady.then(() => {
+      if (cancelled) return;
       if (!reduce.matches && !narrow.matches) onResize();
+      requestAnimationFrame(() => {
+        if (!cancelled) section.dataset.ready = "true";
+      });
     });
     reduce.addEventListener("change", setup);
     narrow.addEventListener("change", setup);
     return () => {
+      cancelled = true;
       reduce.removeEventListener("change", setup);
       narrow.removeEventListener("change", setup);
       window.removeEventListener("scroll", onScroll);
@@ -252,6 +263,22 @@ const STEPS = [
 const QUESTION = "Which renewals are at risk this quarter?";
 
 /* ---------------- pieces ---------------- */
+
+/** Splits a line into words that rise in one after another on load (CSS only, no JS). */
+function Words({ text, from = 0 }: { text: string; from?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i}>
+          <span className="ah-w" style={{ "--i": from + i } as CSSProperties}>
+            {w}
+          </span>
+          {i < text.split(" ").length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
 
 function Card({
   name,
@@ -551,15 +578,20 @@ export default function Hero() {
         />
 
         <div className="ah-copy">
-          <Backers />
+          <div className="ah-rise" style={{ "--d": "0s" } as CSSProperties}>
+            <Backers />
+          </div>
           <h1 id="mh-hero-title">
-            Protect the revenue <em>you already won.</em>
+            <Words text="Protect the revenue" />{" "}
+            <em>
+              <Words text="you already won." from={3} />
+            </em>
           </h1>
-          <p className="mh-hero-sub">
+          <p className="mh-hero-sub ah-rise" style={{ "--d": "0.75s" } as CSSProperties}>
             Muster watches every account, warns you while a renewal can still be
             saved, and drafts the save. Your CSMs approve.
           </p>
-          <div className="mh-hero-ctas">
+          <div className="mh-hero-ctas ah-rise" style={{ "--d": "0.9s" } as CSSProperties}>
             <Link
               href="/free-trial"
               className="mh-btn mh-btn-light"
@@ -574,7 +606,7 @@ export default function Hero() {
               Book a 15-min call <ArrowUpRight size={16} />
             </Link>
           </div>
-          <p className="mh-hero-note">
+          <p className="mh-hero-note ah-rise" style={{ "--d": "1.02s" } as CSSProperties}>
             1 month free, no card needed. Or{" "}
             <Link href="#tour">try the live demo</Link>.
           </p>

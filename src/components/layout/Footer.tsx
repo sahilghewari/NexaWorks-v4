@@ -16,7 +16,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { name: "Overview", href: "/#product" },
-      { name: "Live demo", href: "/#tour" },
+      { name: "Product tour", href: "/#tour" },
       { name: "Use cases", href: "/use-cases" },
       { name: "Integrations", href: "/#integrations" },
       { name: "Compare", href: "/compare" },
@@ -80,7 +80,7 @@ export default function Footer({}: { enterprise?: boolean }) {
     <footer className="mx-footer">
       <div className="mx-footer-grid">
         <Link href="/" className="mx-footer-mark" aria-label="Muster AI home">
-          <MusterMark height={26} />
+          <MusterMark height={36} />
         </Link>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title}>

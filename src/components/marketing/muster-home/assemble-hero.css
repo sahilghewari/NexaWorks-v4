@@ -803,3 +803,78 @@
     max-width: 760px;
   }
 }
+
+/* ---------- launch animation ---------- */
+/* Headline words rise out of a soft blur one after another; the rest of the copy follows. */
+.ah-w {
+  display: inline-block;
+}
+.ah-card {
+  /* Hidden until JS has measured each card's start spot (see data-ready in Hero.tsx). */
+  visibility: hidden;
+}
+.ah[data-ready="true"] .ah-card,
+.ah.is-static .ah-card {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ah-w {
+    animation: ah-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.07s);
+  }
+  .ah-rise {
+    animation: ah-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  /* Opacity, blur and the separate `scale` property only: the scroll-driven `transform`
+     keeps working while a card fades in, and "backwards" hands opacity back afterwards. */
+  .ah[data-ready="true"] .ah-card {
+    animation: ah-card-in 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .ah[data-ready="true"] .ah-arr {
+    animation-delay: 0.55s;
+  }
+  .ah[data-ready="true"] .ah-health {
+    animation-delay: 0.7s;
+  }
+  .ah[data-ready="true"] .ah-draft {
+    animation-delay: 0.85s;
+  }
+  .ah[data-ready="true"] .ah-ask {
+    animation-delay: 1s;
+  }
+}
+@keyframes ah-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes ah-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ah-card-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}

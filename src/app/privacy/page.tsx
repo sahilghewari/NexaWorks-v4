@@ -9,7 +9,7 @@ const sections = [
   {
     h: "1. Who we are",
     p: [
-      "NexaWorks Technologies (“NexaWorks”, “we”, “us”), operated by Sahil Sanjay Ghewari and based in Mumbai, Maharashtra, India, builds and runs Muster AI (“Muster”), the revenue retention assistant for CS teams. This policy explains what personal data we collect through Muster, our websites (mustercs.com and nexaworks.tech) and our one-time AI Visibility Audits, and how we use it.",
+      "NexaWorks Technologies (“NexaWorks”, “we”, “us”), based in Mumbai, Maharashtra, India, builds and runs Muster AI (“Muster”), the revenue retention assistant for CS teams. This policy explains what personal data we collect through Muster, our websites (mustercs.com and nexaworks.tech) and our one-time AI Visibility Audits, and how we use it.",
       "For the purposes of India's Digital Personal Data Protection Act, 2023 (the “DPDP Act”), NexaWorks is the data fiduciary for the personal data described here. Where we process your customers' data inside Muster on your behalf, your company decides why that data is processed, and we process it only to provide Muster to you.",
     ],
   },

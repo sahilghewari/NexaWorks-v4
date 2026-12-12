@@ -11,7 +11,7 @@ const sections = [
   {
     h: "1. Who these terms are with",
     p: [
-      "Muster AI (\"Muster\"), the revenue retention assistant for CS teams, is built and run by NexaWorks Technologies (\"NexaWorks\"), operated by Sahil Sanjay Ghewari and based in Mumbai, Maharashtra, India. These trial terms apply when you or your company start a free trial of Muster. Our general Terms of Service and Privacy Policy also apply. Where they differ, these trial terms win for the trial.",
+      "Muster AI (\"Muster\"), the revenue retention assistant for CS teams, is built and run by NexaWorks Technologies (\"NexaWorks\"), based in Mumbai, Maharashtra, India. These trial terms apply when you or your company start a free trial of Muster. Our general Terms of Service and Privacy Policy also apply. Where they differ, these trial terms win for the trial.",
     ],
   },
   {
