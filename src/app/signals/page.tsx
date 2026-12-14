@@ -4,9 +4,9 @@ import SignalMatrix from "@/components/signals/SignalMatrix";
 import { signalSources, signals } from "@/data/signals";
 
 export const metadata = {
-  title: "Customer Signal Library: 40 Churn, Renewal & Expansion Signals",
+  title: "Churn Signal Library: 40 Signals for CS Teams",
   description:
-    "40 churn, renewal, and expansion signals organized by data source — each with a definition, concrete detection logic, and honest false-positive notes. The citable reference for B2B SaaS CS teams.",
+    "40 churn, renewal and expansion signals, sorted by data source. Each has a definition, how to detect it and when it gives a false alarm.",
   alternates: { canonical: "/signals" },
 };
 

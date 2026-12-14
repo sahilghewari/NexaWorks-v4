@@ -6,6 +6,7 @@ import { COMPARE_CHECKED, COMPETITORS, competitorBySlug } from "@/data/compare";
 import { Mono, MusterBadge, VsCard } from "@/components/marketing/compare/CompareParts";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
+import { OG_IMAGES } from "@/lib/og";
 
 export function generateStaticParams() {
   return COMPETITORS.map((c) => ({ slug: c.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${c.metaTitle} | Muster AI` },
     description: c.metaDescription,
     alternates: { canonical: `/compare/${c.slug}` },
-    openGraph: { title: `${c.metaTitle} | Muster AI`, description: c.metaDescription },
+    openGraph: { title: `${c.metaTitle} | Muster AI`, description: c.metaDescription, images: OG_IMAGES },
   };
 }
 

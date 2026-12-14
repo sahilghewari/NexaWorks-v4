@@ -7,6 +7,7 @@ import { PLANS, EXTRA_USER, FAQS as PRICING_FAQS } from "@/app/pricing/plans";
 import { MUSTER_FAQS } from "@/components/marketing/muster-home/faqs";
 import { USE_CASES } from "@/data/use-cases";
 import { COMPETITORS, COMPARE_CHECKED } from "@/data/compare";
+import { signalSources, signals } from "@/data/signals";
 
 export const SITE = "https://mustercs.com";
 
@@ -43,6 +44,26 @@ const MAIN_PAGES: [string, string, string][] = [
   ["Privacy policy", "/privacy", "How personal data is handled, including rights under India's DPDP Act."],
 ];
 
+const GUIDES: [string, string, string][] = [
+  ["Renewal risk at 90, 60 and 30 days", "/guides/renewal-risk", "A renewal-risk playbook with checklists for each stage before the renewal date."],
+  ["Health scores that predict churn", "/guides/customer-health-score", "What separates predictive health scores from decorative ones, and how to test yours."],
+  ["Why healthy accounts churn", "/guides/green-then-gone", "A post-mortem framework for accounts that churned while their health score was green."],
+  ["From dashboards to attention lists", "/guides/attention-list", "How to build a daily list of the accounts that need a CSM today, from signals you already have."],
+  ["Your CSM has 80 accounts. Which 10 need them today?", "/blog/your-csm-has-80-accounts", "Why customer success is moving from watching dashboards to choosing the right actions."],
+  ["Customer success AI for B2B SaaS", "/customer-success-ai", "What customer success AI does, and how Muster applies it to churn and renewal risk."],
+];
+
+const TOOLS: [string, string, string][] = [
+  ["Health score back-tester", "/tools/health-score-back-tester", "Paste your score history and see whether your health score would have caught your churn. Runs in the browser."],
+  ["Signal stack audit", "/tools/signal-stack-audit", "15 questions about your CS data stack, then a map of the churn signals you can and cannot see."],
+];
+
+const signalSourcePages = () =>
+  signalSources.map((s) => {
+    const n = signals.filter((x) => x.source === s.slug).length;
+    return link(`${s.label} churn signals`, `/signals/${s.page}`, `${n} churn and renewal warning signs found in ${s.label} data, with detection logic and false alarms.`);
+  }).concat(link("Salesforce churn signals", "/signals/salesforce", "Churn and renewal warning signs in Salesforce fields and history, and how to detect them."));
+
 const link = (title: string, path: string, note: string) => `- [${title}](${SITE}${path}): ${note}`;
 
 export function llmsTxt() {
@@ -66,6 +87,18 @@ export function llmsTxt() {
     "## Comparisons",
     "",
     ...COMPETITORS.map((c) => link(`Muster vs ${c.name}`, `/compare/${c.slug}`, c.metaDescription)),
+    "",
+    "## Guides",
+    "",
+    ...GUIDES.map(([t, p, n]) => link(t, p, n)),
+    "",
+    "## Churn signal library",
+    "",
+    ...signalSourcePages(),
+    "",
+    "## Free tools",
+    "",
+    ...TOOLS.map(([t, p, n]) => link(t, p, n)),
     "",
     "## Optional",
     "",
@@ -125,5 +158,8 @@ export function llmsFullTxt() {
   }
 
   out.push("## Pages", "", ...MAIN_PAGES.map(([t, p, n]) => link(t, p, n)), "");
+  out.push("## Guides", "", ...GUIDES.map(([t, p, n]) => link(t, p, n)), "");
+  out.push("## Churn signal library", "", ...signalSourcePages(), "");
+  out.push("## Free tools", "", ...TOOLS.map(([t, p, n]) => link(t, p, n)), "");
   return out.join("\n");
 }

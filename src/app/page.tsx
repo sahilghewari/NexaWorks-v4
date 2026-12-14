@@ -13,7 +13,7 @@ import "./muster-home.css";
 export const metadata: Metadata = {
   title: { absolute: "Muster AI | Revenue Retention Assistant for CS Teams" },
   description:
-    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval.",
+    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
   alternates: { canonical: "/" },
 };
 

@@ -3,17 +3,19 @@ import { COMPARISON, DEMO_URL, FAQS, NOT_INCLUDED, TRIAL_URL, USERS_NOTE } from 
 import { PlansSection } from "./PricingClient";
 import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./pricing.css";
+import { OG_IMAGES } from "@/lib/og";
 
 export const metadata = {
-  title: { absolute: "Pricing | Muster AI: Revenue Retention Assistant for CS Teams" },
+  title: { absolute: "Pricing: Starter $100, Pro $625 a Month | Muster AI" },
   description:
     "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Pricing | Muster AI: Revenue Retention Assistant for CS Teams",
+    title: "Pricing | Muster AI",
     description:
       "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
     url: "/pricing",
+    images: OG_IMAGES,
   },
 };
 

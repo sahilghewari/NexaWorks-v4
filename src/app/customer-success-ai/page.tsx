@@ -4,7 +4,7 @@ import { ArrowRight, Check, Layers, Database, ScanSearch, FileText, Zap } from "
 export const metadata = {
   title: "Customer Success AI for B2B SaaS",
   description:
-    "Customer Success AI that works as a signal layer on top of the CS platform you already own — finding the churn, renewal, and expansion signals hiding across your CRM, calls, tickets, and product data, and turning them into action.",
+    "Customer success AI for B2B SaaS. Muster reads your CRM, calls, tickets and product data, finds churn and renewal risk, and drafts the save for your CSMs.",
   alternates: { canonical: "/customer-success-ai" },
 };
 

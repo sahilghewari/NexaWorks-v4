@@ -9,7 +9,7 @@ import { BOOK_DEMO_URL } from "@/lib/booking";
 export const metadata: Metadata = {
   title: { absolute: "Use Cases: Churn, Renewals and Expansion | Muster AI" },
   description:
-    "How Muster helps CS teams with renewal risk, renewal forecasts, champion loss, usage drops, stalled onboarding, failed payments and expansion. One assistant, every account watched.",
+    "How Muster helps CS teams with renewal risk, forecasts, champion loss, usage drops, stalled onboarding, failed payments and expansion.",
   alternates: { canonical: "/use-cases" },
 };
 

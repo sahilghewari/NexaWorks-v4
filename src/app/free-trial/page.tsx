@@ -17,16 +17,17 @@ import {
 import { MusterLockup } from "@/components/brand/MusterMark";
 import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./free-trial.css";
+import { OG_IMAGES } from "@/lib/og";
 
 const TITLE = "Start a free month of Muster AI | Customer Success Platform";
 const DESCRIPTION =
-  "Try Muster free for a month. See every account's risk in one place, built from your CRM, email, calls, support and product data. No credit card, up to 5 users, setup help included.";
+  "Try Muster free for a month. See every account's risk in one place, from your CRM, email, calls and support data. No card, up to 5 users.";
 
 export const metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/free-trial" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/free-trial" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/free-trial", images: OG_IMAGES },
 };
 
 const SCATTER = [
