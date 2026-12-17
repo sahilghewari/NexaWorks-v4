@@ -27,7 +27,7 @@ export type Competitor = {
 
 /** Rows every page shares on the Muster side. */
 const M = {
-  price: "Published: Starter $100 a month, Pro $625 a month. Flat price, 5 users included, $20 for each extra user",
+  price: "Published: Starter $49, Growth $99, Pro $625 a month. Flat price, 5 to 20 users included, $20 for each extra user",
   trial: "1 month free, no card needed",
   setup: "Days. First risk brief within 48 hours. No implementation project, no admin to hire",
   ai: "13 AI agents watch every account and draft the work. Every customer email waits for CSM approval",
@@ -50,7 +50,7 @@ export const COMPETITORS: Competitor[] = [
     reasons: [
       {
         title: "A price you can see",
-        body: "Gainsight's pricing page says “Request Pricing”. Muster is $100 or $625 a month, flat, on our pricing page.",
+        body: "Gainsight's pricing page says “Request Pricing”. Muster starts at $49 a month, flat, on our pricing page.",
       },
       {
         title: "Try it before you buy it",
@@ -86,7 +86,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "How much does Gainsight cost?",
-        a: `Gainsight does not publish prices; its pricing page asks you to request pricing (checked ${COMPARE_CHECKED}). Muster is $100 a month on Starter and $625 a month on Pro.`,
+        a: `Gainsight does not publish prices; its pricing page asks you to request pricing (checked ${COMPARE_CHECKED}). Muster is $49 a month on Starter, $99 on Growth and $625 on Pro.`,
       },
       {
         q: "Can I import from Gainsight?",
@@ -112,7 +112,7 @@ export const COMPETITORS: Competitor[] = [
     reasons: [
       {
         title: "No sales call to see a price",
-        body: "ChurnZero does not publish pricing. Muster is $100 or $625 a month, flat, with 5 users included.",
+        body: "ChurnZero does not publish pricing. Muster starts at $49 a month, flat, with 5 users included.",
       },
       {
         title: "A free month",
@@ -144,7 +144,7 @@ export const COMPETITORS: Competitor[] = [
     faqs: [
       {
         q: "How much does ChurnZero cost?",
-        a: "ChurnZero does not publish pricing on its site. Muster is $100 a month on Starter and $625 a month on Pro, with 5 users included.",
+        a: "ChurnZero does not publish pricing on its site. Muster is $49 a month on Starter, $99 on Growth and $625 on Pro, with 5 users included.",
       },
       {
         q: "Does Muster have AI agents like ChurnZero?",
@@ -172,7 +172,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         title: "A price on the page",
-        body: "All three Vitally plans say “Request Pricing”. Muster is $100 or $625 a month, flat.",
+        body: "All three Vitally plans say “Request Pricing”. Muster starts at $49 a month, flat.",
       },
       {
         title: "It tells you, you don't ask",
@@ -200,7 +200,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Is Vitally pricing public?",
-        a: "No. Vitally's plans say “Request Pricing”. Muster's prices are published: $100 a month on Starter and $625 a month on Pro.",
+        a: "No. Vitally's plans say “Request Pricing”. Muster's prices are published: $49 a month on Starter, $99 on Growth and $625 on Pro.",
       },
     ],
     sources: [
@@ -224,7 +224,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         title: "Published price",
-        body: "Planhat's pricing page only offers a demo. Muster is $100 or $625 a month, flat.",
+        body: "Planhat's pricing page only offers a demo. Muster starts at $49 a month, flat.",
       },
       {
         title: "A free month",
@@ -252,7 +252,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "How much does Planhat cost?",
-        a: "Planhat does not publish prices. Muster is $100 a month on Starter and $625 a month on Pro.",
+        a: "Planhat does not publish prices. Muster is $49 a month on Starter, $99 on Growth and $625 on Pro.",
       },
     ],
     sources: [
@@ -272,7 +272,7 @@ export const COMPETITORS: Competitor[] = [
     reasons: [
       {
         title: "One flat price for the team",
-        body: "Service Hub Professional is $90 to $100 per seat per month, plus a required $1,500 onboarding fee. Muster is $100 a month for 5 users on Starter.",
+        body: "Service Hub Professional is $90 to $100 per seat per month, plus a required $1,500 onboarding fee. Muster is $49 a month for 5 users on Starter.",
       },
       {
         title: "Reasons, not just a status",
@@ -342,7 +342,7 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     rows: [
-      { label: "Price", muster: "From $100 a month, flat, 5 users included", them: "Free" },
+      { label: "Price", muster: "From $49 a month, flat, 5 to 20 users included", them: "Free" },
       { label: "Updates", muster: "Every day, from your connected tools", them: "When someone exports and pastes" },
       { label: "Warning signs", muster: "Flags with reasons and links to the evidence", them: "Whatever you remember to check" },
       { label: "Next step", muster: "Drafted email or task, waiting for approval", them: "You write it" },

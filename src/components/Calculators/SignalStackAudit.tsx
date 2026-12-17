@@ -159,7 +159,7 @@ export default function SignalStackAudit() {
           <p className="mb-8" style={{ color: 'var(--nw-dark-soft)' }}>
             Muster applies this same signal logic to your live accounts every
             working day: a daily 8am Risk Brief in Slack or email, a weekly Renewal
-            Radar, and drafts your CSMs approve. Plans start at $100 a month, and the
+            Radar, and drafts your CSMs approve. Plans start at $49 a month, and the
             first month is free, with no card.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">

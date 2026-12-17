@@ -36,22 +36,22 @@ export const DEFAULT_INPUTS: Inputs = {
 
 /** Yearly Muster price. Flat plans; yearly billing is ten months' price. */
 const PLANS = [
-  { name: "Starter", maxAccounts: 50, monthly: 100 },
-  { name: "Pro", maxAccounts: 500, monthly: 625 },
+  { name: "Starter", maxAccounts: 20, monthly: 49, includedUsers: 5 },
+  { name: "Growth", maxAccounts: 50, monthly: 99, includedUsers: 10 },
+  { name: "Pro", maxAccounts: 500, monthly: 625, includedUsers: 20 },
 ] as const;
-const INCLUDED_USERS = 5;
 const EXTRA_USER_MONTHLY = 20;
 const WORK_WEEK_HOURS = 40;
 
 export type Plan =
-  | { name: "Starter" | "Pro"; yearly: number; base: number; extraUsers: number; extraUsersCost: number }
+  | { name: "Starter" | "Growth" | "Pro"; yearly: number; base: number; extraUsers: number; extraUsersCost: number }
   | { name: "Enterprise" };
 
 export function planFor(accounts: number, users: number): Plan {
   const plan = PLANS.find((p) => accounts <= p.maxAccounts);
   if (!plan) return { name: "Enterprise" };
   const base = plan.monthly * 12;
-  const extraUsers = Math.max(0, users - INCLUDED_USERS);
+  const extraUsers = Math.max(0, users - plan.includedUsers);
   const extraUsersCost = extraUsers * EXTRA_USER_MONTHLY * 12;
   return { name: plan.name, yearly: base + extraUsersCost, base, extraUsers, extraUsersCost };
 }

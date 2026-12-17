@@ -16,7 +16,7 @@ const SUMMARY =
 
 const KEY_FACTS = [
   "Who it is for: B2B SaaS teams, from founder-led customer success to teams of up to 30 CSMs.",
-  "Pricing (published, flat): Starter $100 a month (up to 50 customer accounts), Pro $625 a month (up to 500 customer accounts), Enterprise custom (more than 500 accounts). Every plan includes 5 users; extra users are " +
+  "Pricing (published, flat): Starter $49 a month (up to 20 customer accounts), Growth $99 a month (up to 50 customer accounts), Pro $625 a month (up to 500 customer accounts), Enterprise custom (more than 500 accounts). Starter includes 5 users, Growth 10 and Pro 20; extra users are " +
     EXTRA_USER +
     ". Viewers are free. Yearly billing is 10 months' price (2 months free). No implementation fee.",
   "Free trial: 1 month free, no credit card. No automatic billing when the trial ends.",
@@ -30,7 +30,7 @@ const KEY_FACTS = [
 
 const MAIN_PAGES: [string, string, string][] = [
   ["Homepage", "/", "What Muster does, the product tour and integrations."],
-  ["Pricing", "/pricing", "Starter, Pro and Enterprise plans, the full feature comparison and pricing FAQ."],
+  ["Pricing", "/pricing", "Starter, Growth, Pro and Enterprise plans, the full feature comparison and pricing FAQ."],
   ["Start a free month", "/free-trial", "1 month free, no card. First risk brief within 48 hours."],
   ["Free risk check", "/tools/risk-check", "Upload a CSV and see your 10 riskiest accounts with reasons. Runs in the browser, no signup."],
   ["Use cases", "/use-cases", "Renewal risk, forecasts, champion loss, usage drops, onboarding, failed payments and expansion."],

@@ -6,14 +6,14 @@ import "./pricing.css";
 import { OG_IMAGES } from "@/lib/og";
 
 export const metadata = {
-  title: { absolute: "Pricing: Starter $100, Pro $625 a Month | Muster AI" },
+  title: { absolute: "Pricing: Plans from $49 a Month | Muster AI" },
   description:
-    "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
+    "Simple, published pricing. Starter $49, Growth $99 and Pro $625 a month. 5 to 20 users included and no implementation fee.",
   alternates: { canonical: "/pricing" },
   openGraph: {
     title: "Pricing | Muster AI",
     description:
-      "Simple, published pricing. Starter $100 a month, Pro $625 a month. Five users included and no implementation fee.",
+      "Simple, published pricing. Starter $49, Growth $99 and Pro $625 a month. 5 to 20 users included and no implementation fee.",
     url: "/pricing",
     images: OG_IMAGES,
   },
@@ -41,7 +41,7 @@ export default function PricingPage() {
         <p className="pr-eyebrow">Pricing</p>
         <h1 id="pr-title">Simple pricing. One number. Published.</h1>
         <p className="pr-sub">
-          One flat monthly price for each plan. Five users included, no implementation fee, no sales call needed to
+          One flat monthly price for each plan. 5 to 20 users included, no implementation fee, no sales call needed to
           see the price.
         </p>
       </section>
@@ -49,7 +49,7 @@ export default function PricingPage() {
       <section className="pr-section pr-plans" aria-label="Plans">
         <PlansSection />
         <p className="pr-all-plans">
-          All plans: 5 users included · no implementation fee · month-to-month or yearly · cancel anytime · your data
+          All plans: 5 to 20 users included · no implementation fee · month-to-month or yearly · cancel anytime · your data
           never trains shared AI models.
         </p>
       </section>
@@ -62,6 +62,7 @@ export default function PricingPage() {
               <tr>
                 <th scope="col">Feature</th>
                 <th scope="col">Starter</th>
+                <th scope="col">Growth</th>
                 <th scope="col" className="is-featured">
                   Pro
                 </th>
@@ -73,7 +74,7 @@ export default function PricingPage() {
                 <tr key={feature}>
                   <th scope="row">{feature}</th>
                   {cells.map((c, i) => (
-                    <td key={i} className={`${i === 1 ? "is-featured" : ""} ${c === NOT_INCLUDED ? "is-no" : ""}`}>
+                    <td key={i} className={`${i === 2 ? "is-featured" : ""} ${c === NOT_INCLUDED ? "is-no" : ""}`}>
                       {c}
                     </td>
                   ))}

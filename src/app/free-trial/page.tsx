@@ -65,7 +65,8 @@ const TRIAL_INCLUDES = [
 ];
 
 const AFTER = [
-  { name: "Starter", price: "$100", limit: "Up to 50 customer accounts" },
+  { name: "Starter", price: "$49", limit: "Up to 20 customer accounts" },
+  { name: "Growth", price: "$99", limit: "Up to 50 customer accounts" },
   { name: "Pro", price: "$625", limit: "Up to 500 customer accounts" },
   { name: "Enterprise", price: "Talk to us", limit: "More accounts, custom terms" },
 ];
@@ -100,11 +101,11 @@ const FAQS = [
   },
   {
     q: "What happens after 30 days?",
-    a: "Nothing is charged automatically. Before the month ends we check in with you. If you want to keep going, you choose Starter ($100 a month, up to 50 accounts) or Pro ($625 a month, up to 500 accounts), or talk to us about Enterprise. If you do not choose a plan, your workspace is paused.",
+    a: "Nothing is charged automatically. Before the month ends we check in with you. If you want to keep going, you choose Starter ($49 a month, up to 20 accounts), Growth ($99 a month, up to 50 accounts) or Pro ($625 a month, up to 500 accounts), or talk to us about Enterprise. If you do not choose a plan, your workspace is paused.",
   },
   {
     q: "Who can use it?",
-    a: "Up to 5 people from your team during the trial, such as CS leaders, CSMs and CS Ops. Every paid plan also includes 5 users, and each extra user is $20 a month.",
+    a: "Up to 5 people from your team during the trial, such as CS leaders, CSMs and CS Ops. Paid plans include 5 users on Starter, 10 on Growth and 20 on Pro, and each extra user is $20 a month.",
   },
   {
     q: "How is our data handled?",
@@ -263,7 +264,7 @@ export default function FreeTrialPage() {
                   ))}
                 </ul>
                 <p className="ft-card-foot">
-                  5 users included on every plan, then $20 a month per extra user.{" "}
+                  5, 10 or 20 users included by plan, then $20 a month per extra user.{" "}
                   <Link href="/pricing">See full pricing</Link>
                 </p>
               </div>

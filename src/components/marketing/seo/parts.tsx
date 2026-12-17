@@ -70,7 +70,7 @@ export function ClosingCta({
       <div className="sx-cta">
         <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.3rem)", lineHeight: 1.15, margin: "0 0 12px" }}>{title}</h2>
         <p style={{ maxWidth: "58ch", lineHeight: 1.6, margin: 0 }}>{body}</p>
-        <HeroCtas note="Starter $100 a month, Pro $625 a month. Flat price, 5 users included." />
+        <HeroCtas note="Plans from $49 a month: Starter $49, Growth $99, Pro $625. Flat price, 5 to 20 users included." />
       </div>
     </section>
   );

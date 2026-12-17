@@ -85,7 +85,7 @@ export function VsCard({ c }: { c: Competitor }) {
         </div>
       ))}
       <div className="cp-vs-foot">
-        <span>From $100 a month</span>
+        <span>From $49 a month</span>
         <span>1 month free</span>
         <span>Live in 48 hours</span>
       </div>

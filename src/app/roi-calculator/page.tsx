@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Which Muster plan does it use?",
-    a: "The one your account count needs: Starter ($100 a month) up to 50 accounts, Pro ($625 a month) up to 500. Five users are included, and each extra user is $20 a month. Above 500 accounts you would be on Enterprise, which is priced with you, so the calculator shows the gain without a cost.",
+    a: "The one your account count needs: Starter ($49 a month) up to 20 accounts, Growth ($99 a month) up to 50, Pro ($625 a month) up to 500. Starter includes 5 users, Growth 10 and Pro 20, and each extra user is $20 a month. Above 500 accounts you would be on Enterprise, which is priced with you, so the calculator shows the gain without a cost.",
   },
   {
     q: "Can I share this with my manager?",
