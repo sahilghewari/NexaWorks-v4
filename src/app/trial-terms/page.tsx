@@ -31,7 +31,7 @@ const sections = [
     h: "4. No payment and no automatic billing",
     p: [
       "The trial is free. We do not ask for a credit card or any other payment details to start it.",
-      "When the trial ends, you are not charged automatically and you are not moved onto a paid plan without your clear agreement. If you want to continue, you choose a plan (Starter, Pro or Enterprise) and confirm it in writing. Current prices are on our pricing page.",
+      "When the trial ends, you are not charged automatically and you are not moved onto a paid plan without your clear agreement. If you want to continue, you choose a plan (Starter, Growth, Pro or Enterprise) and confirm it in writing. Current prices are on our pricing page.",
     ],
   },
   {

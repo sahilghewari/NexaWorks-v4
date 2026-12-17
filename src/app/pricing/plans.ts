@@ -1,8 +1,8 @@
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
 /**
- * Muster pricing: one flat monthly price per plan, with a customer-account limit and five users
- * included. Yearly billing is ten months' price (two months free). Keep every number here in
+ * Muster pricing: one flat monthly price per plan, with a customer-account limit and a set number of users
+ * included (Starter 5, Growth 10, Pro 20). Yearly billing is ten months' price (two months free). Keep every number here in
  * step with the published price list.
  */
 
@@ -12,10 +12,10 @@ export const DEMO_URL = BOOK_DEMO_URL;
 
 export const EXTRA_USER = "$20 a month each";
 export const USERS_NOTE =
-  "Admins, CS leaders and CSMs count as users; Viewers are free. Each user above 5 is $20 a month.";
+  "Admins, CS leaders and CSMs count as users; Viewers are free. Starter includes 5 users, Growth 10 and Pro 20. Each extra user is $20 a month.";
 
 export type Plan = {
-  id: "starter" | "pro" | "enterprise";
+  id: "starter" | "growth" | "pro" | "enterprise";
   name: string;
   tagline: string;
   monthly?: number;
@@ -32,9 +32,9 @@ export const PLANS: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    tagline: "For CS teams getting started with AI",
-    monthly: 100,
-    limits: "Up to 50 customer accounts · 5 users included",
+    tagline: "For small books getting started with AI",
+    monthly: 49,
+    limits: "Up to 20 customer accounts · 5 users included",
     cta: { label: "Start free trial", href: TRIAL_URL },
     ctaNote: "1 month free, no card needed",
     includesLead: "Includes:",
@@ -54,16 +54,33 @@ export const PLANS: Plan[] = [
     ],
   },
   {
+    id: "growth",
+    name: "Growth",
+    tagline: "For growing CS teams with more accounts to watch",
+    monthly: 99,
+    limits: "Up to 50 customer accounts · 10 users included",
+    cta: { label: "Start free trial", href: TRIAL_URL },
+    ctaNote: "1 month free, no card needed",
+    includesLead: "Everything in Starter, plus:",
+    features: [
+      "Room for up to 50 customer accounts",
+      "10 users included, then $20 a month each",
+      "The same 5 AI agents watching every account",
+      "Email support",
+    ],
+  },
+  {
     id: "pro",
     name: "Pro",
     tagline: "For CS teams that want every renewal watched",
     monthly: 625,
-    limits: "Up to 500 customer accounts · 5 users included",
+    limits: "Up to 500 customer accounts · 20 users included",
     cta: { label: "Start free trial", href: TRIAL_URL },
     ctaNote: "1 month free, no card needed",
     featured: true,
-    includesLead: "Everything in Starter, plus:",
+    includesLead: "Everything in Growth, plus:",
     features: [
+      "20 users included, then $20 a month each",
       "AI agents that watch every account, including Renewal Manager, Expansion Finder, Onboarding Manager, Adoption Coach, Meeting & QBR Agent, Outreach Agent, Long-tail Coverage and Leader Reporter",
       "AI proposes your health model from your own churn history, with a back-test before you go live",
       "All 15 ready-made plays, plus a play builder with a safety check before publishing",
@@ -107,31 +124,31 @@ const Y = "✓";
 export const NOT_INCLUDED = "Not included";
 const N = NOT_INCLUDED;
 
-export const COMPARISON: [string, string, string, string][] = [
-  ["Price", "$100 a month", "$625 a month", "Talk to us"],
-  ["Customer accounts", "Up to 50", "Up to 500", "More than 500"],
-  ["Users included", "5", "5", "Custom"],
-  ["Extra users", EXTRA_USER, EXTRA_USER, "Custom"],
-  ["One account view + timeline", Y, Y, Y],
-  ["6-part health with proof", Y, Y, Y],
-  ["AI-proposed health model + back-test", N, Y, Y],
-  ["AI agents", "5", "All 13", "All 13"],
-  ["Ask AI with sources", Y, Y, `${Y} (higher limits)`],
-  ["Ready-made plays", "5", "15 + builder", "15 + builder"],
-  ["Drafts for approval", Y, Y, Y],
-  ["Auto-send with guards", N, Y, Y],
-  ["Renewal Radar, forecast, briefs", N, Y, Y],
-  ["Expansion pipeline + ARR view", N, Y, Y],
-  ["Onboarding plans + time-to-value", N, Y, Y],
-  ["Call summaries, briefs, QBRs", N, Y, Y],
-  ["Outcome ledger + AI accuracy", N, Y, Y],
-  ["Campaigns, surveys, success plans", N, Y, Y],
-  ["CRM, billing, support, email, Slack", Y, Y, Y],
-  ["Calls + product usage integrations", N, Y, Y],
-  ["CRM write-back", N, Y, Y],
-  ["Roles, permissions, full audit trail", Y, Y, Y],
-  ["Support", "Email", "Priority + guided setup", "Dedicated CSM"],
-  ["Security review + DPA", N, N, Y],
+export const COMPARISON: [string, string, string, string, string][] = [
+  ["Price", "$49 a month", "$99 a month", "$625 a month", "Talk to us"],
+  ["Customer accounts", "Up to 20", "Up to 50", "Up to 500", "More than 500"],
+  ["Users included", "5", "10", "20", "Custom"],
+  ["Extra users", EXTRA_USER, EXTRA_USER, EXTRA_USER, "Custom"],
+  ["One account view + timeline", Y, Y, Y, Y],
+  ["6-part health with proof", Y, Y, Y, Y],
+  ["AI-proposed health model + back-test", N, N, Y, Y],
+  ["AI agents", "5", "5", "All 13", "All 13"],
+  ["Ask AI with sources", Y, Y, Y, `${Y} (higher limits)`],
+  ["Ready-made plays", "5", "5", "15 + builder", "15 + builder"],
+  ["Drafts for approval", Y, Y, Y, Y],
+  ["Auto-send with guards", N, N, Y, Y],
+  ["Renewal Radar, forecast, briefs", N, N, Y, Y],
+  ["Expansion pipeline + ARR view", N, N, Y, Y],
+  ["Onboarding plans + time-to-value", N, N, Y, Y],
+  ["Call summaries, briefs, QBRs", N, N, Y, Y],
+  ["Outcome ledger + AI accuracy", N, N, Y, Y],
+  ["Campaigns, surveys, success plans", N, N, Y, Y],
+  ["CRM, billing, support, email, Slack", Y, Y, Y, Y],
+  ["Calls + product usage integrations", N, N, Y, Y],
+  ["CRM write-back", N, N, Y, Y],
+  ["Roles, permissions, full audit trail", Y, Y, Y, Y],
+  ["Support", "Email", "Email", "Priority + guided setup", "Dedicated CSM"],
+  ["Security review + DPA", N, N, N, Y],
 ];
 
 export const FAQS: { q: string; a: string }[] = [
@@ -141,11 +158,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How many users do I get?",
-    a: "Every plan includes 5 users. Each extra user is $20 a month. Admins, CS leaders and CSMs count as users; Viewers are free.",
+    a: "Starter includes 5 users, Growth 10 and Pro 20. Each extra user is $20 a month. Admins, CS leaders and CSMs count as users; Viewers are free.",
   },
   {
     q: "What if I go over my plan's account limit?",
-    a: "Move up to the next plan. Starter covers up to 50 accounts, Pro up to 500, and Enterprise anything above that.",
+    a: "Move up to the next plan. Starter covers up to 20 accounts, Growth up to 50, Pro up to 500, and Enterprise anything above that.",
   },
   {
     q: "Is there a setup fee?",

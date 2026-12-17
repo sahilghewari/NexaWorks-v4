@@ -154,7 +154,7 @@ const SECTIONS: LegalSection[] = [
         h: "Plans and prices",
         p: [
           <>
-            Our plans and prices are published on our <Link href="/pricing">pricing page</Link>. Starter is $100 a month and Pro is $625 a month; Enterprise is priced by agreement. Every plan includes 5 users, and each extra user is $20 a month. Yearly billing costs 10 months&apos; price. There is no implementation fee.
+            Our plans and prices are published on our <Link href="/pricing">pricing page</Link>. Starter is $49 a month, Growth is $99 a month and Pro is $625 a month; Enterprise is priced by agreement. Every plan includes 5 users, and each extra user is $20 a month. Yearly billing costs 10 months&apos; price. There is no implementation fee.
           </>,
         ],
       },

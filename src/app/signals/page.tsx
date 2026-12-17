@@ -245,7 +245,7 @@ export default function SignalsHubPage() {
           <p className="text-lg mb-10" style={{ color: "var(--nw-dark-soft)" }}>
             Muster watches these signals across your CRM, tickets, calls
             and product data, and sends each CSM their top 5 at-risk accounts
-            every morning at 8am. Plans start at $100 a month.
+            every morning at 8am. Plans start at $49 a month.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link

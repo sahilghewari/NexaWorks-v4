@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const FACTS = [
-  { big: "$100", small: "a month on Starter. Pro is $625. Both published, both flat." },
+  { big: "$49", small: "a month on Starter. Growth is $99, Pro is $625. All published, all flat." },
   { big: "1 month", small: "free trial with up to 5 users. No credit card needed." },
   { big: "48 hours", small: "to your first risk brief. No implementation project." },
   { big: "Every email", small: "waits for a CSM to approve it before it reaches a customer." },
