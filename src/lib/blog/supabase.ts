@@ -5,8 +5,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * browser because row-level security (supabase/blog-schema.sql) decides what each visitor
  * can read or write. No service-role key is needed anywhere.
  */
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const URL = process.env.NEXT_PUBLIC_BLOG_SUPABASE_URL ?? "";
+const ANON = process.env.NEXT_PUBLIC_BLOG_SUPABASE_KEY ?? "";
 
 export const blogConfigured = Boolean(URL && ANON);
 
@@ -14,7 +14,7 @@ let browserClient: SupabaseClient | null = null;
 
 /** Signed-in client for the admin dashboard (keeps the session in the browser). */
 export function supabaseBrowser(): SupabaseClient {
-  if (!blogConfigured) throw new Error("Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.");
+  if (!blogConfigured) throw new Error("Supabase is not configured: set NEXT_PUBLIC_BLOG_SUPABASE_URL and NEXT_PUBLIC_BLOG_SUPABASE_KEY.");
   browserClient ??= createClient(URL, ANON, {
     auth: { persistSession: true, autoRefreshToken: true, storageKey: "muster-blog-admin" },
   });

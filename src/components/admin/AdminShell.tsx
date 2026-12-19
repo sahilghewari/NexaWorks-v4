@@ -178,7 +178,7 @@ function NotConfigured() {
         <MusterMark height={28} />
         <h1>Blog admin is not connected yet</h1>
         <p>
-          Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to the environment
+          Add <code>NEXT_PUBLIC_BLOG_SUPABASE_URL</code> and <code>NEXT_PUBLIC_BLOG_SUPABASE_KEY</code> to the environment
           (<code>.env.local</code> locally, and in Vercel), then restart. See <code>supabase/README.md</code>.
         </p>
       </div>

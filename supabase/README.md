@@ -28,8 +28,8 @@ Copy two values from **Project Settings → API** (or **Data API**):
 
 | Variable | Where |
 |---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the `anon` / publishable key |
+| `NEXT_PUBLIC_BLOG_SUPABASE_URL` | Project URL |
+| `NEXT_PUBLIC_BLOG_SUPABASE_KEY` | the `anon` / publishable key |
 
 Add both to `.env.local` for local work, and to **Vercel → Project → Settings → Environment
 Variables** for the live site, then redeploy. Both are safe to expose: row-level security decides
