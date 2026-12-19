@@ -3,5 +3,5 @@
  * so it must list the image again or link previews on LinkedIn and Slack show no picture.
  */
 export const OG_IMAGES = [
-  { url: "/og-image.webp", width: 1024, height: 1024, alt: "Muster AI, the revenue retention assistant for CS teams" },
+  { url: "/og-muster.jpg", width: 1200, height: 630, alt: "Muster AI, the revenue retention assistant for CS teams" },
 ];

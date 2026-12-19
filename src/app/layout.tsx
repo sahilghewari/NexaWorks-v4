@@ -79,9 +79,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.webp",
-        width: 1024,
-        height: 1024,
+        url: "/og-muster.jpg",
+        width: 1200,
+        height: 630,
         alt: "Muster AI, the revenue retention assistant for CS teams",
       },
     ],
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Muster AI | Revenue Retention Assistant for CS Teams",
     description: "Protect the revenue you already won. Muster watches every account, warns you early and drafts the save. Your CSMs approve.",
-    images: ["/og-image.webp"],
+    images: ["/og-muster.jpg"],
   },
 };
 
@@ -130,7 +130,7 @@ export default function RootLayout({
         applicationSubCategory: "Customer success software",
         operatingSystem: "Web",
         url: "https://mustercs.com",
-        image: "https://mustercs.com/og-image.webp",
+        image: "https://mustercs.com/og-muster.jpg",
         offers: [
           {
             "@type": "Offer",
