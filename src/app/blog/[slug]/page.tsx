@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@type": "BlogPosting",
     headline: post.title,
     description: post.seo_description || post.excerpt,
-    image: post.cover_image ? [post.cover_image] : ["https://mustercs.com/og-image.webp"],
+    image: post.cover_image ? [post.cover_image] : ["https://mustercs.com/og-muster.jpg"],
     datePublished: post.published_at,
     dateModified: post.updated_at,
     author: post.author_name ? { "@type": "Person", name: post.author_name } : { "@id": "https://mustercs.com/#organization" },
