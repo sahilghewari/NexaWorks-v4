@@ -77,7 +77,7 @@ const MENUS: NavMenu[] = [
           { name: "Churn signal library", href: "/signals", desc: "40 warning signs by data source", icon: Radar },
           { name: "Renewal risk guide", href: "/guides/renewal-risk", desc: "What to check at 90, 60 and 30 days", icon: BookOpen },
           { name: "Health score guide", href: "/guides/customer-health-score", desc: "Build a score that predicts churn", icon: HeartPulse },
-          { name: "Blog", href: "/blog/your-csm-has-80-accounts", desc: "Which 10 accounts need your CSM today?", icon: Newspaper },
+          { name: "Blog", href: "/blog", desc: "Notes on churn, renewals and CS teams", icon: Newspaper },
         ],
       },
       {

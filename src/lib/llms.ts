@@ -49,6 +49,7 @@ const GUIDES: [string, string, string][] = [
   ["Health scores that predict churn", "/guides/customer-health-score", "What separates predictive health scores from decorative ones, and how to test yours."],
   ["Why healthy accounts churn", "/guides/green-then-gone", "A post-mortem framework for accounts that churned while their health score was green."],
   ["From dashboards to attention lists", "/guides/attention-list", "How to build a daily list of the accounts that need a CSM today, from signals you already have."],
+  ["Blog", "/blog", "All posts on customer success, churn and renewals."],
   ["Your CSM has 80 accounts. Which 10 need them today?", "/blog/your-csm-has-80-accounts", "Why customer success is moving from watching dashboards to choosing the right actions."],
   ["Customer success AI for B2B SaaS", "/customer-success-ai", "What customer success AI does, and how Muster applies it to churn and renewal risk."],
 ];

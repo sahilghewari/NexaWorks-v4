@@ -1,7 +1,22 @@
 import { MetadataRoute } from 'next'
- 
-export default function sitemap(): MetadataRoute.Sitemap {
+import { listPublishedPosts } from '@/lib/blog/posts'
+
+// Refresh every 5 minutes so newly published posts appear.
+export const revalidate = 300
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await listPublishedPosts()
+  const blog: MetadataRoute.Sitemap = [
+    { url: 'https://mustercs.com/blog', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    ...posts.map((p) => ({
+      url: `https://mustercs.com/blog/${p.slug}`,
+      lastModified: new Date(p.updated_at),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ]
   return [
+    ...blog,
     {
       url: 'https://mustercs.com/tools/risk-check',
       lastModified: new Date(),
