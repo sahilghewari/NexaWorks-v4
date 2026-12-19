@@ -10,7 +10,7 @@ export default function MarketingChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  if (pathname === "/ai" || pathname === "/free-trial") return <>{children}</>;
+  if (pathname === "/ai" || pathname === "/free-trial" || pathname.startsWith("/admin")) return <>{children}</>;
   // Pages with a dark top get the overlay header and skip the light inner-page styles.
   const darkPage = ["/pricing", "/roi-calculator"].includes(pathname);
   const darkTop = pathname === "/" || darkPage;
