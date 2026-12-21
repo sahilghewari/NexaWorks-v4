@@ -42,6 +42,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { name: "Trial terms", href: "/trial-terms" },
       { name: "Refund policy", href: "/refund-policy" },
       { name: "Cancellation policy", href: "/cancellation-policy" },
+      { name: "Cookie settings", href: "#cookie-settings" },
     ],
   },
   {
@@ -67,7 +68,7 @@ function FooterAnchor({ link }: { link: FooterLink }) {
       </a>
     );
   }
-  if (link.href.startsWith("mailto:") || link.href.startsWith("tel:")) {
+  if (link.href.startsWith("mailto:") || link.href.startsWith("tel:") || link.href.startsWith("#")) {
     return <a href={link.href}>{link.name}</a>;
   }
   return <Link href={link.href}>{link.name}</Link>;

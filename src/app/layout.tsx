@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import MarketingChrome from "@/components/layout/MarketingChrome";
+import CookieBanner from "@/components/layout/CookieBanner";
+import { CONSENT_KEY, GA_ID } from "@/lib/analytics";
 import "./globals.css";
 import "./muster-brand.css";
 import "./marketing-system.css";
@@ -225,27 +227,34 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        {/* Google Analytics 4 */}
+        {/* Google Analytics 4 with Consent Mode: analytics cookies stay off until the visitor
+            accepts in the cookie banner. Admin pages are never tracked. */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-ESGQWS77L4"
-          strategy="afterInteractive"
-        />
-        <Script
-          id="google-analytics"
+          id="google-consent"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-ESGQWS77L4', {
-              page_path: window.location.pathname,
+            var choice = null;
+            try { choice = localStorage.getItem('${CONSENT_KEY}'); } catch (e) {}
+            gtag('consent', 'default', {
+              analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              wait_for_update: 500
             });
+            if (location.pathname.indexOf('/admin') === 0) { window['ga-disable-${GA_ID}'] = true; }
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}');
           `,
           }}
         />
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
 
         <MarketingChrome>{children}</MarketingChrome>
+        <CookieBanner />
       </body>
     </html>
   );
