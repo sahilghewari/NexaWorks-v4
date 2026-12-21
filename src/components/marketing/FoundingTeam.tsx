@@ -1,13 +1,10 @@
 import styles from "./FoundingTeam.module.css";
 
+/* Equal co-founders, listed alphabetically by first name and shown side by side. */
 const founders = [
+  { name: "Mangala Sawant", initial: "M", role: "Co-founder" },
+  { name: "Pavan Babar", initial: "P", role: "Co-founder" },
   { name: "Sahil", initial: "S", role: "Co-founder" },
-  {
-    name: "Mangala Sawant",
-    initial: "M",
-    role: "Co-founder · Marketing & Sales",
-  },
-  { name: "Pavan Babar", initial: "P", role: "Co-founder · Technology" },
 ];
 
 export default function FoundingTeam() {
