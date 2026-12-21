@@ -1,0 +1,80 @@
+/* Cookie consent banner. Prefix ck-. */
+.ck {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  width: min(400px, calc(100vw - 40px));
+  padding: 18px 18px 16px;
+  background: #fff;
+  color: #1d1526;
+  border: 1px solid #e8e1ef;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -24px rgba(29, 21, 38, 0.35);
+  font-family: var(--font-interface), system-ui, sans-serif;
+  animation: ck-in 0.35s ease-out both;
+}
+@keyframes ck-in {
+  from {
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck {
+    animation: none;
+  }
+}
+.ck-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ck-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5c5266;
+}
+.ck-text a {
+  color: #5b2a7a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ck-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ck-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #ddd3e6;
+  background: #fff;
+  color: #1d1526;
+  font: 500 13.5px/1 var(--font-interface), system-ui, sans-serif;
+  cursor: pointer;
+}
+.ck-btn:hover {
+  border-color: #b9a6cb;
+}
+.ck-btn.is-primary {
+  background: #5b2a7a;
+  border-color: #5b2a7a;
+  color: #fff;
+}
+.ck-btn.is-primary:hover {
+  background: #3d1a55;
+}
+@media (max-width: 520px) {
+  .ck {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+  .ck-btn {
+    flex: 1;
+  }
+}
