@@ -4,7 +4,7 @@ import styles from "./FoundingTeam.module.css";
 const founders = [
   { name: "Mangala Sawant", initial: "M", role: "Co-founder" },
   { name: "Pavan Babar", initial: "P", role: "Co-founder" },
-  { name: "Sahil", initial: "S", role: "Co-founder" },
+  { name: "Sahil Ghewari", initial: "S", role: "Co-founder" },
 ];
 
 export default function FoundingTeam() {
