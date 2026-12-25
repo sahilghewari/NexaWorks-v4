@@ -1,9 +1,10 @@
-export const metadata = {
+import { pageMetadata } from "@/lib/og";
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How NexaWorks Technologies collects, uses and protects personal data across Muster AI and our websites, and your rights under India's DPDP Act, 2023.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const sections = [
   {

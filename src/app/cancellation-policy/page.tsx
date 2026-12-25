@@ -1,9 +1,10 @@
-export const metadata = {
+import { pageMetadata } from "@/lib/og";
+export const metadata = pageMetadata({
   title: "Cancellation Policy",
   description:
     "How to cancel a Muster AI trial or subscription, and how cancellations work for our one-time AI Visibility Audits.",
-  alternates: { canonical: "/cancellation-policy" },
-};
+  path: "/cancellation-policy",
+});
 
 const sections = [
   {

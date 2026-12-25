@@ -95,7 +95,7 @@ const CARDS = [
   },
   {
     title: "Designed for your CSMs",
-    body: "Muster drafts, your team decides. Nothing reaches a customer until a CSM approves it, so every relationship stays yours.",
+    body: "Muster drafts, your team decides. By default, your CSM reviews each draft before it goes out.",
     tone: "#dcefe4",
     ink: "#2f6e51",
     Art: ApproveArt,

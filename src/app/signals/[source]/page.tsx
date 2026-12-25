@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { signalSources, signals } from "@/data/signals";
@@ -18,11 +19,11 @@ export async function generateMetadata({
   const info = signalSources.find((s) => s.page === source);
   if (!info) return { title: "Signals" };
   const count = signals.filter((s) => s.source === info.slug).length;
-  return {
+  return pageMetadata({
     title: `${titleCase(info.label)} Churn Signals: ${count} Early Warnings`,
     description: `${count} churn and renewal warning signs hiding in ${info.label.toLowerCase()}, with how to detect each one and when it gives a false alarm.`,
-    alternates: { canonical: `/signals/${info.page}` },
-  };
+    path: `/signals/${info.page}`,
+  });
 }
 
 const fpColor: Record<string, string> = {

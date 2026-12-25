@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,7 +7,6 @@ import { COMPARE_CHECKED, COMPETITORS, competitorBySlug } from "@/data/compare";
 import { Mono, MusterBadge, VsCard } from "@/components/marketing/compare/CompareParts";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
-import { OG_IMAGES } from "@/lib/og";
 
 export function generateStaticParams() {
   return COMPETITORS.map((c) => ({ slug: c.slug }));
@@ -18,12 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = competitorBySlug(slug);
   if (!c) return {};
-  return {
-    title: { absolute: `${c.metaTitle} | Muster AI` },
+  return pageMetadata({
+    title: `${c.metaTitle} | Muster AI`,
     description: c.metaDescription,
-    alternates: { canonical: `/compare/${c.slug}` },
-    openGraph: { title: `${c.metaTitle} | Muster AI`, description: c.metaDescription, images: OG_IMAGES },
-  };
+    path: `/compare/${c.slug}`,
+  });
 }
 
 export default async function ComparePage({ params }: { params: Promise<{ slug: string }> }) {

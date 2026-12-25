@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Renewal Risk at 90, 60 and 30 Days",
   description:
     "A practical renewal-risk playbook: what to check at 90 days, what changes at 60, and what the last 30 days demand. Checklists your CSMs can run this week.",
-  alternates: { canonical: "/guides/renewal-risk" },
-};
+  path: "/guides/renewal-risk",
+});
 
 const phases = [
   {

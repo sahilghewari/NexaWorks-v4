@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalShell, { type LegalSection } from "@/components/marketing/legal/LegalShell";
 
-export const metadata: Metadata = {
-  title: { absolute: "Security and Data Protection | Muster AI" },
+export const metadata: Metadata = pageMetadata({
+  title: "Security and Data Protection | Muster AI",
   description:
-    "How Muster AI protects your data: separate workspaces, role-based access, encrypted credentials, a full audit trail and human approval on every email.",
-  alternates: { canonical: "/security" },
-};
+    "How Muster AI protects your data: separate workspaces, role-based access, encrypted credentials, a full audit trail and email approval controls.",
+  path: "/security",
+});
 
 const UPDATED = "December 12, 2026";
 

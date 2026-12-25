@@ -1,21 +1,20 @@
+import { pageMetadata } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { listPublishedPosts } from "@/lib/blog/posts";
 import { formatDate, readingMinutes } from "@/lib/blog/types";
-import { OG_IMAGES } from "@/lib/og";
 import "./blog.css";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog: Customer Success, Churn and Renewals",
   description:
     "Practical writing for customer success teams from Muster AI: catching churn early, saving renewals and getting more from every CSM's book.",
-  alternates: { canonical: "/blog" },
-  openGraph: { title: "Muster AI Blog", url: "/blog", images: OG_IMAGES },
-};
+  path: "/blog",
+});
 
 /** Hand-built posts that live as their own pages, listed alongside the ones from the admin. */
 const STATIC_POSTS = [

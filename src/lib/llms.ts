@@ -3,6 +3,7 @@
  * use, so AI assistants always read current prices, plans, use cases and comparisons.
  * No em dashes. Keep claims identical to the pages they summarise.
  */
+import { BENCHMARK, COMPANY } from "@/lib/company";
 import { PLANS, EXTRA_USER, FAQS as PRICING_FAQS } from "@/app/pricing/plans";
 import { MUSTER_FAQS } from "@/components/marketing/muster-home/faqs";
 import { USE_CASES } from "@/data/use-cases";
@@ -12,7 +13,7 @@ import { signalSources, signals } from "@/data/signals";
 export const SITE = "https://mustercs.com";
 
 const SUMMARY =
-  "Muster AI is the revenue retention assistant for B2B SaaS customer success teams. It watches every account across your CRM, billing, support, product usage, email and calls, warns you while a renewal can still be saved, and drafts the save. Every customer email waits for CSM approval.";
+  "Muster AI is the revenue retention assistant for B2B SaaS customer success teams. It watches every account across your CRM, billing, support, product usage, email and calls, warns you while a renewal can still be saved, and drafts the save. Customer emails require approval by default.";
 
 const KEY_FACTS = [
   "Who it is for: B2B SaaS teams, from founder-led customer success to teams of up to 30 CSMs.",
@@ -25,7 +26,8 @@ const KEY_FACTS = [
   "AI agents: 13 in total. Starter has 5 (Watcher, Health Analyst, Champion Guard, Support Risk Agent, Promise Keeper). Pro adds 8 (Renewal Manager, Expansion Finder, Onboarding Manager, Adoption Coach, Meeting & QBR Agent, Outreach Agent, Long-tail Coverage, Leader Reporter).",
   "Explainable: every health score lists its reasons and links to the record behind it. Health, risk and revenue numbers are calculated by code, not guessed by the AI.",
   "Data: never used to train AI models and never shared with other customers. Muster uses Anthropic's Claude models under commercial terms.",
-  "Company: Muster AI is a product of NexaWorks Technologies, Mumbai, India. Contact hello@nexaworks.tech.",
+  `Company: Muster AI is built by [NexaWorks Technologies](${COMPANY}) in Mumbai, India. [Co-founders](${COMPANY}/company): Sahil Ghewari, Mangala Sawant and Pavan Babar. Contact hello@nexaworks.tech.`,
+  `[Renewal risk benchmark](${BENCHMARK}): In 127 test accounts, 22 of 30 churns were flagged 30 days before renewal, with eight misses and two false alarms. Revenue saved was not measured.`,
 ];
 
 const MAIN_PAGES: [string, string, string][] = [

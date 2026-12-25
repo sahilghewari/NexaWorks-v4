@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "From Dashboards to Attention Lists",
   description:
     "Your CS team does not need another dashboard. It needs to know which customer needs attention today. A practical guide to building an account attention list from signals you already have.",
-  alternates: { canonical: "/guides/attention-list" },
-};
+  path: "/guides/attention-list",
+});
 
 const signals = [
   {

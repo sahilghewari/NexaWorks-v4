@@ -1,4 +1,5 @@
 "use client";
+import { LINKEDIN } from "@/lib/company";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import mountCheckout from "./checkout";
@@ -633,7 +634,7 @@ export default function AuditLanding({ testMode }: { testMode: boolean }) {
               <a className="footer-email" href="mailto:hello@nexaworks.tech">hello@nexaworks.tech <span>↗</span></a>
               <a className="footer-phone" href="tel:+918356954152">+91 83569 54152</a>
               <div className="footer-socials" aria-label="Social profiles">
-                <a href="https://www.linkedin.com/company/nexaworks" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
               </div>
             </div>
           </div>

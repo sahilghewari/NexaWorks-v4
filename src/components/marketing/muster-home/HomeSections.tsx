@@ -164,7 +164,7 @@ export function HowItWorks() {
             </div>
             <p className="hs-num">03</p>
             <h3>Your CSM approves</h3>
-            <p>Your CSM reads it, edits if needed, and says yes. Nothing reaches a customer without a person&apos;s approval.</p>
+            <p>Your CSM reads it, edits if needed, and says yes. This is the default workflow.</p>
           </li>
         </ol>
       </div>
@@ -175,7 +175,7 @@ export function HowItWorks() {
 /* ---------- 4. Guardrails ---------- */
 
 const NEVER = [
-  "Email a customer without a person's approval",
+  "Enable auto-send by default",
   "Handle cancellation, pricing, legal or complaints on its own",
   "Train AI models on your data, or share it with other customers",
   "Flag an account without showing the evidence behind it",

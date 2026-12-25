@@ -1,3 +1,4 @@
+import { COMPANY_ID } from "@/lib/company";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,8 +59,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     image: post.cover_image ? [post.cover_image] : ["https://mustercs.com/og-muster.jpg"],
     datePublished: post.published_at,
     dateModified: post.updated_at,
-    author: post.author_name ? { "@type": "Person", name: post.author_name } : { "@id": "https://mustercs.com/#organization" },
-    publisher: { "@id": "https://mustercs.com/#organization" },
+    author: post.author_name ? { "@type": "Person", name: post.author_name } : { "@id": COMPANY_ID },
+    publisher: { "@id": COMPANY_ID },
     mainEntityOfPage: `https://mustercs.com/blog/${post.slug}`,
     keywords: post.tags.join(", "),
   };

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Script from "next/script";
 import ContactForm from "@/components/marketing/ContactForm";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Book a demo",
   description: "Book a 15-minute intro call to see Muster AI on your own accounts.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const calendlyUrl = BOOK_DEMO_URL;

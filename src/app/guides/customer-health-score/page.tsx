@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Health Scores That Predict Churn: How to Test Yours",
   description:
     "What separates health scores that predict churn from ones that decorate dashboards, and how to test your own score in 30 seconds.",
-  alternates: { canonical: "/guides/customer-health-score" },
-};
+  path: "/guides/customer-health-score",
+});
 
 const principles = [
   {

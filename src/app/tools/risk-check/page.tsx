@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/lib/og";
 import type { Metadata } from "next";
 import { FaqSection } from "@/components/marketing/seo/parts";
 import RiskCheck from "./RiskCheck";
 import "./risk-check.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Free Churn Risk Check: Find Your 10 Riskiest Accounts | Muster AI" },
+export const metadata: Metadata = pageMetadata({
+  title: "Free Churn Risk Check: Find Your 10 Riskiest Accounts | Muster AI",
   description:
     "Upload a CSV of your accounts and see your 10 riskiest customers in seconds, with the reasons. Free, no signup, and your file never leaves your browser.",
-  alternates: { canonical: "/tools/risk-check" },
-};
+  path: "/tools/risk-check",
+});
 
 const FAQS = [
   {

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { MUSTER_FAQS } from "@/components/marketing/muster-home/faqs";
 import { BOOK_DEMO_LINK } from "@/lib/booking";
 
-export const metadata = {
-  title: "FAQ: Muster AI",
+export const metadata = pageMetadata({
+  title: "Customer Success Software FAQs",
   description: "Frequently asked questions about Muster AI, the revenue retention assistant for CS teams: approvals, setup, health scores, integrations and data.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 export default function FAQPage() {
   const faqs = MUSTER_FAQS;

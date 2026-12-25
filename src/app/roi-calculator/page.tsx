@@ -1,18 +1,17 @@
+import { pageMetadata } from "@/lib/og";
 import { ChevronDown } from "lucide-react";
 import RoiCalculator from "./RoiCalculator";
 import "./roi.css";
-import { OG_IMAGES } from "@/lib/og";
 
 const TITLE = "Customer Success ROI Calculator | Muster AI";
 const DESCRIPTION =
   "Test your own assumptions: what keeping more renewals and handing CSMs hours back could be worth, against what Muster costs. Every number is yours to change.";
 
-export const metadata = {
-  title: { absolute: TITLE },
+export const metadata = pageMetadata({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/roi-calculator" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/roi-calculator", images: OG_IMAGES },
-};
+  path: "/roi-calculator",
+});
 
 const FAQS = [
   {

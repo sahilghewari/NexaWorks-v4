@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
@@ -6,18 +7,18 @@ import { Mono, MusterBadge } from "@/components/marketing/compare/CompareParts";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
-export const metadata: Metadata = {
-  title: { absolute: "Gainsight, ChurnZero and Vitally Alternative | Muster AI" },
+export const metadata: Metadata = pageMetadata({
+  title: "Gainsight, ChurnZero and Vitally Alternative | Muster AI",
   description:
     "How Muster compares with Gainsight, ChurnZero, Vitally, Planhat, HubSpot and spreadsheets: published pricing, a free month and live in 48 hours.",
-  alternates: { canonical: "/compare" },
-};
+  path: "/compare",
+});
 
 const FACTS = [
   { big: "$49", small: "a month on Starter. Growth is $99, Pro is $625. All published, all flat." },
   { big: "1 month", small: "free trial with up to 5 users. No credit card needed." },
   { big: "48 hours", small: "to your first risk brief. No implementation project." },
-  { big: "Every email", small: "waits for a CSM to approve it before it reaches a customer." },
+  { big: "Approval", small: "is required by default. Pro admins can enable guarded auto-send." },
 ];
 
 export default function CompareIndex() {

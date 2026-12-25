@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HealthScoreBacktester from "@/components/Calculators/HealthScoreBacktester";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Health Score Back-tester",
   description:
     "Would your health score have caught your churn? Paste your score history and find out in 30 seconds. Free, and your data never leaves your browser.",
-  alternates: { canonical: "/tools/health-score-back-tester" },
-};
+  path: "/tools/health-score-back-tester",
+});
 
 const faqs = [
   {
@@ -112,14 +113,14 @@ export default function BacktesterPage() {
           </div>
           <div className="flex flex-col sm:flex-row gap-6 pb-24">
             <Link
-              href="/customer-health-score-consultant"
+              href="/guides/customer-health-score"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ backgroundColor: "var(--nw-ink)", color: "white" }}
             >
-              Get a score that passes <ArrowRight size={18} className="ml-2" />
+              Read the health score guide <ArrowRight size={18} className="ml-2" />
             </Link>
             <p className="text-sm self-center" style={{ color: "var(--nw-ink-soft)" }}>
-              One published price. No implementation fee. 1 month free.
+              Learn how to check a score against past renewals.
             </p>
           </div>
         </div>

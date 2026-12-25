@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Get Value From Your CS Platform in 30 Days",
   description:
     "Months into a CS platform rollout with no trusted score? Get answers from the tools you already have in 30 days, then decide what the platform still needs.",
-  alternates: { canonical: "/compare/signal-layer-vs-cs-platform" },
-};
+  path: "/compare/signal-layer-vs-cs-platform",
+});
 
 const sequence = [
   {

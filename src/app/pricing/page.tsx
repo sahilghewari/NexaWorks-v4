@@ -1,23 +1,16 @@
+import { pageMetadata } from "@/lib/og";
 import { ChevronDown } from "lucide-react";
 import { COMPARISON, DEMO_URL, FAQS, NOT_INCLUDED, TRIAL_URL, USERS_NOTE } from "./plans";
 import { PlansSection } from "./PricingClient";
 import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./pricing.css";
-import { OG_IMAGES } from "@/lib/og";
 
-export const metadata = {
-  title: { absolute: "Pricing: Plans from $49 a Month | Muster AI" },
+export const metadata = pageMetadata({
+  title: "Pricing: Plans from $49 a Month | Muster AI",
   description:
     "Simple, published pricing. Starter $49, Growth $99 and Pro $625 a month. 5 to 20 users included and no implementation fee.",
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: "Pricing | Muster AI",
-    description:
-      "Simple, published pricing. Starter $49, Growth $99 and Pro $625 a month. 5 to 20 users included and no implementation fee.",
-    url: "/pricing",
-    images: OG_IMAGES,
-  },
-};
+  path: "/pricing",
+});
 
 const faqSchema = {
   "@context": "https://schema.org",

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Health Scores Your CSMs Will Trust",
   description:
     "Green accounts still churn because most health scores measure activity, not value. Muster gives every score its reasons and tests it against your renewals.",
-  alternates: { canonical: "/customer-success-ai/health-score" },
-};
+  path: "/customer-success-ai/health-score",
+});
 
 const failures = [
   {
@@ -90,11 +91,11 @@ export default function HealthScorePage() {
               Test your score free <ArrowRight size={18} className="ml-2" />
             </Link>
             <Link
-              href="/customer-health-score-consultant"
+              href="/guides/customer-health-score"
               className="inline-flex h-14 items-center justify-center rounded-full px-8 text-sm font-medium transition-colors"
               style={{ border: "1px solid var(--nw-line-light)", color: "var(--nw-ink)" }}
             >
-              How we rebuild scores
+              Read the health score guide
             </Link>
           </div>
         </div>

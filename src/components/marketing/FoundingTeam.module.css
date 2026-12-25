@@ -37,6 +37,14 @@
   font: 400 clamp(17px, 2.6vw, 24px) / 1.15 var(--nw-font-serif);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--nw-line-light);
+  text-underline-offset: 3px;
+}
+.name:hover, .name:focus-visible {
+  text-decoration-color: currentColor;
 }
 .role {
   display: block;

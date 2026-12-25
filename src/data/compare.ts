@@ -30,7 +30,7 @@ const M = {
   price: "Published: Starter $49, Growth $99, Pro $625 a month. Flat price, 5 to 20 users included, $20 for each extra user",
   trial: "1 month free, no card needed",
   setup: "Days. First risk brief within 48 hours. No implementation project, no admin to hire",
-  ai: "13 AI agents watch every account and draft the work. Every customer email waits for CSM approval",
+  ai: "13 AI agents watch every account and draft the work. Customer emails require approval by default",
   autonomy:
     "Drafts by default. On Pro you can auto-send safe steps, with guards: never on pricing, legal, cancellation or complaints",
   crm: "Works with HubSpot and Salesforce, plus Stripe, Chargebee, Zendesk, Freshdesk, Slack, Gmail, Outlook or a CSV",

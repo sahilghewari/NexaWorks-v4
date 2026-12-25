@@ -562,7 +562,7 @@ export function ApprovalsScreen({
       <h4 className="mh-app-h">
         Approvals <span className="mh-pill is-plain">{approved ? "3 waiting" : "4 waiting"}</span>
       </h4>
-      <p className="mh-app-sub">Nothing reaches a customer until a person approves it.</p>
+      <p className="mh-app-sub">By default, drafts wait for approval.</p>
       <div className={`mh-draft ${approved ? "is-sent" : ""}`}>
         <div className="mh-draft-head">
           <span>Save play · Brightwell Logistics</span>

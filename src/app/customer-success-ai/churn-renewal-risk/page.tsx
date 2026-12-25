@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Churn and Renewal Risk Detection for B2B SaaS",
   description:
     "Churn starts months before the renewal date. See how Muster spots renewal risk across your CRM, calls, tickets and product data, and what to do next.",
-  alternates: { canonical: "/customer-success-ai/churn-renewal-risk" },
-};
+  path: "/customer-success-ai/churn-renewal-risk",
+});
 
 const sequence = [
   {

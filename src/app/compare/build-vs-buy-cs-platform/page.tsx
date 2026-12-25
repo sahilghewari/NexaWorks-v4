@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Build vs Buy: CS Platform or Signal Layer?",
   description:
     "Buy a customer success platform, build your own, or add a signal layer first? An honest 3-year cost comparison, including when to just buy the platform.",
-  alternates: { canonical: "/compare/build-vs-buy-cs-platform" },
-};
+  path: "/compare/build-vs-buy-cs-platform",
+});
 
 const buyWhen = [
   "You have 10+ CSMs who need a shared system of record — the coordination value alone justifies it.",

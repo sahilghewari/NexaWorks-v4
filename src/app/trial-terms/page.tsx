@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Free Trial Terms",
   description:
     "The terms of the Muster AI free trial: 30 days, up to 5 users, no automatic billing, what happens to your data at the end, and acceptable use.",
-  alternates: { canonical: "/trial-terms" },
-};
+  path: "/trial-terms",
+});
 
 const sections = [
   {

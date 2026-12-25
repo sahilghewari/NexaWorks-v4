@@ -1,11 +1,11 @@
 export const MUSTER_FAQS = [
   {
     q: "What is Muster AI?",
-    a: "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
+    a: "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Your team can review the reasons for each flag.",
   },
   {
     q: "Does Muster contact customers on its own?",
-    a: "No. Everything customer-facing waits in Approvals until a person says yes. Sensitive topics like cancellation, pricing, legal or complaints always go to a human.",
+    a: "By default, a person approves each draft. On Pro, an administrator can enable guarded auto-send for eligible steps. Pricing, legal, security, cancellations and complaints always require review.",
   },
   {
     q: "How long does setup take?",

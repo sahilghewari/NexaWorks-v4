@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Churn Signals Hiding in Salesforce",
   description:
     "Your Salesforce already holds churn signals: close-date pushes, champion changes and activity gaps. Five queries that surface renewal risk early.",
-  alternates: { canonical: "/signals/salesforce" },
-};
+  path: "/signals/salesforce",
+});
 
 const queries = [
   {

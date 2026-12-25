@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import CommunityForm from "./CommunityForm";
 import WhatsAppIcon from "./WhatsAppIcon";
 import "./community.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Community",
   description: "Apply to join the Muster AI community for customer success leaders and CSMs.",
-  alternates: { canonical: "/community" },
-};
+  path: "/community",
+});
 
 export default function CommunityPage() {
   return (

@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/og";
+import { BENCHMARK } from "@/lib/company";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,7 +8,6 @@ import { USE_CASES, useCaseBySlug as findUseCase } from "@/data/use-cases";
 import { FlagCard, lookFor } from "@/components/marketing/use-cases/UseCaseParts";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
-import { OG_IMAGES } from "@/lib/og";
 
 export function generateStaticParams() {
   return USE_CASES.map((u) => ({ slug: u.slug }));
@@ -18,12 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const u = findUseCase(slug);
   if (!u) return {};
-  return {
-    title: { absolute: `${u.metaTitle} | Muster AI` },
+  return pageMetadata({
+    title: `${u.metaTitle} | Muster AI`,
     description: u.metaDescription,
-    alternates: { canonical: `/use-cases/${u.slug}` },
-    openGraph: { title: `${u.metaTitle} | Muster AI`, description: u.metaDescription, images: OG_IMAGES },
-  };
+    path: `/use-cases/${u.slug}`,
+  });
 }
 
 export default async function UseCasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -107,6 +107,12 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             ))}
           </ol>
           <p className="uc-plan">{u.plan}</p>
+          {slug === "renewal-risk" && (
+            <p className="uc-plan">
+              In a test of 127 accounts, Muster flagged 22 of 30 churns 30 days before renewal. It missed eight and raised two false alarms. The test measured detection only.{" "}
+              <a className="underline underline-offset-4" href={BENCHMARK}>Read the NexaWorks benchmark and its limits ↗</a>
+            </p>
+          )}
         </div>
       </section>
 

@@ -1,19 +1,14 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Your CSM Has 80 Accounts. Which 10 Need Them Today?",
   description:
     "Customer success is moving from watching dashboards to picking the right actions. How Muster helps CSMs focus on the accounts that need them today.",
-  alternates: { canonical: "/blog/your-csm-has-80-accounts" },
-  openGraph: {
-    title: "Your CSM Has 80 Accounts. Which 10 Need Them Today?",
-    description:
-      "Customer Success is becoming less about monitoring dashboards and more about prioritising the right actions.",
-    url: "/blog/your-csm-has-80-accounts",
-    images: ["/muster/poster-endcard.jpg"],
-  },
-};
+  path: "/blog/your-csm-has-80-accounts",
+  images: ["/muster/poster-endcard.jpg"],
+});
 
 const priorities = [
   {

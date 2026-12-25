@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
@@ -6,12 +7,12 @@ import { FlagCard, lookFor } from "@/components/marketing/use-cases/UseCaseParts
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
-export const metadata: Metadata = {
-  title: { absolute: "Use Cases: Churn, Renewals and Expansion | Muster AI" },
+export const metadata: Metadata = pageMetadata({
+  title: "Use Cases: Churn, Renewals and Expansion | Muster AI",
   description:
     "How Muster helps CS teams with renewal risk, forecasts, champion loss, usage drops, stalled onboarding, failed payments and expansion.",
-  alternates: { canonical: "/use-cases" },
-};
+  path: "/use-cases",
+});
 
 export default function UseCasesIndex() {
   return (

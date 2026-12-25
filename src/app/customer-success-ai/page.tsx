@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check, Layers, Database, ScanSearch, FileText, Zap } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Customer Success AI for B2B SaaS",
   description:
     "Customer success AI for B2B SaaS. Muster reads your CRM, calls, tickets and product data, finds churn and renewal risk, and drafts the save for your CSMs.",
-  alternates: { canonical: "/customer-success-ai" },
-};
+  path: "/customer-success-ai",
+});
 
 const layers = [
   {

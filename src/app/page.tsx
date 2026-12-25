@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/og";
+import { BENCHMARK } from "@/lib/company";
 import type { Metadata } from "next";
 import Hero from "@/components/marketing/muster-home/Hero";
 import WhyMuster from "@/components/marketing/muster-home/WhyMuster";
@@ -10,12 +12,12 @@ import Faq from "@/components/marketing/muster-home/Faq";
 import "./signal-surfaces.css";
 import "./muster-home.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Muster AI | Revenue Retention Assistant for CS Teams" },
+export const metadata: Metadata = pageMetadata({
+  title: "Muster AI | Churn and Renewal Risk Software for B2B SaaS",
   description:
-    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
-  alternates: { canonical: "/" },
-};
+    "Muster AI by NexaWorks helps customer success teams spot churn risk, review the signals behind each renewal and draft a follow-up. Try a sample account.",
+  path: "/",
+});
 
 export default function Home() {
   return (
@@ -35,7 +37,7 @@ export default function Home() {
             <h2 id="tour-title">
               Click through <em>Muster.</em>
             </h2>
-            <p>Follow the highlight. Eight clicks, from a risk signal to the renewal and the revenue it protects.</p>
+            <p>Follow a sample account from a risk signal to a follow-up. For the results of our separate 127-account test, <a className="underline underline-offset-4" href={BENCHMARK}>read the NexaWorks benchmark ↗</a>.</p>
           </header>
         </div>
         <ProductTour />

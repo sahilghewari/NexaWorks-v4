@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/og";
+import { COMPANY } from "@/lib/company";
 import Link from "next/link";
 import FoundingTeam from "@/components/marketing/FoundingTeam";
 
-export const metadata = {
-  title: "About the Founders",
+export const metadata = pageMetadata({
+  title: "Meet the NexaWorks Founders Behind Muster",
   description:
     "Meet the team behind Muster AI, the revenue retention assistant for CS teams, built by NexaWorks Technologies.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -45,13 +47,11 @@ export default function AboutPage() {
               className="text-xl md:text-2xl"
               style={{ color: "var(--nw-ink)" }}
             >
-              NexaWorks Technologies is the company. Muster AI is our product:
-              the revenue retention assistant for CS teams. We built it to help
-              teams protect the revenue they already won.
+              <a href={COMPANY + "/company"} className="underline underline-offset-4">NexaWorks Technologies</a> builds Muster AI in Mumbai, India. We help customer success teams see which renewals need attention and why.
             </p>
 
             <p>
-              A CSM looks after 50 to 100 accounts and cannot watch all of them
+              A CSM managing dozens of accounts cannot check all of them
               every day. Accounts quietly go at risk and do not renew. Muster
               watches every account, warns the CSM while the renewal can still be
               saved, and drafts the save. The CSM approves.
@@ -111,9 +111,9 @@ export default function AboutPage() {
                 <strong style={{ color: "var(--nw-ink)" }}>
                   Human-in-the-Loop:
                 </strong>{" "}
-                Nothing reaches a customer without CSM approval, and pricing,
+                Customer emails require approval by default. Pricing,
                 legal, security, cancellation and complaints always go to a
-                person. We give humans better context, not fewer decisions.
+                person. Pro admins can enable guarded auto-send for eligible steps.
               </div>
             </li>
           </ul>

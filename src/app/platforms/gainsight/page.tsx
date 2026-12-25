@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "For Gainsight Customers",
   description:
     "Already on Gainsight? Muster works alongside it with health scores that show their reasons and account briefs backed by evidence. Nothing to rip out.",
-  alternates: { canonical: "/platforms/gainsight" },
-};
+  path: "/platforms/gainsight",
+});
 
 const offerings = [
   {

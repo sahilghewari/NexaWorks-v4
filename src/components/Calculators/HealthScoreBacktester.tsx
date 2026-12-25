@@ -293,11 +293,11 @@ export default function HealthScoreBacktester() {
                 Want a score that passes this test? We design and back-test health scores on your stack.
               </p>
               <Link
-                href="/customer-health-score-consultant"
+                href="/guides/customer-health-score"
                 className="inline-flex h-12 flex-shrink-0 items-center justify-center rounded-full px-8 text-sm font-medium text-white transition-colors"
                 style={{ backgroundColor: 'var(--nw-accent)' }}
               >
-                How we build scores <ArrowRight size={16} className="ml-2" />
+                Read the health score guide <ArrowRight size={16} className="ml-2" />
               </Link>
             </div>
           </>

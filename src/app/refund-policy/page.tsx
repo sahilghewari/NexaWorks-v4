@@ -1,9 +1,10 @@
-export const metadata = {
+import { pageMetadata } from "@/lib/og";
+export const metadata = pageMetadata({
   title: "Refund Policy",
   description:
     "How NexaWorks Technologies handles refunds for Muster AI subscriptions and for our one-time AI Visibility Audits.",
-  alternates: { canonical: "/refund-policy" },
-};
+  path: "/refund-policy",
+});
 
 const sections = [
   {

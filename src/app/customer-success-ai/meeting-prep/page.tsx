@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Automate CSM Meeting Prep and QBRs",
   description:
     "Stop spending half a day on every QBR. Muster writes one brief per account: what changed, why it matters and what to do next, from your own data.",
-  alternates: { canonical: "/customer-success-ai/meeting-prep" },
-};
+  path: "/customer-success-ai/meeting-prep",
+});
 
 const before = [
   "Open the last three call transcripts and skim for anything important",

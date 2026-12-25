@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalShell, { type LegalSection } from "@/components/marketing/legal/LegalShell";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
     "The terms for using Muster AI, the revenue retention assistant for CS teams by NexaWorks Technologies: plans, billing, your data, AI drafts and liability.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 const UPDATED = "December 12, 2026";
 

@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import SignalMatrix from "@/components/signals/SignalMatrix";
 import { signalSources, signals } from "@/data/signals";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Churn Signal Library: 40 Signals for CS Teams",
   description:
     "40 churn, renewal and expansion signals, sorted by data source. Each has a definition, how to detect it and when it gives a false alarm.",
-  alternates: { canonical: "/signals" },
-};
+  path: "/signals",
+});
 
 export default function SignalsHubPage() {
   return (

@@ -1,3 +1,4 @@
+import { COMPANY_ID, ORGANIZATION } from "@/lib/company";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
@@ -55,11 +56,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Muster AI | Revenue Retention Assistant for CS Teams",
+    default: "Muster AI | Churn and Renewal Risk Software for B2B SaaS",
     template: "%s | Muster AI",
   },
   description:
-    "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
+    "Muster AI by NexaWorks helps customer success teams spot churn risk, review the signals behind each renewal and draft a follow-up. Try a sample account.",
   keywords: [
     "revenue retention",
     "Muster AI",
@@ -73,9 +74,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mustercs.com"),
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Muster AI | Revenue Retention Assistant for CS Teams",
+    title: "Muster AI | Churn and Renewal Risk Software for B2B SaaS",
     description:
-      "Muster AI is the revenue retention assistant for CS teams. It watches every account, warns you while a renewal can be saved, and drafts the save.",
+      "Muster AI by NexaWorks helps customer success teams spot churn risk, review the signals behind each renewal and draft a follow-up. Try a sample account.",
     siteName: "Muster AI",
     type: "website",
     locale: "en_US",
@@ -90,7 +91,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muster AI | Revenue Retention Assistant for CS Teams",
+    title: "Muster AI | Churn and Renewal Risk Software for B2B SaaS",
     description: "Protect the revenue you already won. Muster watches every account, warns you early and drafts the save. Your CSMs approve.",
     images: ["/og-muster.jpg"],
   },
@@ -104,25 +105,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://mustercs.com/#organization",
-        name: "NexaWorks Technologies",
-        url: "https://mustercs.com",
-        logo: "https://mustercs.com/logo.png",
-        description: "NexaWorks Technologies builds Muster AI, the revenue retention assistant for CS teams.",
-        sameAs: ["https://www.linkedin.com/company/nexaworks"],
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Mumbai",
-          addressCountry: "IN",
-        },
-        contactPoint: {
-          "@type": "ContactPoint",
-          email: "hello@nexaworks.tech",
-          contactType: "customer support",
-        },
-      },
+      ORGANIZATION,
       {
         "@type": "SoftwareApplication",
         "@id": "https://mustercs.com/#muster",
@@ -184,10 +167,10 @@ export default function RootLayout({
           },
         ],
         publisher: {
-          "@id": "https://mustercs.com/#organization",
+          "@id": COMPANY_ID,
         },
         description:
-          "Muster AI is the revenue retention assistant for CS teams. It watches every account across your CRM, tickets, calls, billing and product usage, warns you while a renewal can still be saved, and drafts the save, for CSM approval. Fewer renewals slip. NRR stops leaking quietly.",
+          "Muster AI helps customer success teams identify renewal risk from CRM, support, billing, usage and call data. It explains flags and drafts follow-ups for review.",
       },
       {
         "@type": "WebSite",
@@ -197,7 +180,7 @@ export default function RootLayout({
         url: "https://mustercs.com",
         inLanguage: "en",
         publisher: {
-          "@id": "https://mustercs.com/#organization",
+          "@id": COMPANY_ID,
         },
       },
       {
@@ -205,7 +188,7 @@ export default function RootLayout({
         "@id": "https://mustercs.com/#service",
         name: "Muster AI",
         provider: {
-          "@id": "https://mustercs.com/#organization",
+          "@id": COMPANY_ID,
         },
         description:
           "Muster AI, the revenue retention assistant for CS teams: it watches every account, warns you while a renewal can still be saved, and drafts the save for CSM approval. Starter $49 a month, Growth $99 a month, Pro $625 a month, Enterprise custom. No implementation fee. 1-month free trial, no card needed.",

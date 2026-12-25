@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Why 'Healthy' Accounts Churn",
   description:
     "Green health score. Strong adoption. Plenty of engagement. The account churned anyway. A post-mortem framework for the churns your dashboards said were impossible.",
-  alternates: { canonical: "/guides/green-then-gone" },
-};
+  path: "/guides/green-then-gone",
+});
 
 const autopsy = [
   {

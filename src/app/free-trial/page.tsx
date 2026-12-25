@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/og";
+import { COMPANY } from "@/lib/company";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,18 +19,16 @@ import {
 import { MusterLockup } from "@/components/brand/MusterMark";
 import FreeTrialForm from "@/components/marketing/FreeTrialForm";
 import "./free-trial.css";
-import { OG_IMAGES } from "@/lib/og";
 
 const TITLE = "Start a free month of Muster AI | Customer Success Platform";
 const DESCRIPTION =
   "Try Muster free for a month. See every account's risk in one place, from your CRM, email, calls and support data. No card, up to 5 users.";
 
-export const metadata = {
-  title: { absolute: TITLE },
+export const metadata = pageMetadata({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/free-trial" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/free-trial", images: OG_IMAGES },
-};
+  path: "/free-trial",
+});
 
 const SCATTER = [
   { tool: "CRM", note: "Renewal date, ARR, owner" },
@@ -344,7 +344,7 @@ export default function FreeTrialPage() {
         <div className="ft-wrap ft-footer-in">
           <div>
             <MusterLockup reversed />
-            <p className="ft-footer-by">Muster AI is built by NexaWorks.</p>
+            <p className="ft-footer-by">Muster AI is built by <a href={COMPANY}>NexaWorks Technologies</a>.</p>
           </div>
           <address className="ft-footer-contact">
             <span>
