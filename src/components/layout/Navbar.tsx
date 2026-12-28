@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  Bot,
   Calculator,
   ChevronDown,
   CircleHelp,
@@ -36,6 +37,7 @@ const MENUS: NavMenu[] = [
       {
         items: [
           { name: "How it works", href: "/#how", desc: "Watch, draft, approve: how Muster saves a renewal", icon: Workflow },
+          { name: "Your AI team", href: "/#agents", desc: "What each agent does on a single account", icon: Bot },
           { name: "Product tour", href: "/#tour", desc: "See Muster work on a real account", icon: PlayCircle },
           { name: "Integrations", href: "/#integrations", desc: "Connected to 50+ tools your team already uses", icon: Plug },
           { name: "Guardrails and security", href: "/security", desc: "Emails wait for CSM approval by default. Your data stays yours", icon: ShieldCheck },

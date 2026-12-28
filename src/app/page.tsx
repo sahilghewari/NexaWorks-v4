@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/og";
 import { BENCHMARK } from "@/lib/company";
 import type { Metadata } from "next";
 import Hero from "@/components/marketing/muster-home/Hero";
+import AgentTeam, { GetStarted, Proof } from "@/components/marketing/muster-home/AgentTeam";
 import Outcomes from "@/components/marketing/muster-home/Outcomes";
 import { LogoStrip, Problem, HowItWorks, Guardrails, UseCasesStrip } from "@/components/marketing/muster-home/HomeSections";
 import SmoothScroll from "@/components/marketing/muster-home/SmoothScroll";
@@ -26,6 +27,8 @@ export default function Home() {
       <Hero />
       <LogoStrip />
       <Outcomes />
+      <AgentTeam />
+      <Proof href={BENCHMARK} />
 
       <Problem />
       <HowItWorks />
@@ -37,7 +40,7 @@ export default function Home() {
             <h2 id="tour-title">
               Click through <em>Muster.</em>
             </h2>
-            <p>Follow a sample account from a risk signal to a follow-up. For the results of our separate 127-account test, <a className="underline underline-offset-4" href={BENCHMARK}>read the NexaWorks benchmark ↗</a>.</p>
+            <p>Follow a sample account from a risk signal to a follow-up.</p>
           </header>
         </div>
         <ProductTour />
@@ -58,6 +61,8 @@ export default function Home() {
         </div>
         <Connectors />
       </section>
+
+      <GetStarted />
 
       <section className="mh-section" id="faq" aria-labelledby="faq-title">
         <div className="mh-wrap mh-faq-layout">

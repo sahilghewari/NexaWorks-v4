@@ -588,8 +588,8 @@ export default function Hero() {
             </em>
           </h1>
           <p className="mh-hero-sub ah-rise" style={{ "--d": "0.75s" } as CSSProperties}>
-            Muster watches every account, warns you while a renewal can still be
-            saved, and drafts the save. Your CSMs approve.
+            AI agents watch every account, spot the renewals slipping away and
+            draft the save. Your CSMs approve, then get back to customers.
           </p>
           <div className="mh-hero-ctas ah-rise" style={{ "--d": "0.9s" } as CSSProperties}>
             <Link
@@ -607,7 +607,7 @@ export default function Hero() {
             </Link>
           </div>
           <p className="mh-hero-note ah-rise" style={{ "--d": "1.02s" } as CSSProperties}>
-            1 month free, no card needed. Or{" "}
+            1 month free, no card needed. Then from $49 a month. Or{" "}
             <Link href="#tour">try the live demo</Link>.
           </p>
         </div>
