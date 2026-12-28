@@ -21,6 +21,7 @@ const sections = [
       "Workspace data: when you connect tools to Muster or upload a file, Muster stores the account, ticket, billing, email and other records those sources send, so it can watch your accounts and draft work for your team.",
       "Payment information: audit payments are processed by Razorpay. We never see or store your card numbers, UPI IDs or bank credentials.",
       "Usage information: our websites use Google Analytics to count visits and see which pages people use. We do not run cross-site advertising trackers.",
+      "Cookies: mustercs.com uses Google Analytics cookies to recognise a returning browser and measure visits. If you visit from the EU, the UK or Switzerland, they stay off until you accept them. Elsewhere they are on by default, and by using the site you agree to them. You can change this at any time with “Cookie settings” in the footer. While they are off, Google Analytics does not use cookies for your visits and we receive only basic, cookieless page signals.",
     ],
   },
   {
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm mb-16" style={{ color: "var(--nw-ink-soft)" }}>
-          Last updated: December 8, 2026
+          Last updated: December 28, 2026
         </p>
         <div className="space-y-12">
           {sections.map((s) => (
@@ -88,7 +89,7 @@ export default function PrivacyPage() {
                 {s.h}
               </h3>
               {s.p.map((para, i) => (
-                <p key={i} className="text-lg leading-relaxed max-w-3xl mb-4" style={{ color: "var(--nw-ink-soft)" }}>
+                <p key={i} id={para.startsWith("Cookies:") ? "cookies" : undefined} className="scroll-mt-28 text-lg leading-relaxed max-w-3xl mb-4" style={{ color: "var(--nw-ink-soft)" }}>
                   {para}
                 </p>
               ))}

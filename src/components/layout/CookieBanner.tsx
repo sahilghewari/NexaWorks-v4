@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONSENT_KEY } from "@/lib/analytics";
+import { ASK_FIRST_TIME_ZONES, CONSENT_KEY } from "@/lib/analytics";
 import "./cookie-banner.css";
 
 type Choice = "granted" | "denied";
@@ -14,6 +14,15 @@ function readChoice(): Choice | null {
     return v === "granted" || v === "denied" ? v : null;
   } catch {
     return null;
+  }
+}
+
+/** True for visitors who must say yes before analytics cookies are used (EU, UK, Switzerland). */
+function mustAsk(): boolean {
+  try {
+    return new RegExp(ASK_FIRST_TIME_ZONES).test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch {
+    return false;
   }
 }
 
@@ -28,20 +37,24 @@ function applyChoice(choice: Choice) {
 }
 
 /**
- * Asks once whether Google Analytics may set cookies. Until the visitor accepts, GA runs in
- * Consent Mode without cookies. Any link to #cookie-settings (in the footer) reopens it.
+ * Small cookie bar. In the EU, UK and Switzerland it asks (Accept or Decline) and analytics cookies stay
+ * off until the visitor accepts. Everywhere else they are on by default (see src/app/layout.tsx) and the
+ * bar only says so. Any link to #cookie-settings (in the footer) opens the
+ * settings view, where analytics can be turned off or back on.
  */
 export default function CookieBanner() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"ask" | "notice" | "settings" | null>(null);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setOpen(readChoice() === null), 800);
+    const id = window.setTimeout(() => {
+      if (readChoice() === null) setView((v) => v ?? (mustAsk() ? "ask" : "notice"));
+    }, 800);
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.('a[href="#cookie-settings"]');
       if (!a) return;
       e.preventDefault();
-      setOpen(true);
+      setView("settings");
     };
     document.addEventListener("click", onClick);
     return () => {
@@ -50,26 +63,58 @@ export default function CookieBanner() {
     };
   }, []);
 
-  if (!open || pathname.startsWith("/admin")) return null;
+  if (!view || pathname.startsWith("/admin")) return null;
 
   const choose = (choice: Choice) => {
     applyChoice(choice);
-    setOpen(false);
+    setView(null);
   };
 
+  if (view === "ask") {
+    return (
+      <div className="ck ck-notice" role="region" aria-label="Cookie choice">
+        <p className="ck-text">
+          Can we use analytics cookies? <Link href="/privacy#cookies">Learn more</Link>
+        </p>
+        <div className="ck-pair">
+          <button type="button" className="ck-btn" onClick={() => choose("denied")}>
+            Decline
+          </button>
+          <button type="button" className="ck-btn" onClick={() => choose("granted")}>
+            Accept
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (view === "notice") {
+    return (
+      <div className="ck ck-notice" role="region" aria-label="Cookie notice">
+        <p className="ck-text">
+          By using this site, you agree to our use of analytics cookies. <Link href="/privacy#cookies">Learn more</Link>
+        </p>
+        <button type="button" className="ck-btn is-primary" onClick={() => choose("granted")}>
+          OK
+        </button>
+      </div>
+    );
+  }
+
+  const saved = readChoice();
+  const isOff = saved === "denied" || (saved === null && mustAsk());
   return (
-    <div className="ck" role="dialog" aria-live="polite" aria-label="Cookie preferences">
-      <p className="ck-title">Cookies on mustercs.com</p>
+    <div className="ck" role="dialog" aria-label="Cookie settings">
+      <p className="ck-title">Analytics cookies are {isOff ? "off" : "on"}</p>
       <p className="ck-text">
-        We use analytics cookies to see which pages are useful and improve the site. No advertising trackers. You can
-        change this any time from the footer. <Link href="/privacy">Privacy policy</Link>
+        They show us which pages are useful. No advertising trackers. <Link href="/privacy#cookies">Learn more</Link>
       </p>
       <div className="ck-actions">
         <button type="button" className="ck-btn" onClick={() => choose("denied")}>
-          Decline
+          {isOff ? "Keep off" : "Turn off"}
         </button>
         <button type="button" className="ck-btn is-primary" onClick={() => choose("granted")}>
-          Accept
+          {isOff ? "Turn on" : "Keep on"}
         </button>
       </div>
     </div>

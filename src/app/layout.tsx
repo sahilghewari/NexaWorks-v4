@@ -4,7 +4,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import MarketingChrome from "@/components/layout/MarketingChrome";
 import CookieBanner from "@/components/layout/CookieBanner";
-import { CONSENT_KEY, GA_ID } from "@/lib/analytics";
+import { ASK_FIRST_COUNTRIES, ASK_FIRST_TIME_ZONES, CONSENT_KEY, GA_ID } from "@/lib/analytics";
 import "./globals.css";
 import "./muster-brand.css";
 import "./marketing-system.css";
@@ -210,8 +210,8 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        {/* Google Analytics 4 with Consent Mode: analytics cookies stay off until the visitor
-            accepts in the cookie banner. Admin pages are never tracked. */}
+        {/* Google Analytics 4 with Consent Mode: analytics cookies are on unless the
+            visitor turned them off, or is in the EU, UK or Switzerland and has not said yes. Ad storage is always off. Admin pages are never tracked. */}
         <Script
           id="google-consent"
           strategy="afterInteractive"
@@ -221,12 +221,23 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             var choice = null;
             try { choice = localStorage.getItem('${CONSENT_KEY}'); } catch (e) {}
+            var zone = '';
+            try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+            var askFirst = !choice && new RegExp('${ASK_FIRST_TIME_ZONES}').test(zone);
+            if (!choice) {
+              gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                region: ${JSON.stringify(ASK_FIRST_COUNTRIES)}
+              });
+            }
             gtag('consent', 'default', {
-              analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+              analytics_storage: choice === 'denied' || askFirst ? 'denied' : 'granted',
               ad_storage: 'denied',
               ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              wait_for_update: 500
+              ad_personalization: 'denied'
             });
             if (location.pathname.indexOf('/admin') === 0) { window['ga-disable-${GA_ID}'] = true; }
             gtag('js', new Date());
