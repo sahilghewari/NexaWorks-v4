@@ -37,6 +37,7 @@ const sections = [
     h: "4. Who we share it with",
     p: [
       "We share the minimum needed with the service providers that help us run Muster and our websites: our hosting provider (India), Anthropic (AI processing, US), Resend (email delivery, US), Slack (notifications you turn on, US), Google (analytics and our internal records of signups) and Razorpay (audit payments). Our security page lists the providers that process workspace data.",
+      "Our free success plan builder sends the text you paste to Anthropic to write the plan. We do not save the text or the plan. Anthropic may keep it for up to 30 days for safety checks and does not use it to train its models.",
       "We may disclose information if the law requires it or to protect our legal rights.",
     ],
   },
