@@ -1,0 +1,657 @@
+/* Success plan builder. The page is dark like the other tools; the plan itself is a sheet of paper. */
+.sp-hero {
+  padding: 52px 0 30px;
+}
+.sp-hero h1 {
+  max-width: 17ch;
+}
+.sp-input {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Input */
+.sp-box {
+  border: 1px solid rgba(195, 163, 224, 0.35);
+  border-radius: 20px;
+  background: var(--sx-surface);
+  overflow: hidden;
+}
+.sp-box:focus-within {
+  border-color: var(--sx-violet-soft);
+}
+.sp-box label {
+  display: block;
+  padding: 18px 22px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sx-text);
+}
+.sp-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 170px;
+  padding: 10px 22px 16px;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  color-scheme: dark;
+  background: transparent;
+  color: var(--sx-text);
+  font: 400 16px/1.6 var(--font-interface), Inter, system-ui, sans-serif;
+}
+.sp-box textarea::placeholder {
+  color: rgba(244, 241, 226, 0.5);
+}
+.sp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  border-top: 1px solid var(--sx-line);
+  font-size: 13px;
+  color: var(--sx-muted);
+}
+.sp-bar .is-over {
+  color: var(--sx-bad);
+}
+.sp-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sx-violet-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sp-file:hover {
+  text-decoration: underline;
+}
+.sp-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+.sp-ctas {
+  align-items: center;
+  margin-top: 20px;
+}
+.sp-ctas .sx-btn,
+.sp-tools .sx-btn,
+.sp-mail .sx-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+.sx .sx-btn-ghost {
+  background: transparent;
+}
+.sx button.sx-btn-primary {
+  border: 0;
+}
+.sx .sp-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 8px 0 0;
+  color: var(--sx-text);
+}
+.sp-stage i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sx-violet-soft);
+  animation: sp-pulse 1.2s ease-in-out infinite;
+}
+@keyframes sp-pulse {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+.sx .sp-error {
+  margin: 14px 0 0;
+  color: var(--sx-bad);
+}
+.sp-private {
+  display: flex;
+  gap: 8px;
+  max-width: 78ch;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.sp-private svg {
+  flex: none;
+  margin-top: 3px;
+}
+.sp-private a {
+  text-decoration: underline;
+}
+
+/* Bar above the sheet */
+#sp-plan {
+  scroll-margin-top: 72px;
+}
+.sp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.sp-tools p {
+  margin: 0;
+}
+.sp-tools > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sp-switch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--sx-line);
+  border-radius: 999px;
+}
+.sp-switch button {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--sx-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sp-switch button[aria-pressed="true"] {
+  background: rgba(195, 163, 224, 0.2);
+  color: var(--sx-text);
+}
+
+/* The sheet */
+.sp-sheet {
+  --ink: #241c1c;
+  --soft: #6a5f5c;
+  --rule: #ded7ca;
+  --violet: #5b2a7b;
+  padding: clamp(24px, 5vw, 60px);
+  border-radius: 6px;
+  background: #fbf9f2;
+  color: var(--ink);
+}
+.sx .sp-sheet :is(h2, h3, h4),
+.sx .sp-sheet :is(p, li, dd, dt, q, small, summary) {
+  color: inherit;
+}
+.sp-sheet > header {
+  padding-bottom: 30px;
+}
+.sx .sp-sheet .sp-kicker {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.sp-sheet h2 {
+  max-width: none;
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.08;
+}
+.sp-goal {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.sx .sp-sheet .sp-why {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.sp-sheet > section {
+  padding-top: 26px;
+  margin-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+.sx .sp-sheet h3 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.sp-sheet h4 {
+  margin: 0;
+  font: 600 1rem/1.35 var(--font-interface), Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.sp-sheet :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Editable text */
+.sp-edit {
+  border-radius: 4px;
+  outline: 0;
+  cursor: text;
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sp-edit:empty::before {
+  content: "Empty";
+  opacity: 0.45;
+}
+.sp-edit:hover {
+  background: rgba(91, 42, 123, 0.08);
+  box-shadow: 0 0 0 3px rgba(91, 42, 123, 0.08);
+}
+.sp-edit:focus {
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--violet);
+}
+.sp-remove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  opacity: 0.55;
+}
+.sp-remove:hover,
+.sp-remove:focus-visible {
+  background: rgba(36, 28, 28, 0.08);
+  opacity: 1;
+}
+.sp-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--violet);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sp-add:hover {
+  text-decoration: underline;
+}
+
+/* Proof labels */
+.sp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.sx .sp-sheet .sp-tag-call {
+  color: var(--violet);
+  cursor: pointer;
+  list-style: none;
+}
+.sp-tag-call::-webkit-details-marker {
+  display: none;
+}
+.sp-tag-call:hover {
+  text-decoration: underline;
+}
+.sp-tag-idea {
+  color: var(--soft);
+}
+.sp-proof q {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Outcomes */
+.sp-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px 32px;
+}
+.sp-outcomes li,
+.sp-people li {
+  position: relative;
+  padding-right: 30px;
+}
+.sp-outcomes .sp-remove,
+.sp-people .sp-remove {
+  position: absolute;
+  top: -3px;
+  right: 0;
+}
+.sp-outcomes dl {
+  margin: 12px 0 8px;
+}
+.sp-outcomes dl > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 4px 0;
+}
+.sx .sp-sheet dt {
+  font-size: 13px;
+  color: var(--soft);
+}
+.sp-outcomes dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sp-outcomes .is-target dd {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sx .sp-sheet .is-missing,
+.sx .sp-sheet .is-target .is-missing {
+  color: #a2461f;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Steps */
+.sp-actions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 170px 28px;
+  gap: 18px;
+  align-items: start;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+}
+.sp-actions li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sp-task {
+  line-height: 1.45;
+}
+.sp-task > .sp-edit {
+  font-weight: 500;
+}
+.sp-task > .sp-tag,
+.sp-task > .sp-proof {
+  display: block;
+  margin-top: 3px;
+}
+.sp-actions p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.sp-actions b,
+.sp-next b {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+/* People */
+.sp-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px 32px;
+}
+.sp-people p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sx .sp-sheet .sp-role {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.sp-stance,
+.sp-level {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: #ebe5d8;
+  color: #4c4340;
+}
+.sp-stance::first-letter,
+.sp-level::first-letter {
+  text-transform: uppercase;
+}
+.sp-stance-champion,
+.sp-stance-supportive {
+  background: #d9ecdf;
+  color: #1f5a3c;
+}
+.sp-stance-doubtful,
+.sp-stance-not-met-yet,
+.sp-level-high {
+  background: #f8dccf;
+  color: #8a3512;
+}
+.sp-level-medium {
+  background: #f6e7bf;
+  color: #6b4c06;
+}
+
+/* Team-only part */
+.sp-internal {
+  margin-inline: calc(-1 * clamp(24px, 5vw, 60px));
+  margin-bottom: calc(-1 * clamp(24px, 5vw, 60px));
+  padding: 26px clamp(24px, 5vw, 60px) clamp(24px, 5vw, 60px);
+  border-radius: 0 0 6px 6px;
+  background: #f1ecdf;
+}
+.sx .sp-sheet .sp-only-you {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.sp-risks li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 28px;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.sp-risks li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sp-level {
+  justify-self: start;
+  align-self: start;
+}
+.sp-risks p {
+  max-width: 68ch;
+  margin: 4px 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sp-internal > ul + h3 {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+.sp-questions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 14px;
+  padding: 9px 0;
+  line-height: 1.45;
+}
+.sx .sp-sheet .sp-questions small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+/* Email */
+.sp-mail {
+  --violet: #c3a3e0;
+  margin-top: 28px;
+  padding: clamp(20px, 3.5vw, 36px);
+  border-radius: 20px;
+  background: var(--sx-surface);
+}
+.sp-mail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sx .sp-mail h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.sp-mail .sp-edit:hover {
+  background: rgba(195, 163, 224, 0.12);
+  box-shadow: 0 0 0 3px rgba(195, 163, 224, 0.12);
+}
+.sp-mail .sp-edit:focus {
+  background: var(--sx-bg);
+  box-shadow: 0 0 0 3px var(--sx-bg), 0 0 0 5px var(--violet);
+}
+.sx .sp-mail .sp-subject {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sx-line);
+  font-weight: 500;
+  color: var(--sx-text);
+}
+.sp-body {
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--sx-text);
+}
+.sp-body .sp-edit {
+  display: block;
+  white-space: pre-wrap;
+}
+.sp-cta {
+  margin-top: 28px;
+}
+.sx .sp-cta h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+.sp-cta > p {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .sp-actions li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+    gap: 8px 14px;
+  }
+  .sp-task {
+    grid-column: 1 / 3;
+  }
+  .sp-actions .sp-remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .sp-risks li {
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  .sp-risks li > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .sp-ctas .sx-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-stage i {
+    animation: none;
+  }
+}
+
+/* Save as PDF: only the sheet, without buttons */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(.sp-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.sp-sheet) .sp-sheet,
+  body:has(.sp-sheet) .sp-sheet * {
+    visibility: visible;
+  }
+  body:has(.sp-sheet) :is(.mx-header, nav, footer, .sp-hero, .sp-input, .sp-tools, .sp-mail, .sp-cta, .ck, .sx > section:not(#sp-plan)) {
+    display: none !important;
+  }
+  body:has(.sp-sheet) .sp-sheet :is(.sp-remove, .sp-add) {
+    display: none !important;
+  }
+  html,
+  body:has(.sp-sheet),
+  body:has(.sp-sheet) *:has(.sp-sheet) {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+  }
+  .sp-sheet {
+    padding: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+  .sx .sp-sheet .sp-only-you {
+    display: none;
+  }
+  .sp-sheet h3 {
+    break-after: avoid;
+  }
+  .sp-outcomes,
+  .sp-people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .sp-internal {
+    margin-inline: 0;
+    margin-bottom: 0;
+    padding: 20px 0 0;
+    background: none;
+  }
+  .sp-sheet li {
+    break-inside: avoid;
+  }
+}

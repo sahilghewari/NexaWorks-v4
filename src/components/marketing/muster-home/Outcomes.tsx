@@ -46,7 +46,7 @@ const SOURCES = ["CRM", "Billing", "Support", "Email"];
 const AT_RISK = [
   { name: "Brightwell Logistics", why: "Champion left, usage down 38%", arr: "$186K" },
   { name: "Northgate Freight", why: "Renewal in 41 days, no owner reply", arr: "$142K" },
-  { name: "Copperleaf", why: "9 tickets in 14 days", arr: "$44K" },
+  { name: "Halden Retail", why: "Escalated ticket open 6 days", arr: "$44K" },
 ];
 const ASK_STEPS = [700, 2100, 700, 450, 450, 450, 700, 700, 450, 450, 4600] as const;
 

@@ -38,7 +38,7 @@ const MENUS: NavMenu[] = [
           { name: "How it works", href: "/#how", desc: "Watch, draft, approve: how Muster saves a renewal", icon: Workflow },
           { name: "Product tour", href: "/#tour", desc: "See Muster work on a real account", icon: PlayCircle },
           { name: "Integrations", href: "/#integrations", desc: "Connected to 50+ tools your team already uses", icon: Plug },
-          { name: "Guardrails and security", href: "/security", desc: "Every email waits for CSM approval. Your data stays yours", icon: ShieldCheck },
+          { name: "Guardrails and security", href: "/security", desc: "Emails wait for CSM approval by default. Your data stays yours", icon: ShieldCheck },
         ],
       },
     ],
