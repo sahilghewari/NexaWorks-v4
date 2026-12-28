@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/og";
 import { BENCHMARK } from "@/lib/company";
 import type { Metadata } from "next";
 import Hero from "@/components/marketing/muster-home/Hero";
-import WhyMuster from "@/components/marketing/muster-home/WhyMuster";
+import Outcomes from "@/components/marketing/muster-home/Outcomes";
 import { LogoStrip, Problem, HowItWorks, Guardrails, UseCasesStrip } from "@/components/marketing/muster-home/HomeSections";
 import SmoothScroll from "@/components/marketing/muster-home/SmoothScroll";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
@@ -25,7 +25,7 @@ export default function Home() {
       <SmoothScroll />
       <Hero />
       <LogoStrip />
-      <WhyMuster />
+      <Outcomes />
 
       <Problem />
       <HowItWorks />

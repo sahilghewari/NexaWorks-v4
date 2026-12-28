@@ -1,4 +1,4 @@
-/* Cookie consent banner. Prefix ck-. */
+/* Cookie notice and settings. Prefix ck-. */
 .ck {
   position: fixed;
   left: 20px;
@@ -67,14 +67,42 @@
 .ck-btn.is-primary:hover {
   background: #3d1a55;
 }
+/* the small default bar */
+.ck-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: auto;
+  max-width: min(430px, calc(100vw - 40px));
+  padding: 9px 9px 9px 16px;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -16px rgba(29, 21, 38, 0.35);
+}
+.ck-notice .ck-text {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.ck-notice .ck-btn {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.ck-pair {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
 @media (max-width: 520px) {
   .ck {
     left: 12px;
     right: 12px;
     bottom: 12px;
     width: auto;
+    max-width: none;
   }
-  .ck-btn {
+  .ck-notice .ck-text,
+  .ck-actions .ck-btn {
     flex: 1;
   }
 }

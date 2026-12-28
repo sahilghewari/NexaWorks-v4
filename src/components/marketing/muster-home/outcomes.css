@@ -1,0 +1,465 @@
+/* Outcomes under the hero: copy beside a looping product demo. Uses the .mh variables. */
+
+.oc {
+  padding: 130px 0 110px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.oc-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  gap: 120px;
+}
+.oc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 72px;
+  align-items: center;
+}
+.oc-row:nth-child(even) .oc-copy {
+  order: 2;
+}
+.oc-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+/* ---------- copy ---------- */
+.oc-copy h2 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(2.1rem, 3.7vw, 3.2rem);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.oc-copy h2 em {
+  color: var(--violet);
+}
+.oc-copy > p {
+  margin: 22px 0 0;
+  max-width: 31rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.oc-copy ul {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.oc-copy li {
+  display: flex;
+  gap: 12px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.oc-copy li svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--violet);
+}
+
+/* ---------- demo stage ---------- */
+.oc-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 500px;
+  padding: 36px;
+  border-radius: 32px;
+  background: #ece4f3;
+}
+.oc-row:nth-child(2) .oc-stage {
+  background: #f9e6dc;
+}
+.oc-row:nth-child(3) .oc-stage {
+  background: #dfeee6;
+}
+.oc-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 44px -18px rgba(29, 21, 38, 0.22);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.oc-card p,
+.oc-card ul,
+.oc-card ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.oc-card strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+.oc-card small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.oc-card em,
+.oc-card i {
+  font-style: normal;
+}
+.oc-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.oc-bar svg {
+  color: var(--violet);
+}
+.oc-bar span {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* 1. ask */
+.oc-thread {
+  padding: 18px 0;
+}
+.oc-q,
+.oc-a,
+.oc-sources,
+.oc-thread li,
+.oc-draft {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+.oc-card .is-in {
+  opacity: 1;
+  transform: none;
+}
+.oc-card .oc-q {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--violet);
+  color: #fff;
+}
+.oc-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.oc-sources i {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 99px;
+  background: #f3f0f6;
+  opacity: 0.45;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.oc-sources i.is-done {
+  opacity: 1;
+  background: #e3f1ea;
+  color: #2a6a4d;
+}
+.oc-card .oc-a {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.oc-thread li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.oc-thread b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.oc-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid rgba(61, 26, 85, 0.16);
+  border-radius: 14px;
+  color: #776d83;
+}
+.oc-input span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.oc-input .is-typing {
+  color: var(--ink);
+  clip-path: inset(0 100% 0 0);
+  animation: oc-type 1.7s steps(27) forwards;
+}
+@keyframes oc-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.oc-input i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--violet);
+  color: #fff;
+}
+
+/* 2. long tail */
+.oc-tail ul {
+  margin-top: 12px;
+}
+.oc-tail li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  margin: 0 -10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition: background-color 0.4s ease;
+}
+.oc-tail li.is-flagged {
+  background: #fdf3e3;
+}
+.oc-tail li strong,
+.oc-tail li small {
+  grid-column: 1;
+}
+.oc-tail li:not(.is-done) small {
+  opacity: 0.6;
+}
+.oc-tail li em {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #5d5368;
+  background: #f3f0f6;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.oc-tail li.is-done em {
+  opacity: 1;
+}
+.oc-card em.is-warn {
+  background: #f6dfb0;
+  color: #6d4a06;
+}
+.oc-card em.is-ok {
+  background: #d8ecdf;
+  color: #245c43;
+}
+.oc-card em.is-risk {
+  background: #f8dcd4;
+  color: #8f321d;
+}
+.oc-draft {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border: 1px solid rgba(61, 26, 85, 0.16);
+  border-radius: 14px;
+}
+.oc-draft b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--violet);
+  color: #fff;
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease;
+}
+.oc-draft b.is-press {
+  transform: scale(0.95);
+  transition-delay: 0.45s;
+}
+.oc-draft b.is-ok {
+  background: #2f7a59;
+}
+.oc-cursor {
+  position: absolute;
+  right: 26px;
+  bottom: -8px;
+  fill: var(--ink);
+  color: #fff;
+  opacity: 0;
+  transform: translate(46px, 40px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s ease;
+}
+
+/* 3. renewal */
+.oc-save-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.oc-save-head strong {
+  font-size: 16px;
+}
+.oc-arr {
+  text-align: right;
+}
+.oc-arr em {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.oc-card ol {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: 22px 0 4px;
+}
+.oc-save ol::before,
+.oc-save ol::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 40px;
+  bottom: 26px;
+  width: 2px;
+  background: #ece6f1;
+}
+.oc-save ol::after {
+  background: var(--violet);
+  transform: scaleY(var(--p));
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+.oc-save li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+.oc-save li > span,
+.oc-save li > time {
+  opacity: 0.32;
+  transition: opacity 0.45s ease;
+}
+.oc-save li.is-in > span,
+.oc-save li.is-in > time {
+  opacity: 1;
+}
+.oc-save li i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ece6f1;
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.4s ease 0.15s;
+}
+.oc-save li.is-in i {
+  background: var(--violet);
+  color: #fff;
+}
+.oc-save li.is-in.is-risk i {
+  background: var(--risk);
+}
+.oc-save li.is-in.is-ok i {
+  background: #2f7a59;
+}
+.oc-save time {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 960px) {
+  .oc {
+    padding: 90px 0 80px;
+  }
+  .oc-wrap {
+    gap: 88px;
+  }
+  .oc-row,
+  .oc-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .oc-row:nth-child(even) .oc-copy {
+    order: 0;
+  }
+  .oc-copy h2 {
+    max-width: 18ch;
+  }
+}
+@media (max-width: 560px) {
+  .oc-wrap {
+    padding: 0 16px;
+  }
+  .oc-stage {
+    min-height: 0;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .oc-card {
+    padding: 16px;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc *,
+  .oc *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
