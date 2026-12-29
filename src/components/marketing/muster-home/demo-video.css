@@ -1,0 +1,133 @@
+/* One demo film and its controls (DemoVideo.tsx) */
+
+
+/* ---------- player ---------- */
+.dv {
+  --edge: clamp(12px, 1.8vw, 20px);
+  --size: 44px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #faf6f0;
+}
+.dv video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.dv-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(20, 12, 28, 0.72) 0,
+    rgba(20, 12, 28, 0.36) 42%,
+    rgba(20, 12, 28, 0) 100%
+  );
+}
+.dv-btn {
+  position: absolute;
+  bottom: var(--edge);
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(20, 12, 28, 0.62);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.dv-btn:hover {
+  background: rgba(20, 12, 28, 0.88);
+}
+.dv-btn:active {
+  transform: scale(0.94);
+}
+.dv-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.dv-play {
+  left: var(--edge);
+}
+.dv-sound {
+  right: var(--edge);
+}
+.dv-time {
+  position: absolute;
+  left: calc(var(--edge) + var(--size) + 12px);
+  bottom: var(--edge);
+  font: 500 14px / var(--size) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  pointer-events: none;
+}
+.mh .dv-book {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  box-shadow: 0 18px 50px -14px rgba(20, 12, 28, 0.6);
+}
+.dv-btn:focus-visible,
+.dv-book:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hidden until hover, keyboard focus or a tap */
+.dv-shade,
+.dv-time,
+.dv-book {
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.dv-book {
+  pointer-events: none;
+}
+.dv[data-show="true"] :is(.dv-shade, .dv-time, .dv-book),
+.dv:has(:focus-visible) :is(.dv-shade, .dv-time, .dv-book) {
+  opacity: 1;
+}
+.dv[data-show="true"] .dv-book,
+.dv:has(:focus-visible) .dv-book {
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .dv:hover :is(.dv-shade, .dv-time, .dv-book) {
+    opacity: 1;
+  }
+  .dv:hover .dv-book {
+    pointer-events: auto;
+  }
+}
+@media (max-width: 640px) {
+  .dv {
+    --size: 38px;
+    --edge: 10px;
+  }
+  .dv-shade {
+    height: 62%;
+    background: linear-gradient(to top, rgba(20, 12, 28, 0.88) 0, rgba(20, 12, 28, 0.66) 38%, rgba(20, 12, 28, 0) 100%);
+  }
+  .mh .dv-book {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-shade,
+  .dv-time,
+  .dv-book,
+  .dv-btn {
+    transition: none;
+  }
+}

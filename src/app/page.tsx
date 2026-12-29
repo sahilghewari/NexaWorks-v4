@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/og";
 import { BENCHMARK } from "@/lib/company";
 import type { Metadata } from "next";
 import Hero from "@/components/marketing/muster-home/Hero";
+import AskAssembly from "@/components/marketing/muster-home/AskAssembly";
 import AgentTeam, { GetStarted, Proof } from "@/components/marketing/muster-home/AgentTeam";
 import Outcomes from "@/components/marketing/muster-home/Outcomes";
 import { LogoStrip, Problem, HowItWorks, Guardrails, UseCasesStrip } from "@/components/marketing/muster-home/HomeSections";
@@ -31,6 +32,7 @@ export default function Home() {
       <Proof href={BENCHMARK} />
 
       <Problem />
+      <AskAssembly />
       <HowItWorks />
 
       <section className="mh-section" id="tour" aria-labelledby="tour-title">

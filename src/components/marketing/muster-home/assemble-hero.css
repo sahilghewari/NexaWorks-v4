@@ -1,4 +1,4 @@
-/* Scroll-assembled hero (see Hero.tsx). Driven by:
+/* Scroll-assembled app (see AskAssembly.tsx; the hero borrows .ah-w and .ah-rise). Driven by:
    --app   0 to 1  the app rises from below, grows and fades in
    --copy  1 to 0  headline fades back
    --e     0 to 1  per card: slides from its start spot into its slot
@@ -49,7 +49,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(100px, 14vh, 132px) 24px 0;
+  padding: clamp(130px, 24vh, 230px) 24px 0;
   text-align: center;
   opacity: var(--copy);
   filter: blur(calc(8px * (1 - var(--copy))));
@@ -59,12 +59,12 @@
 .ah[data-copy-gone="true"] .ah-copy {
   pointer-events: none;
 }
-.ah-copy h1 {
+.ah-copy h2 {
   margin-top: 20px;
   font-size: clamp(2.7rem, 5.2vw, 4.7rem);
   max-width: 20ch;
 }
-.ah-copy h1 em {
+.ah-copy h2 em {
   display: block;
   color: var(--accent);
 }
@@ -739,7 +739,7 @@
   position: relative;
   height: auto;
   overflow: visible;
-  padding: 130px 16px 64px;
+  padding: 88px 16px 72px;
 }
 .ah.is-static .ah-copy {
   position: relative;
@@ -810,7 +810,7 @@
   display: inline-block;
 }
 .ah-card {
-  /* Hidden until JS has measured each card's start spot (see data-ready in Hero.tsx). */
+  /* Hidden until JS has measured each card's start spot (see data-ready in AskAssembly.tsx). */
   visibility: hidden;
 }
 .ah[data-ready="true"] .ah-card,

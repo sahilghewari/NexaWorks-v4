@@ -1,0 +1,84 @@
+/* Homepage hero: headline, then the demo frame that rests in the middle of the screen (Hero.tsx) */
+
+.hv {
+  /* Site header height, and the frame's own trim: bezel plus the row of tabs. */
+  --head: 76px;
+  --bezel: 14px;
+  --tabs: 84px;
+  /* As wide as fits with the tabs still on screen, so both can be seen at once. */
+  --screen-w: min(1100px, 100vw - 80px, (100svh - var(--head) - var(--tabs) - 56px) * 16 / 9);
+  --frame-h: calc(var(--screen-w) * 9 / 16 + var(--bezel) + var(--tabs));
+  position: relative;
+  background: var(--night);
+  color: #fff;
+  isolation: isolate;
+}
+.hv-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100svh;
+  pointer-events: none;
+}
+.hv-aurora {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
+}
+.hv-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(100px, 13vh, 128px) 24px 0;
+  text-align: center;
+}
+.hv-copy h1 {
+  margin-top: 20px;
+  max-width: 20ch;
+  font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+}
+.hv-copy h1 em {
+  display: block;
+  color: var(--accent);
+}
+.hv-track {
+  --grow: 1;
+  padding: 44px 0 72px;
+}
+/* The rest in the middle: how far you scroll before the frame moves on. */
+.hv-track::after {
+  content: "";
+  display: block;
+  height: 40svh;
+}
+.hv-track > .ds {
+  position: sticky;
+  top: calc(var(--head) + (100svh - var(--head) - var(--frame-h)) / 2);
+  width: calc(var(--screen-w) + var(--bezel) * 2);
+  margin: 0 auto;
+  scale: calc(0.92 + 0.08 * var(--grow));
+  transform-origin: 50% 0;
+}
+@media (max-width: 767px) {
+  .hv {
+    --bezel: 8px;
+    --screen-w: calc(100vw - 32px - var(--bezel) * 2);
+  }
+  .hv-track {
+    padding: 36px 0 56px;
+  }
+  .hv-track::after {
+    display: none;
+  }
+  .hv-track > .ds {
+    position: relative;
+    top: auto;
+    scale: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-track > .ds {
+    scale: none;
+  }
+}
