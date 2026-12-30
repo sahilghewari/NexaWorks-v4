@@ -37,6 +37,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Keep the films on the visitor's device for a day, so each loop doesn't ask for them again.
+        source: '/video/:file*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
     ];
   },
   async redirects() {

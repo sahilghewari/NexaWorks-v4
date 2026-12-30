@@ -18,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...blog,
     { url: 'https://mustercs.com/community' },
+    { url: 'https://mustercs.com/integrations', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://mustercs.com/tour', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://mustercs.com/guides/attention-list' },
     {
       url: 'https://mustercs.com/tools/risk-check',

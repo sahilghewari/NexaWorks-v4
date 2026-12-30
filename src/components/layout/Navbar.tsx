@@ -14,7 +14,6 @@ import {
   HeartPulse,
   Menu,
   Newspaper,
-  PlayCircle,
   Plug,
   Radar,
   Scale,
@@ -39,8 +38,7 @@ const MENUS: NavMenu[] = [
         items: [
           { name: "How it works", href: "/#how", desc: "Watch, draft, approve: how Muster saves a renewal", icon: Workflow },
           { name: "Your AI team", href: "/#agents", desc: "What each agent does on a single account", icon: Bot },
-          { name: "Product tour", href: "/#tour", desc: "See Muster work on a real account", icon: PlayCircle },
-          { name: "Integrations", href: "/#integrations", desc: "Connected to 50+ tools your team already uses", icon: Plug },
+          { name: "Integrations", href: "/integrations", desc: "Every connector, by section", icon: Plug },
           { name: "Guardrails and security", href: "/security", desc: "Emails wait for CSM approval by default. Your data stays yours", icon: ShieldCheck },
         ],
       },
@@ -96,6 +94,7 @@ const MENUS: NavMenu[] = [
   },
 ];
 
+const TOUR: Item = { name: "Product tour", href: "/tour" };
 const PRICING: Item = { name: "Pricing", href: "/pricing" };
 const TRIAL: Item = { name: "Start free trial", href: "/free-trial" };
 
@@ -189,7 +188,7 @@ export default function Navbar({
     };
   }, [isOpen]);
 
-  const dark = darkPage || overHero;
+  const dark = darkPage || (enterprise && overHero);
 
   return (
     <>
@@ -260,9 +259,11 @@ export default function Navbar({
                 </div>
               );
             })}
-            <Link href={PRICING.href} className="mx-dd-trigger" onMouseEnter={closeAll}>
-              {PRICING.name}
-            </Link>
+            {[TOUR, PRICING].map((it) => (
+              <Link key={it.href} href={it.href} className="mx-dd-trigger" onMouseEnter={closeAll}>
+                {it.name}
+              </Link>
+            ))}
           </nav>
 
           <div className="mx-header-actions">
@@ -325,9 +326,11 @@ export default function Navbar({
                 </ul>
               </details>
             ))}
-            <Link href={PRICING.href} className="mx-mnav-top" onClick={() => setIsOpen(false)}>
-              {PRICING.name}
-            </Link>
+            {[TOUR, PRICING].map((it) => (
+              <Link key={it.href} href={it.href} className="mx-mnav-top" onClick={() => setIsOpen(false)}>
+                {it.name}
+              </Link>
+            ))}
           </nav>
           <div className="mt-auto flex flex-col gap-3 pb-4 pt-8">
             <Link

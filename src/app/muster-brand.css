@@ -408,10 +408,10 @@
   color: var(--mx-violet) !important;
   background: rgba(90, 53, 224, 0.07) !important;
 }
-.nw-designed-site .mx-header.is-dark .mx-header-nav > a:last-child {
+.nw-designed-site .mx-header.is-dark .mx-header-nav > a:nth-child(n) {
   color: rgba(246, 239, 230, 0.78) !important;
 }
-.nw-designed-site .mx-header.is-dark .mx-header-nav > a:last-child:hover {
+.nw-designed-site .mx-header.is-dark .mx-header-nav > a:nth-child(n):hover {
   color: #fff !important;
   background: rgba(255, 255, 255, 0.1) !important;
 }

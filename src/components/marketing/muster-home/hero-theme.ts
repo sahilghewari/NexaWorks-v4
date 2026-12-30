@@ -1,2 +1,2 @@
-/** The homepage hero's look, shared by the hero and the site header. "light" is the yellow version. */
+/** The homepage hero's look, read by the site header. */
 export const HERO_THEME = "dark" as "dark" | "light";

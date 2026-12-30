@@ -1,5 +1,5 @@
 /* Demo frame with a tab per film (DemoShowcase.tsx).
-   --bezel, --tabs and --screen-w come from hero-video.css. */
+   --bezel, --tabs and --screen-w come from pro.css. */
 
 .ds {
   padding: var(--bezel) var(--bezel) 0;

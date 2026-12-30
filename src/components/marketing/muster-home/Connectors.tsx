@@ -1,10 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { INTEGRATIONS, LIVE_COUNT } from "@/data/integrations";
 import { CONNECTORS, type Connector } from "./connector-logos";
-
-/**
- * Headline count for the integrations section. Kept as a rounded "50+" on purpose (no exact
- * number on the site), so it does not need updating every time a connector is added.
- */
-export const CONNECTOR_TOTAL = "50+";
 
 function Logo({ c }: { c: Connector }) {
   return (
@@ -42,7 +39,6 @@ export default function Connectors() {
     CONNECTORS.slice(third, third * 2),
     CONNECTORS.slice(third * 2),
   ];
-  const categories = Array.from(new Set(CONNECTORS.map((c) => c.category)));
   return (
     <div className="mh-connectors">
       <div className="mh-marquees" aria-label={`Connectors: ${CONNECTORS.map((c) => c.name).join(", ")}`}>
@@ -51,8 +47,12 @@ export default function Connectors() {
         <Row items={rows[2]} />
       </div>
       <div className="mh-connector-total">
-        <strong>{CONNECTOR_TOTAL}</strong>
-        <span>tools connected across {categories.join(", ").replace(/, ([^,]*)$/, " and $1")}</span>
+        <p>
+          {LIVE_COUNT} ready now, {INTEGRATIONS.length - LIVE_COUNT} more on the way.
+        </p>
+        <Link href="/integrations" className="mh-btn mh-btn-light">
+          See all connectors <ArrowRight size={16} />
+        </Link>
       </div>
     </div>
   );

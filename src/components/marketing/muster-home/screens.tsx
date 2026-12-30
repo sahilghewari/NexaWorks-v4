@@ -258,7 +258,7 @@ export function TodayScreen({ hotRow, onRow, hint, step }: { hotRow?: boolean; o
           { label: "Approvals waiting", value: "4", icon: FileCheck, note: "Pending your decision" },
           { label: "Accounts at risk", value: "3", icon: TriangleAlert, note: "In your assigned book" },
           { label: "Renewals in 90 days", value: "7", icon: CalendarClock, note: "On your own accounts" },
-          { label: "ARR at risk", value: "$372K", icon: CircleDollarSign, note: "At-risk contract value" },
+          { label: "ARR at risk", value: "$372K", icon: CircleDollarSign, note: "Includes accounts to watch" },
         ].map((s) => (
           <div key={s.label} className="mh-stat">
             <span>

@@ -14,7 +14,7 @@ import "./demo-video.css";
 
 export type Film = {
   src: string;
-  /** Smaller file for phones. */
+  /** Smaller file for phones, held upright or sideways. */
   srcSmall: string;
   poster: string;
   /** Seconds, shown until the browser has read the file. */
@@ -73,8 +73,19 @@ export default function DemoVideo({
       { threshold: 0.15 },
     );
     io.observe(v);
+    // Load the film a little before it scrolls into view, so it starts without a wait.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        v.preload = "auto";
+        near.disconnect();
+      },
+      { rootMargin: "900px 0px" },
+    );
+    near.observe(v);
     return () => {
       io.disconnect();
+      near.disconnect();
       window.clearTimeout(hideTimer.current);
     };
   }, [soundRef, start]);
@@ -128,12 +139,12 @@ export default function DemoVideo({
         onLoadedMetadata={(e) => setLength(e.currentTarget.duration)}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
-          setTime(v.currentTime);
+          setTime(Math.floor(v.currentTime)); // whole seconds, so it redraws once a second
           if (v.duration) onProgress?.(v.currentTime / v.duration);
         }}
         onEnded={onEnded}
       >
-        <source src={film.srcSmall} type="video/mp4" media="(max-width: 767px)" />
+        <source src={film.srcSmall} type="video/mp4" media="(max-width: 767px), (pointer: coarse) and (max-height: 500px)" />
         <source src={film.src} type="video/mp4" />
       </video>
 

@@ -37,11 +37,10 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: rgba(20, 12, 28, 0.62);
+  /* No backdrop blur here: over a playing film it is redone every frame, which stutters on phones. */
+  background: rgba(20, 12, 28, 0.72);
   color: #fff;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .dv-btn:hover {

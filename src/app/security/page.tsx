@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { X } from "lucide-react";
 import LegalShell, { type LegalSection } from "@/components/marketing/legal/LegalShell";
 
 export const metadata: Metadata = pageMetadata({
@@ -10,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/security",
 });
 
-const UPDATED = "December 12, 2026";
+const UPDATED = "December 30, 2026";
 
 const SUBPROCESSORS: { name: string; purpose: string; location: string }[] = [
   { name: "Our hosting provider", purpose: "Runs the Muster app, database and file storage", location: "India" },
@@ -24,6 +25,25 @@ const SUBPROCESSORS: { name: string; purpose: string; location: string }[] = [
  * no SOC 2 claims, and anything not built yet goes under "On our roadmap".
  */
 const SECTIONS: LegalSection[] = [
+  {
+    h: "What Muster will never do",
+    intro: ["Your team keeps the relationships and the final say. These are the rules Muster works by:"],
+    body: (
+      <ul className="lg-never">
+        {[
+          "Turn on auto-send by default",
+          "Handle cancellation, pricing, legal or complaints on its own",
+          "Train AI models on your data, or share it with other customers",
+          "Flag an account without showing the evidence behind it",
+          "Replace your CSMs or ask you to rip out your CRM",
+        ].map((n) => (
+          <li key={n}>
+            <X size={16} aria-hidden="true" /> {n}
+          </li>
+        ))}
+      </ul>
+    ),
+  },
   {
     h: "Data security",
     points: [

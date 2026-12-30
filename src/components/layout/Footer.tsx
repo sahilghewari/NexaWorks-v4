@@ -1,21 +1,12 @@
 import { COMPANY, LINKEDIN } from "@/lib/company";
 import Link from "next/link";
 import { MusterMark } from "@/components/brand/MusterMark";
-import { Walkers, type Walker } from "@/components/dots/Dot";
 import { BOOK_DEMO_URL } from "@/lib/booking";
 
 /*
  * Quiet footer in the style of steep.app: logo mark, four columns of small links on one grid,
  * and a bottom row that lines up with the columns above. External links get a small arrow.
  */
-
-/** The whole team walks along the top of the footer. */
-const CREW: Walker[] = [
-  { who: "watcher", from: 4, to: 22, size: 78, every: 28, delay: 3 },
-  { who: "champion", from: 26, to: 44, size: 78, every: 32, delay: 14 },
-  { who: "support", from: 50, to: 62, size: 74, every: 24, delay: 8 },
-  { who: "renewal", from: 72, to: 90, size: 74, every: 30, delay: 19 },
-];
 
 type FooterLink = { name: string; href: string };
 
@@ -24,9 +15,9 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { name: "Overview", href: "/#product" },
-      { name: "Product tour", href: "/#tour" },
+      { name: "Product tour", href: "/tour" },
       { name: "Use cases", href: "/use-cases" },
-      { name: "Integrations", href: "/#integrations" },
+      { name: "Integrations", href: "/integrations" },
       { name: "Compare", href: "/compare" },
       { name: "Pricing", href: "/pricing" },
     ],
@@ -88,7 +79,6 @@ export default function Footer({}: { enterprise?: boolean }) {
   const year = new Date().getFullYear();
   return (
     <footer className="mx-footer">
-      <Walkers crew={CREW} />
       <div className="mx-footer-grid">
         <Link href="/" className="mx-footer-mark" aria-label="Muster AI home">
           <MusterMark height={36} reversed />

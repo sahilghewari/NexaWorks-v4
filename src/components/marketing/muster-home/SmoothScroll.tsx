@@ -7,7 +7,7 @@ import "lenis/dist/lenis.css";
 /**
  * Smooth, eased wheel scrolling for the homepage (the gliding feel on sites like steep.app).
  * Trackpad and mouse wheel input is eased; touch stays native. Off for reduced motion.
- * In-page links (#tour, #how) still work through Lenis' anchor handling.
+ * In-page links (#how, #agents) still work through Lenis' anchor handling.
  */
 export default function SmoothScroll() {
   useEffect(() => {
