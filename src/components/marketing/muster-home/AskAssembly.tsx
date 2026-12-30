@@ -537,7 +537,6 @@ export default function AskAssembly() {
       aria-labelledby="assembly-title"
     >
       <div className="ah-stage">
-        <div className="mh-hero-glow" aria-hidden="true" />
         <div className="ah-copy">
           <h2 id="assembly-title">
             Scattered signals. <em>One clear answer.</em>

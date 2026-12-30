@@ -18,6 +18,14 @@
   gap: 72px;
   align-items: center;
 }
+.oc-row:nth-child(2) {
+  --pop: #e23c10;
+  --violet: #b8360f;
+}
+.oc-row:nth-child(3) {
+  --pop: #00854d;
+  --violet: #0a6b45;
+}
 .oc-row:nth-child(even) .oc-copy {
   order: 2;
 }
@@ -35,7 +43,7 @@
   text-wrap: balance;
 }
 .oc-copy h2 em {
-  color: var(--violet);
+  color: var(--pop);
 }
 .oc-copy > p {
   margin: 22px 0 0;
@@ -71,13 +79,13 @@
   min-height: 500px;
   padding: 36px;
   border-radius: 32px;
-  background: #ece4f3;
+  background: #ddd2fb;
 }
 .oc-row:nth-child(2) .oc-stage {
-  background: #f9e6dc;
+  background: #ffd2c2;
 }
 .oc-row:nth-child(3) .oc-stage {
-  background: #dfeee6;
+  background: #b9ecd2;
 }
 .oc-card {
   position: relative;
@@ -128,6 +136,57 @@
   color: var(--ink-soft);
 }
 
+/* The agents act the demo out from the edges of the card. */
+.oc-crew {
+  position: absolute;
+  left: 26px;
+  bottom: calc(100% - 13px);
+  display: flex;
+  gap: 2px;
+}
+.oc-crew span {
+  width: 74px;
+  height: 74px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
+  transform: translateY(14px);
+}
+.oc-crew .is-busy {
+  --wy: 1;
+  transform: translateY(8px) rotate(-6deg);
+}
+.oc-crew .is-done {
+  transform: none;
+  animation: oc-cheer 0.55s ease-out;
+}
+@keyframes oc-cheer {
+  40% {
+    transform: translateY(-26px) scale(0.95, 1.06);
+  }
+  75% {
+    transform: scale(1.08, 0.92);
+  }
+}
+.oc-runner,
+.oc-guide {
+  position: absolute;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.5, 1);
+}
+/* Rolls down the list as each account is checked, then steps back to the one that needs help. */
+.oc-runner {
+  right: -50px;
+  top: 40px;
+  transform: translateY(calc(var(--row) * 54px));
+}
+/* Walks down the plan with the step in hand. */
+.oc-guide {
+  left: -52px;
+  top: 84px;
+  transform: translateY(calc(var(--row) * 66px));
+}
+
 /* 1. ask */
 .oc-thread {
   padding: 18px 0;
@@ -171,7 +230,7 @@
   gap: 4px;
   padding: 3px 9px 3px 7px;
   border-radius: 99px;
-  background: #f3f0f6;
+  background: #f4f1ec;
   opacity: 0.45;
   transition:
     opacity 0.3s ease,
@@ -205,7 +264,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 8px 8px 8px 14px;
-  border: 1px solid rgba(61, 26, 85, 0.16);
+  border: 1px solid rgba(29, 21, 38, 0.16);
   border-radius: 14px;
   color: #776d83;
 }
@@ -266,8 +325,8 @@
   border-radius: 99px;
   font-size: 12px;
   white-space: nowrap;
-  color: #5d5368;
-  background: #f3f0f6;
+  color: #51457c;
+  background: #f4f1ec;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -294,7 +353,7 @@
   gap: 14px;
   margin-top: 12px;
   padding: 13px 14px;
-  border: 1px solid rgba(61, 26, 85, 0.16);
+  border: 1px solid rgba(29, 21, 38, 0.16);
   border-radius: 14px;
 }
 .oc-draft b {
@@ -370,7 +429,7 @@
   top: 40px;
   bottom: 26px;
   width: 2px;
-  background: #ece6f1;
+  background: #eee9e2;
 }
 .oc-save ol::after {
   background: var(--violet);
@@ -401,7 +460,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #ece6f1;
+  background: #eee9e2;
   color: transparent;
   font-size: 13px;
   font-weight: 700;
@@ -445,6 +504,22 @@
 @media (max-width: 560px) {
   .oc-wrap {
     padding: 0 16px;
+  }
+  .oc-runner,
+  .oc-guide,
+  .oc-crew span {
+    width: 54px;
+    height: 54px;
+  }
+  .oc-runner {
+    right: -20px;
+    top: 46px;
+  }
+  .oc-guide {
+    left: -24px;
+  }
+  .oc-stage:has(.oc-crew) {
+    padding-top: 56px;
   }
   .oc-stage {
     min-height: 0;

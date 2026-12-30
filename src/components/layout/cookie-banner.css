@@ -36,7 +36,7 @@
   color: #5c5266;
 }
 .ck-text a {
-  color: #5b2a7a;
+  color: #5a35e0;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -60,12 +60,12 @@
   border-color: #b9a6cb;
 }
 .ck-btn.is-primary {
-  background: #5b2a7a;
-  border-color: #5b2a7a;
+  background: #5a35e0;
+  border-color: #5a35e0;
   color: #fff;
 }
 .ck-btn.is-primary:hover {
-  background: #3d1a55;
+  background: #1d1526;
 }
 /* the small default bar */
 .ck-notice {

@@ -14,7 +14,7 @@
   font: 500 12px/1 var(--font-technical), ui-monospace, monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5b2a7a;
+  color: #5a35e0;
 }
 .bl-hero h1 {
   margin: 0;
@@ -46,7 +46,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   background: #f3edf8;
-  color: #5b2a7a;
+  color: #5a35e0;
   font: 500 12px/1.2 var(--font-interface), system-ui, sans-serif;
 }
 .bl-meta {
@@ -67,7 +67,7 @@
 }
 .bl-lead:hover {
   border-color: #d9cce6;
-  box-shadow: 0 24px 50px -30px rgba(61, 26, 85, 0.35);
+  box-shadow: 0 24px 50px -30px rgba(29, 21, 38, 0.35);
 }
 .bl-lead-img,
 .bl-card-img {
@@ -109,7 +109,7 @@
   align-items: center;
   gap: 6px;
   font: 500 14px/1 var(--font-interface), system-ui, sans-serif;
-  color: #5b2a7a;
+  color: #5a35e0;
 }
 
 /* grid */
@@ -131,7 +131,7 @@
   letter-spacing: -0.01em;
 }
 .bl-card:hover h3 {
-  color: #5b2a7a;
+  color: #5a35e0;
 }
 .bl-card p {
   margin: 0;
@@ -163,7 +163,7 @@
   color: #7a7084;
 }
 .bl-back:hover {
-  color: #5b2a7a;
+  color: #5a35e0;
 }
 .bl-tags {
   display: flex;
@@ -204,21 +204,21 @@
   margin: 2em 0 0.6em;
   font: 600 1.6rem/1.25 var(--font-interface), system-ui, sans-serif;
   letter-spacing: -0.015em;
-  color: #140c1c;
+  color: #1d1526;
 }
 .bl-prose h3 {
   margin: 1.8em 0 0.5em;
   font: 600 1.25rem/1.3 var(--font-interface), system-ui, sans-serif;
-  color: #140c1c;
+  color: #1d1526;
 }
 .bl-prose h4 {
   margin: 1.5em 0 0.4em;
   font: 600 1.05rem/1.3 var(--font-interface), system-ui, sans-serif;
 }
 .bl-prose a {
-  color: #5b2a7a;
+  color: #5a35e0;
   text-decoration: underline;
-  text-decoration-color: rgba(91, 42, 122, 0.35);
+  text-decoration-color: rgba(90, 53, 224, 0.35);
   text-underline-offset: 3px;
 }
 .bl-prose a:hover {
@@ -226,7 +226,7 @@
 }
 .bl-prose strong {
   font-weight: 600;
-  color: #140c1c;
+  color: #1d1526;
 }
 .bl-prose ul,
 .bl-prose ol {
@@ -248,7 +248,7 @@
 .bl-prose blockquote {
   margin: 1.6em 0;
   padding: 4px 0 4px 22px;
-  border-left: 3px solid #5b2a7a;
+  border-left: 3px solid #5a35e0;
   font: 400 1.2em/1.55 var(--font-editorial), Georgia, serif;
   color: #3a2f45;
 }

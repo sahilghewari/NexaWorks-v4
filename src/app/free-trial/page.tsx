@@ -18,7 +18,16 @@ import {
 } from "lucide-react";
 import { MusterLockup } from "@/components/brand/MusterMark";
 import FreeTrialForm from "@/components/marketing/FreeTrialForm";
+import DotLife from "@/components/dots/DotLife";
+import { Floaters, type Floater } from "@/components/dots/Dot";
 import "./free-trial.css";
+
+const TEAM: Floater[] = [
+  { who: "watcher", x: 9, y: 34, size: 124 },
+  { who: "champion", x: 17, y: 74, size: 100, delay: 4 },
+  { who: "support", x: 91, y: 36, size: 120, delay: 2 },
+  { who: "promise", x: 82, y: 76, size: 98, delay: 5 },
+];
 
 const TITLE = "Start a free month of Muster AI | Customer Success Platform";
 const DESCRIPTION =
@@ -126,7 +135,7 @@ export default function FreeTrialPage() {
       <header className="ft-header">
         <div className="ft-wrap ft-header-in">
           <Link href="/" aria-label="Muster AI home">
-            <MusterLockup reversed />
+            <MusterLockup />
           </Link>
           <a href="#signup" className="ft-btn ft-btn-light ft-btn-sm">
             Start your free month
@@ -137,7 +146,7 @@ export default function FreeTrialPage() {
       <main id="main-content" tabIndex={-1}>
         {/* 1. Hero */}
         <section className="ft-hero" aria-labelledby="ft-title">
-          <div className="ft-hero-glow" aria-hidden="true" />
+          <Floaters crew={TEAM} className="ft-team" />
           <div className="ft-wrap ft-hero-in">
             <p className="ft-eyebrow ft-eyebrow-dark">Muster by NexaWorks · Free for 1 month</p>
             <h1 id="ft-title">
@@ -319,7 +328,6 @@ export default function FreeTrialPage() {
 
         {/* 8. Signup */}
         <section className="ft-section ft-signup" id="signup" aria-labelledby="ft-signup-title">
-          <div className="ft-hero-glow" aria-hidden="true" />
           <div className="ft-wrap ft-signup-in">
             <div className="ft-signup-copy">
               <p className="ft-eyebrow ft-eyebrow-dark">Start today</p>
@@ -337,6 +345,7 @@ export default function FreeTrialPage() {
             </div>
           </div>
         </section>
+        <DotLife />
       </main>
 
       {/* 9. Footer */}

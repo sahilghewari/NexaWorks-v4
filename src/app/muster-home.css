@@ -2,14 +2,15 @@
 
 .mh {
   --ink: #1d1526;
-  --ink-soft: #5d5368;
-  --line: rgba(61, 26, 85, 0.1);
-  --paper: #fbf9fd;
-  --tint: #f4eff8;
-  --violet: #5b2a7a;
-  --violet-soft: #8b5fb0;
-  --accent: #f0a58a;
-  --night: #140c1c;
+  --ink-soft: #51457c;
+  --pop: #6a35ff;
+  --line: rgba(29, 21, 38, 0.1);
+  --paper: #fffdf9;
+  --tint: #fff4da;
+  --violet: #5a2ee6;
+  --violet-soft: #7a4dff;
+  --accent: #ffc83d;
+  --night: #1d1526;
   --risk: #c4513a;
   --watch: #c99a2e;
   --ok: #3f8f6b;
@@ -21,6 +22,56 @@
   font-family: var(--sans);
   overflow-x: clip;
 }
+
+/* Each coloured section belongs to one agent. --pop is the dot's own colour, for big headline words;
+   --violet is a deeper shade that stays readable on small text; --ink-soft is body text tinted to match. */
+.mh .t-yellow {
+  background: #ffe9b0;
+  --pop: #6a35ff;
+  --violet: #5a2ee6;
+  --ink-soft: #5c4a78;
+}
+.mh .t-violet {
+  background: #e3dafc;
+  --pop: #6a35ff;
+  --violet: #5a2ee6;
+  --ink-soft: #51457c;
+}
+.mh .t-coral {
+  background: #ffdccf;
+  --pop: #e23c10;
+  --violet: #b8360f;
+  --ink-soft: #7a4234;
+}
+.mh .t-green {
+  background: #c8f0dc;
+  --pop: #00854d;
+  --violet: #0a6b45;
+  --ink-soft: #2f5e49;
+}
+.mh .t-blue {
+  background: #cfe0ff;
+  --pop: #1f63ee;
+  --violet: #1a55c4;
+  --ink-soft: #3a5080;
+}
+.mh .t-pink {
+  background: #ffd6e6;
+  --pop: #dd1c6c;
+  --violet: #b5175c;
+  --ink-soft: #7b3b56;
+}
+/* White sections take turns with the dots' colours. */
+.mh .hs-uses {
+  --pop: #dd1c6c;
+}
+.mh .gs {
+  --pop: #1f63ee;
+}
+.mh #tour {
+  --pop: #00854d;
+}
+.mh > section { position: relative; }
 
 .mh-wrap {
   max-width: 1160px;
@@ -84,15 +135,15 @@
   transform: translateY(-1px);
 }
 .mh-btn-light {
-  background: #fff;
-  color: var(--night);
-}
-.mh-btn-outline {
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--ink);
   color: #fff;
 }
+.mh-btn-outline {
+  border: 1px solid rgba(29, 21, 38, 0.28);
+  color: var(--ink);
+}
 .mh-btn-outline:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(29, 21, 38, 0.06);
 }
 .mh-btn-ghost-dark {
   border: 1px solid var(--line);
@@ -109,16 +160,6 @@
   color: #fff;
   padding-top: 148px;
   isolation: isolate;
-}
-.mh-hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(52rem 30rem at 50% -8%, rgba(123, 63, 168, 0.75), transparent 62%),
-    radial-gradient(30rem 22rem at 88% 30%, rgba(210, 107, 70, 0.28), transparent 65%),
-    radial-gradient(30rem 22rem at 8% 40%, rgba(91, 42, 122, 0.45), transparent 65%);
 }
 .mh-hero-copy {
   text-align: center;
@@ -143,7 +184,7 @@
   max-width: 34rem;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.6;
-  color: rgba(246, 239, 230, 0.74);
+  color: var(--ink-soft);
 }
 .mh-hero-fit {
   margin-top: 14px;
@@ -156,15 +197,15 @@
 .mh-hero-note {
   margin-top: 14px;
   font-size: 0.85rem;
-  color: rgba(246, 239, 230, 0.62);
+  color: var(--ink-soft);
 }
 .mh-hero-note a {
-  color: rgba(246, 239, 230, 0.92);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .mh-hero-note a:hover {
-  color: #fff;
+  color: var(--ink);
 }
 .mh-hero-ctas {
   margin-top: 28px;
@@ -190,7 +231,7 @@
   transform: scale(calc(0.82 + 0.18 * var(--p)));
   transform-origin: 50% 0;
   box-shadow:
-    0 40px 120px -40px rgba(91, 42, 122, 0.65),
+    0 40px 120px -40px rgba(90, 53, 224, 0.65),
     0 0 0 1px rgba(255, 255, 255, 0.08);
   will-change: transform;
 }
@@ -236,7 +277,7 @@
   font-size: clamp(2.3rem, 5vw, 3.8rem);
 }
 .mh-head h2 em {
-  color: var(--violet);
+  color: var(--pop);
 }
 .mh-head p:not(.mh-eyebrow) {
   margin-top: 16px;
@@ -305,7 +346,7 @@
   border-radius: 18px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 80px -40px rgba(61, 26, 85, 0.35);
+  box-shadow: 0 30px 80px -40px rgba(29, 21, 38, 0.35);
   overflow: hidden;
   font-size: 13px;
   text-align: left;
@@ -343,7 +384,7 @@
   height: 34px;
   padding: 0 10px;
   border-radius: 9px;
-  color: #5d5368;
+  color: #51457c;
   font-size: 13px;
   text-align: left;
   cursor: default;
@@ -508,7 +549,7 @@
 }
 .mh-pill.is-risk {
   background: #fbe4df;
-  color: var(--risk);
+  color: #b03614;
 }
 
 /* health */
@@ -929,7 +970,7 @@
   border-radius: 999px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 20px 40px -20px rgba(61, 26, 85, 0.45);
+  box-shadow: 0 20px 40px -20px rgba(29, 21, 38, 0.45);
   animation: mh-in 0.4s ease both;
 }
 .mh-tour-done p {
@@ -1459,7 +1500,7 @@
   color: #fff;
 }
 .mh-btn-violet:hover {
-  background: #3d1a55;
+  background: #1d1526;
 }
 .mh-tour-card small {
   margin-top: 16px;
@@ -1516,11 +1557,11 @@
    Real Muster app shell (matches MUSTER-AI design 2.0 screens)
    ============================================================ */
 .mh-app {
-  --app-primary: #5b47d6;
+  --app-primary: #5a35e0;
   --app-primary-hover: #4a37bd;
   --app-accent: #eeebfc;
   --app-accent-fg: #3f2fa8;
-  --app-muted: #77708a;
+  --app-muted: #675d8f;
   --app-line: #ebe7f0;
   background:
     radial-gradient(60% 70% at 0% 0%, rgba(214, 200, 246, 0.45), transparent 60%),
@@ -1676,7 +1717,7 @@
   border-radius: 10px;
   border: 1px solid var(--app-line);
   background: #fff;
-  color: #9a93a8;
+  color: #6f6596;
   font-size: 12px;
 }
 .mh-app-search kbd {
@@ -1762,7 +1803,7 @@
 }
 .mh-pill.is-watch {
   background: #fbf0d6;
-  color: #8f6a0c;
+  color: #7d5a00;
 }
 .mh-pill.is-plain {
   background: var(--app-accent, #ece2f3);
@@ -1787,7 +1828,7 @@
 }
 .mh-avatar.t1 {
   background: #f0ecfc;
-  color: #5b47d6;
+  color: #5a35e0;
 }
 .mh-avatar.t2 {
   background: #eaf6f0;
@@ -1830,7 +1871,7 @@
   border: 1px solid var(--app-line);
   background: #fff;
   font-size: 12px;
-  color: #8d8698;
+  color: #6f6596;
 }
 .mh-input {
   min-width: 180px;
@@ -2412,7 +2453,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--accent, #eeebfc);
-  color: var(--app-primary, #5b47d6);
+  color: var(--app-primary, #5a35e0);
   font-size: 12px;
   font-weight: 600;
 }
@@ -2480,9 +2521,7 @@
   margin: 0 auto 28px;
   padding: 8px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(6px);
+  background: var(--night);
 }
 .mh-backers-label {
   font: 500 10.5px/1 var(--mono);

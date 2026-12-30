@@ -15,7 +15,7 @@
   letter-spacing: -0.025em;
 }
 .hs h2 em {
-  color: var(--violet);
+  color: var(--pop);
 }
 .hs-eyebrow {
   font: 500 11px/1 var(--mono);
@@ -61,7 +61,7 @@
 .hs-strip p {
   margin: 0 0 26px;
   font-size: 14px;
-  color: #8a8195;
+  color: #6b6090;
 }
 .hs-strip-track-wrap {
   overflow: hidden;
@@ -88,7 +88,7 @@
   gap: 10px;
   font-size: 17px;
   font-weight: 600;
-  color: #9a92a6;
+  color: #6f6596;
   white-space: nowrap;
 }
 .hs-strip-logo svg {
@@ -110,20 +110,16 @@
 .hs-pain {
   padding: 30px;
   border-radius: 24px;
-  background: #f3f0f6;
-}
-.hs-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
   background: #fff;
-  color: var(--violet);
-  box-shadow: 0 1px 2px rgba(29, 21, 38, 0.06);
+}
+.hs-face {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: -8px 0 0 -10px;
 }
 .hs-pain h3 {
-  margin: 22px 0 0;
+  margin: 14px 0 0;
   font-size: 1.15rem;
   color: var(--ink);
 }
@@ -135,9 +131,6 @@
 }
 
 /* ---------- how it works ---------- */
-.hs-how {
-  background: var(--tint);
-}
 .hs-steps {
   list-style: none;
   margin: 0;
@@ -147,6 +140,7 @@
   gap: 28px;
 }
 .hs-step {
+  position: relative;
   padding: 22px 22px 32px;
   border-radius: 28px;
   background: #fff;
@@ -163,20 +157,25 @@
   line-height: 1.55;
   color: var(--ink-soft);
 }
+/* The agent doing this step stands on top of its card. */
+.hs-perch {
+  position: absolute;
+  bottom: calc(100% - 13px);
+  right: 26px;
+  width: 78px;
+  height: 78px;
+}
 .hs-num {
   margin: 26px 10px 0;
   font: 500 12px/1 var(--mono);
   letter-spacing: 0.12em;
-  color: var(--violet-soft);
+  color: var(--violet);
 }
 .hs-visual {
   height: 210px;
   padding: 20px;
   border-radius: 18px;
-  background:
-    radial-gradient(70% 80% at 0% 0%, rgba(214, 200, 246, 0.5), transparent 60%),
-    radial-gradient(60% 70% at 100% 100%, rgba(252, 222, 204, 0.5), transparent 60%),
-    #f9f7f3;
+  background: #e9f9f1;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -189,7 +188,7 @@
   font: 500 10px/1.2 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--violet-soft);
+  color: var(--violet);
 }
 .hs-signal {
   display: flex;
@@ -206,7 +205,7 @@
 }
 .hs-signal small {
   font-size: 11px;
-  color: #77708a;
+  color: #675d8f;
 }
 .hs-dot {
   width: 7px;
@@ -220,7 +219,7 @@
 }
 .hs-to {
   font-size: 11.5px;
-  color: #77708a;
+  color: #675d8f;
 }
 .hs-line {
   height: 7px;
@@ -237,7 +236,7 @@
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  color: #5b47d6;
+  color: #5a35e0;
 }
 .hs-visual-approve {
   justify-content: center;
@@ -259,8 +258,8 @@
   font-weight: 500;
 }
 .hs-btn.is-primary {
-  background: #5b47d6;
-  border-color: #5b47d6;
+  background: #5a35e0;
+  border-color: #5a35e0;
   color: #fff;
   box-shadow: 0 8px 20px -8px rgba(91, 71, 214, 0.7);
 }
@@ -288,7 +287,7 @@
   display: block;
   font-size: 11px;
   font-weight: 400;
-  color: #77708a;
+  color: #675d8f;
 }
 
 /* ---------- guardrails (dark band for rhythm) ---------- */
@@ -304,6 +303,41 @@
 }
 .hs-guard .hs-lede {
   color: rgba(246, 239, 230, 0.7);
+}
+.hs-no {
+  display: flex;
+  gap: 10px;
+  margin: 34px 0 0 -14px;
+}
+.hs-no span {
+  width: 92px;
+  height: 92px;
+  animation: hs-no 2.8s ease-in-out infinite;
+}
+.hs-no span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.hs-no span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+@keyframes hs-no {
+  0%,
+  45%,
+  100% {
+    transform: none;
+    --wx: 0;
+  }
+  8%,
+  24%,
+  40% {
+    transform: translateX(-5px) rotate(-7deg);
+    --wx: -9;
+  }
+  16%,
+  32% {
+    transform: translateX(5px) rotate(7deg);
+    --wx: 9;
+  }
 }
 .hs-never {
   list-style: none;
@@ -327,7 +361,7 @@
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  border: 1px solid rgba(240, 165, 138, 0.5);
+  border: 1px solid rgba(255, 200, 61, 0.55);
   color: var(--accent);
   flex: none;
 }
@@ -370,18 +404,41 @@
   min-height: 210px;
   padding: 26px;
   border-radius: 22px;
-  background: #f3f0f6;
+  background: #e3dafc;
   color: var(--ink);
   transition:
     background-color 0.25s ease,
     transform 0.25s ease;
 }
+.hs-use[data-who="health"] {
+  background: #ffdccf;
+  --violet: #b8360f;
+  --ink-soft: #7a4234;
+}
+.hs-use[data-who="champion"] {
+  background: #c8f0dc;
+  --violet: #0a6b45;
+  --ink-soft: #2f5e49;
+}
+.hs-use[data-who="support"] {
+  background: #ffe9b0;
+  --violet: #5a2ee6;
+}
+.hs-use[data-who="promise"] {
+  background: #cfe0ff;
+  --violet: #1a55c4;
+  --ink-soft: #3a5080;
+}
+.hs-use[data-who="renewal"] {
+  background: #ffd6e6;
+  --violet: #b5175c;
+  --ink-soft: #7b3b56;
+}
 .hs-use:hover {
-  background: #ebe4f3;
   transform: translateY(-3px);
 }
 .hs-use h3 {
-  margin: 0;
+  margin: 14px 0 0;
   font-size: 1.15rem;
 }
 .hs-use p {
@@ -402,7 +459,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hs-strip-track {
+  .hs-strip-track,
+  .hs-no span {
     animation: none;
   }
 }
@@ -426,6 +484,7 @@
   }
   .hs-steps {
     grid-template-columns: 1fr;
+    gap: 76px;
   }
   .hs-row-head {
     flex-direction: column;

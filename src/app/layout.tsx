@@ -51,7 +51,7 @@ const monoFont = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F8F8FF",
+  themeColor: "#ffe9b0",
 };
 
 export const metadata: Metadata = {

@@ -3,18 +3,19 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import Dot, { Walkers, type Who } from "@/components/dots/Dot";
 import "./agent-team.css";
 
 /**
  * "Meet your AI team": one sample account (Brightwell, same as the hero and tour) passed from agent to
  * agent. Each job matches what that agent does in the product. Renewal Manager is a Pro agent.
  */
-const AGENTS: { id: string; name: string; job: string; plan?: string; tone: string; card: ReactNode }[] = [
+const AGENTS: { id: Who; name: string; job: string; plan?: string; tone: string; card: ReactNode }[] = [
   {
     id: "watcher",
     name: "Watcher",
     job: "Reads new emails, tickets, notes and calls, and marks the lines that matter.",
-    tone: "#ece4f3",
+    tone: "#c6b4ff",
     card: (
       <>
         <p className="ag-from">Email from Maya, Brightwell Logistics</p>
@@ -33,7 +34,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
     id: "health",
     name: "Health Analyst",
     job: "Explains in plain words why a score moved, with the proof behind each reason.",
-    tone: "#f9e6dc",
+    tone: "#ffc0ab",
     card: (
       <>
         <p className="ag-from">Brightwell Logistics, health this week</p>
@@ -58,7 +59,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
     id: "champion",
     name: "Champion Guard",
     job: "Finds the next best person to reach when your champion leaves, and drafts the hello.",
-    tone: "#dfeee6",
+    tone: "#a3e4c3",
     card: (
       <>
         <p className="ag-from">Draft to Daniel Reyes, VP Operations</p>
@@ -79,7 +80,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
     id: "support",
     name: "Support Risk Agent",
     job: "Spots the ticket that could cost you the renewal, and drafts the reply.",
-    tone: "#f6e8c8",
+    tone: "#ffdb8f",
     card: (
       <>
         <p className="ag-from">Ticket from Brightwell, open 6 days</p>
@@ -101,7 +102,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
     id: "promise",
     name: "Promise Keeper",
     job: "Remembers what your team promised, and chases it inside your team when it runs late.",
-    tone: "#e3e7f6",
+    tone: "#aecdff",
     card: (
       <>
         <p className="ag-from">Promised on the 4 December call</p>
@@ -125,7 +126,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
     name: "Renewal Manager",
     job: "Writes the renewal plan, the talk track and the first email before the window opens.",
     plan: "Pro plan",
-    tone: "#f3e1ea",
+    tone: "#ffb3d0",
     card: (
       <>
         <p className="ag-from">Brightwell Logistics, $186K, renews in 38 days</p>
@@ -143,7 +144,7 @@ const AGENTS: { id: string; name: string; job: string; plan?: string; tone: stri
 export default function AgentTeam() {
   const [open, setOpen] = useState(AGENTS[0].id);
   return (
-    <section className="ag" id="agents" aria-labelledby="agents-title">
+    <section className="ag t-violet" id="agents" aria-labelledby="agents-title">
       <div className="ag-wrap">
         <header>
           <h2 id="agents-title">
@@ -161,14 +162,22 @@ export default function AgentTeam() {
               <li key={a.id} className={isOpen ? "is-open" : ""}>
                 <h3>
                   <button type="button" aria-expanded={isOpen} aria-controls={`ag-${a.id}`} onClick={() => setOpen(a.id)}>
-                    {a.name}
+                    <span className="ag-dot" data-dots>
+                      <Dot who={a.id} />
+                    </span>
+                    <span className="ag-name">{a.name}</span>
                     {a.plan && <small>{a.plan}</small>}
                   </button>
                 </h3>
                 <div id={`ag-${a.id}`} hidden={!isOpen}>
                   <p className="ag-job">{a.job}</p>
                   <div className="ag-stage" style={{ background: a.tone }}>
-                    <div className="ag-card">{a.card}</div>
+                    <div className="ag-card">
+                      <span className="ag-star" data-dots>
+                        <Dot who={a.id} />
+                      </span>
+                      {a.card}
+                    </div>
                   </div>
                 </div>
               </li>
@@ -183,6 +192,12 @@ export default function AgentTeam() {
           </Link>
         </p>
       </div>
+      <Walkers
+        crew={[
+          { who: "support", from: 6, to: 30, every: 32, delay: 6 },
+          { who: "health", from: 62, to: 90, every: 36, delay: 16 },
+        ]}
+      />
     </section>
   );
 }
@@ -231,16 +246,17 @@ export function Proof({ href }: { href: string }) {
           </figcaption>
         </figure>
       </div>
+      <Walkers crew={[{ who: "promise", from: 5, to: 38, every: 36, delay: 5 }]} />
     </section>
   );
 }
 
 /* ---------- getting started ---------- */
 
-const START = [
-  { when: "Day one", what: "Connect your tools", how: "Your CRM, support desk and billing. Or upload a spreadsheet." },
-  { when: "Within 48 hours", what: "Get your first risk brief", how: "The accounts to worry about, with the reasons." },
-  { when: "From then on", what: "Approve and get on with it", how: "New risks come with a draft. Your CSM edits, approves or skips." },
+const START: { who: Who; when: string; what: string; how: string }[] = [
+  { who: "watcher", when: "Day one", what: "Connect your tools", how: "Your CRM, support desk and billing. Or upload a spreadsheet." },
+  { who: "health", when: "Within 48 hours", what: "Get your first risk brief", how: "The accounts to worry about, with the reasons." },
+  { who: "promise", when: "From then on", what: "Approve and get on with it", how: "New risks come with a draft. Your CSM edits, approves or skips." },
 ];
 const NOT_NEEDED = ["No card to start", "No setup fee", "No admin to hire"];
 
@@ -254,7 +270,10 @@ export function GetStarted() {
         <ol>
           {START.map((s) => (
             <li key={s.what}>
-              <span>{s.when}</span>
+              <span className="gs-dot" data-dots>
+                <Dot who={s.who} />
+              </span>
+              <span className="gs-when">{s.when}</span>
               <h3>{s.what}</h3>
               <p>{s.how}</p>
             </li>
@@ -276,6 +295,7 @@ export function GetStarted() {
           </ul>
         </div>
       </div>
+      <Walkers crew={[{ who: "champion", from: 60, to: 90, every: 34, delay: 9 }]} />
     </section>
   );
 }

@@ -1,13 +1,13 @@
 /* Muster free trial landing page. Matches the homepage look. Scoped under .ft */
 .ft {
   --ink: #1d1526;
-  --ink-soft: #5d5368;
-  --line: rgba(61, 26, 85, 0.12);
-  --paper: #fbf9fd;
-  --tint: #f4eff8;
-  --violet: #5b2a7a;
+  --ink-soft: #51457c;
+  --line: rgba(29, 21, 38, 0.12);
+  --paper: #fffdf9;
+  --tint: #fff4da;
+  --violet: #5a2ee6;
   --violet-soft: #b896d6;
-  --night: #140c1c;
+  --night: #1d1526;
   --serif: var(--font-editorial), Georgia, serif;
   --sans: var(--font-interface), Inter, system-ui, sans-serif;
   --mono: var(--font-technical), ui-monospace, Menlo, monospace;
@@ -39,9 +39,11 @@
   font-style: italic;
   color: var(--violet);
 }
-.ft-hero h1 em,
+.ft .ft-hero h1 em {
+  color: #6a35ff;
+}
 .ft-signup h2 em {
-  color: #d9c3ee;
+  color: #ffc83d;
 }
 .ft :is(a, button, input, select, summary):focus-visible {
   outline: 2px solid var(--violet-soft);
@@ -113,7 +115,7 @@
   color: #fff;
 }
 .ft-btn-primary:hover {
-  background: #6d3592;
+  background: #4524bd;
 }
 .ft-btn:disabled {
   opacity: 0.7;
@@ -142,20 +144,18 @@
 /* Hero */
 .ft-hero {
   position: relative;
-  background: var(--night);
-  color: #fff;
+  background: #ffe9b0;
+  color: var(--ink);
   padding: 164px 0 112px;
   isolation: isolate;
 }
-.ft-hero-glow {
-  position: absolute;
-  inset: 0;
+.ft-team {
   z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(52rem 30rem at 50% -8%, rgba(123, 63, 168, 0.75), transparent 62%),
-    radial-gradient(30rem 22rem at 88% 30%, rgba(210, 107, 70, 0.26), transparent 65%),
-    radial-gradient(30rem 22rem at 8% 40%, rgba(91, 42, 122, 0.45), transparent 65%);
+}
+@media (max-width: 1099px) {
+  .ft-team {
+    display: none;
+  }
 }
 .ft-hero-in {
   display: flex;
@@ -167,14 +167,14 @@
   margin-top: 22px;
   max-width: 15ch;
   font-size: clamp(2.8rem, 7vw, 5.4rem);
-  color: #fff;
+  color: var(--ink);
 }
 .ft-hero-sub {
   margin-top: 24px;
   max-width: 40rem;
   font-size: clamp(1.02rem, 1.6vw, 1.2rem);
   line-height: 1.6;
-  color: rgba(246, 239, 230, 0.8);
+  color: var(--ink-soft);
 }
 .ft-hero-ctas {
   margin-top: 36px;
@@ -187,7 +187,22 @@
   margin-top: 20px;
   font: 12px/1.4 var(--mono);
   letter-spacing: 0.06em;
-  color: rgba(246, 239, 230, 0.6);
+  color: var(--ink-soft);
+}
+
+.ft-hero .ft-eyebrow-dark {
+  color: #5a2ee6;
+}
+.ft-hero .ft-btn-light {
+  background: var(--ink);
+  color: #fff;
+}
+.ft-hero .ft-btn-outline {
+  border-color: rgba(29, 21, 38, 0.28);
+  color: var(--ink);
+}
+.ft-hero .ft-btn-outline:hover {
+  background: rgba(29, 21, 38, 0.06);
 }
 
 /* Sections */
@@ -242,7 +257,7 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 10px 30px -24px rgba(61, 26, 85, 0.5);
+  box-shadow: 0 10px 30px -24px rgba(29, 21, 38, 0.5);
 }
 .ft-scatter li:nth-child(even) {
   margin-left: 28px;
@@ -279,7 +294,7 @@
   top: 28px;
   right: 28px;
   font: 500 12px/1 var(--mono);
-  color: rgba(61, 26, 85, 0.4);
+  color: #6f6596;
 }
 .ft-step-icon {
   color: var(--violet);
@@ -382,7 +397,7 @@
 }
 .ft-list-dark li::before {
   background-color: rgba(184, 150, 214, 0.22);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9c3ee' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc83d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 .ft-plans {
   list-style: none;

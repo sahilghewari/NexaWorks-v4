@@ -2,16 +2,16 @@
 
 .uc {
   --ink: #1d1526;
-  --ink-soft: #5d5368;
-  --paper: #fbf9fd;
-  --tint: #f4eff8;
-  --violet: #5b2a7a;
-  --violet-soft: #8b5fb0;
+  --ink-soft: #51457c;
+  --paper: #fffdf9;
+  --tint: #fff4da;
+  --violet: #5a2ee6;
+  --violet-soft: #7a4dff;
   --accent: #f0a58a;
-  --night: #140c1c;
+  --night: #1d1526;
   --mono: var(--font-technical), ui-monospace, Menlo, monospace;
   --tone: #f3f0f6;
-  --tone-ink: #5b2a7a;
+  --tone-ink: #5a35e0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-interface), Inter, system-ui, sans-serif;
@@ -237,7 +237,7 @@ a.uc-stage:hover .uc-flag {
   display: block;
   margin-top: 2px;
   font-size: 12px;
-  color: #77708a;
+  color: #675d8f;
 }
 .uc-flag-status {
   padding: 5px 10px;
@@ -291,7 +291,7 @@ a.uc-stage:hover .uc-flag {
   margin-top: 2px;
   font-weight: 400;
   font-size: 11.5px;
-  color: #77708a;
+  color: #675d8f;
 }
 .uc-flag-approve {
   display: inline-flex;
@@ -299,7 +299,7 @@ a.uc-stage:hover .uc-flag {
   gap: 4px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #5b47d6;
+  background: #5a35e0;
   color: #fff;
   font-size: 12px;
   font-weight: 600;

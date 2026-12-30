@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { ArrowUp, Check, MousePointer2, Sparkles } from "lucide-react";
+import Dot, { Walkers, type Who } from "@/components/dots/Dot";
 import "./outcomes.css";
 
 /**
  * Three outcomes under the hero: copy on one side, a small looping product demo on the other.
- * Each demo is a list of timed steps. It plays only while on screen, and visitors who prefer
+ * The agent dots act each demo out. Each demo is a list of timed steps. It plays only while on screen, and visitors who prefer
  * reduced motion see the finished frame. Sample data matches the product tour (Brightwell).
  */
 
@@ -43,6 +44,8 @@ const on = (show: boolean) => (show ? " is-in" : "");
 
 const QUESTION = "Which renewals are at risk?";
 const SOURCES = ["CRM", "Billing", "Support", "Email"];
+/** One dot per source: each jumps when its source has been checked. */
+const READERS: Who[] = ["champion", "renewal", "support", "watcher"];
 const AT_RISK = [
   { name: "Brightwell Logistics", why: "Champion left, usage down 38%", arr: "$186K" },
   { name: "Northgate Freight", why: "Renewal in 41 days, no owner reply", arr: "$142K" },
@@ -55,6 +58,13 @@ function AskDemo() {
   return (
     <div ref={ref} className="oc-stage" role="img" aria-label="Sample: Muster answers which renewals are at risk, with three accounts and its sources">
       <div className="oc-card oc-ask" aria-hidden="true">
+        <div className="oc-crew" data-dots>
+          {READERS.map((who, i) => (
+            <span key={who} className={step >= 3 + i ? "is-done" : step >= 2 ? "is-busy" : ""}>
+              <Dot who={who} />
+            </span>
+          ))}
+        </div>
         <p className="oc-bar">
           <Sparkles size={14} /> Ask Muster
         </p>
@@ -111,6 +121,13 @@ function TailDemo() {
   return (
     <div ref={ref} className="oc-stage" role="img" aria-label="Sample: Muster checks six small accounts, flags one and drafts a check-in that the CSM approves">
       <div className="oc-card oc-tail" aria-hidden="true">
+        <span
+          className="oc-runner"
+          data-dots
+          style={{ "--row": step >= 7 ? FLAGGED : Math.min(step, TAIL.length - 1) } as CSSProperties}
+        >
+          <Dot who={step >= 7 ? "champion" : "health"} key={step >= 7 ? "c" : "h"} className={step === 7 || step === 9 ? "is-jump" : ""} />
+        </span>
         <p className="oc-bar">
           Long tail accounts <span>{Math.min(step, TAIL.length)} of 6 checked</span>
         </p>
@@ -152,6 +169,8 @@ const SAVE = [
   { when: "Day 2", title: "CSM approved", note: "Leo edited one line and sent it", tone: "" },
   { when: "Day 5", title: "Renewal call booked", note: "One-page brief ready", tone: "ok" },
 ];
+/** Who handles each step of the save. */
+const GUIDES: Who[] = ["health", "champion", "promise", "renewal"];
 const SAVE_STEPS = [900, 1500, 1500, 1500, 1500, 4000] as const;
 
 function RenewalDemo() {
@@ -160,6 +179,9 @@ function RenewalDemo() {
   return (
     <div ref={ref} className="oc-stage" role="img" aria-label="Sample: a renewal at risk moves from risk found to a booked renewal call in five days">
       <div className="oc-card oc-save" aria-hidden="true">
+        <span className="oc-guide" data-dots style={{ "--row": Math.max(0, Math.min(step, SAVE.length) - 1) } as CSSProperties}>
+          <Dot who={GUIDES[Math.max(0, Math.min(step, SAVE.length) - 1)]} key={step} className={step === 5 ? "is-jump" : ""} />
+        </span>
         <div className="oc-save-head">
           <span>
             <strong>Brightwell Logistics</strong>
@@ -256,6 +278,13 @@ export default function Outcomes() {
           </div>
         ))}
       </div>
+      <Walkers
+        crew={[
+          { who: "watcher", from: 4, to: 26, every: 30, delay: 4 },
+          { who: "champion", from: 40, to: 60, every: 34, delay: 12 },
+          { who: "renewal", from: 72, to: 92, every: 28, delay: 20 },
+        ]}
+      />
     </section>
   );
 }

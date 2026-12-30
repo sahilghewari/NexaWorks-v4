@@ -1,14 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Check,
-  Clock3,
-  Hourglass,
-  Layers,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, Sparkles, X } from "lucide-react";
+import Dot, { Walkers, type Who } from "@/components/dots/Dot";
 import { CONNECTORS } from "./connector-logos";
 import { USE_CASES } from "@/data/use-cases";
 import "./home-sections.css";
@@ -44,24 +36,24 @@ export function LogoStrip() {
 
 /* ---------- 2. The problem ---------- */
 
-const PAINS = [
+const PAINS: { who: Who; title: string; body: string }[] = [
   {
-    Icon: Layers,
+    who: "watcher",
     title: "Every tool holds a piece",
     body: "The real story of an account is split across the CRM, billing, support, email and call notes.",
   },
   {
-    Icon: BadgeCheck,
+    who: "health",
     title: "Green scores hide risk",
     body: "A healthy score can sit on top of a champion who just left and usage that fell last week.",
   },
   {
-    Icon: Hourglass,
+    who: "renewal",
     title: "Churn shows up too late",
     body: "By the time the renewal call comes round, the customer has often already decided.",
   },
   {
-    Icon: Clock3,
+    who: "support",
     title: "Renewal prep eats the week",
     body: "CSMs spend hours digging through five tools before every QBR and renewal call.",
   },
@@ -69,7 +61,7 @@ const PAINS = [
 
 export function Problem() {
   return (
-    <section className="hs hs-problem" aria-labelledby="problem-title">
+    <section className="hs hs-problem t-coral" aria-labelledby="problem-title">
       <div className="hs-wrap hs-split">
         <header>
           <p className="hs-eyebrow">The problem</p>
@@ -79,10 +71,10 @@ export function Problem() {
           <p className="hs-lede">So risk hides in the gaps between tools, and shows up at the renewal call.</p>
         </header>
         <div className="hs-pains">
-          {PAINS.map(({ Icon, title, body }) => (
+          {PAINS.map(({ who, title, body }) => (
             <div key={title} className="hs-pain">
-              <span className="hs-icon">
-                <Icon size={18} />
+              <span className="hs-face" data-dots>
+                <Dot who={who} />
               </span>
               <h3>{title}</h3>
               <p>{body}</p>
@@ -90,6 +82,7 @@ export function Problem() {
           ))}
         </div>
       </div>
+      <Walkers crew={[{ who: "health", from: 4, to: 34, every: 32 }]} />
     </section>
   );
 }
@@ -98,7 +91,7 @@ export function Problem() {
 
 export function HowItWorks() {
   return (
-    <section className="hs hs-how" id="how" aria-labelledby="how-title">
+    <section className="hs hs-how t-green" id="how" aria-labelledby="how-title">
       <div className="hs-wrap">
         <header className="hs-center">
           <p className="hs-eyebrow">How it works</p>
@@ -124,6 +117,9 @@ export function HowItWorks() {
                 </div>
               ))}
             </div>
+            <span className="hs-perch" data-dots>
+              <Dot who="watcher" />
+            </span>
             <p className="hs-num">01</p>
             <h3>Watch every account</h3>
             <p>Muster reads your CRM, billing, support, email and calls, and flags what changed, with the evidence.</p>
@@ -141,6 +137,9 @@ export function HowItWorks() {
                 <Sparkles size={12} /> Why now: champion left, renewal in 38 days
               </p>
             </div>
+            <span className="hs-perch" data-dots>
+              <Dot who="champion" />
+            </span>
             <p className="hs-num">02</p>
             <h3>Draft the save</h3>
             <p>When an account slips, Muster explains why and drafts the next step: an email, a call plan or a task.</p>
@@ -162,17 +161,27 @@ export function HowItWorks() {
                 </span>
               </div>
             </div>
+            <span className="hs-perch" data-dots>
+              <Dot who="promise" />
+            </span>
             <p className="hs-num">03</p>
             <h3>Your CSM approves</h3>
             <p>Your CSM reads it, edits if needed, and says yes. This is the default workflow.</p>
           </li>
         </ol>
       </div>
+      <Walkers crew={[
+          { who: "watcher", from: 5, to: 28, every: 28, delay: 5 },
+          { who: "champion", from: 62, to: 88, every: 34, delay: 13 },
+        ]} />
     </section>
   );
 }
 
 /* ---------- 4. Guardrails ---------- */
+
+/** The three that shake their heads under the headline. */
+const NO: Who[] = ["watcher", "promise", "champion"];
 
 const NEVER = [
   "Enable auto-send by default",
@@ -194,6 +203,13 @@ export function Guardrails() {
           <p className="hs-lede">
             Your team keeps the relationships and the final say. These are the rules Muster works by.
           </p>
+          <div className="hs-no" data-dots>
+            {NO.map((w) => (
+              <span key={w}>
+                <Dot who={w} />
+              </span>
+            ))}
+          </div>
         </header>
         <ul className="hs-never">
           {NEVER.map((n) => (
@@ -206,11 +222,22 @@ export function Guardrails() {
           ))}
         </ul>
       </div>
+      <Walkers crew={[{ who: "renewal", from: 56, to: 88, every: 34, delay: 6 }]} />
     </section>
   );
 }
 
 /* ---------- 5. Use cases ---------- */
+
+const FACE: Record<string, Who> = {
+  "renewal-risk": "renewal",
+  "renewal-forecast": "watcher",
+  "champion-gone-quiet": "champion",
+  "declining-usage": "health",
+  "onboarding-stalled": "promise",
+  "failed-payments": "support",
+  "expansion-signals": "renewal",
+};
 
 const BLURB: Record<string, string> = {
   "renewal-risk": "Spot renewals slipping months early and draft the save.",
@@ -239,7 +266,10 @@ export function UseCasesStrip() {
         </header>
         <div className="hs-use-grid">
           {USE_CASES.map((u) => (
-            <Link key={u.slug} href={`/use-cases/${u.slug}`} className="hs-use">
+            <Link key={u.slug} href={`/use-cases/${u.slug}`} className="hs-use" data-who={FACE[u.slug]}>
+              <span className="hs-face" data-dots>
+                <Dot who={FACE[u.slug] ?? "watcher"} />
+              </span>
               <h3>{u.name}</h3>
               <p>{BLURB[u.slug] ?? ""}</p>
               <span className="hs-use-go">
@@ -249,6 +279,10 @@ export function UseCasesStrip() {
           ))}
         </div>
       </div>
+      <Walkers crew={[
+          { who: "promise", from: 8, to: 40, every: 36, delay: 4 },
+          { who: "renewal", from: 66, to: 90, size: 76, every: 30, delay: 11 },
+        ]} />
     </section>
   );
 }

@@ -9,22 +9,13 @@
   --screen-w: min(1100px, 100vw - 80px, (100svh - var(--head) - var(--tabs) - 56px) * 16 / 9);
   --frame-h: calc(var(--screen-w) * 9 / 16 + var(--bezel) + var(--tabs));
   position: relative;
-  background: var(--night);
-  color: #fff;
+  color: var(--ink);
   isolation: isolate;
 }
-.hv-sky {
-  position: absolute;
+.hv-team {
   inset: 0 0 auto;
   z-index: -1;
   height: 100svh;
-  pointer-events: none;
-}
-.hv-aurora {
-  position: absolute;
-  inset: 0;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
 }
 .hv-copy {
   display: flex;
@@ -40,7 +31,7 @@
 }
 .hv-copy h1 em {
   display: block;
-  color: var(--accent);
+  color: var(--pop);
 }
 .hv-track {
   --grow: 1;
@@ -59,6 +50,35 @@
   margin: 0 auto;
   scale: calc(0.92 + 0.08 * var(--grow));
   transform-origin: 50% 0;
+}
+/* Not enough room beside the headline: the team lines up on the frame's top edge instead. */
+@media (max-width: 1099px) {
+  .hv-team {
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+    position: relative;
+    height: auto;
+    order: 1;
+    margin: 30px 0 calc(-6px - 3vw);
+  }
+  .hv {
+    display: flex;
+    flex-direction: column;
+  }
+  .hv-track {
+    order: 2;
+    width: 100%;
+  }
+  .hv-team .df-i {
+    position: static;
+    width: clamp(44px, 12vw, 88px);
+    height: clamp(44px, 12vw, 88px);
+    margin: 0;
+  }
+  .hv .hv-track {
+    padding-top: 0;
+  }
 }
 @media (max-width: 767px) {
   .hv {
@@ -80,5 +100,70 @@
 @media (prefers-reduced-motion: reduce) {
   .hv-track > .ds {
     scale: none;
+  }
+}
+
+/* Dark version (hero-theme.ts): a night sky lit by the dots, each casting its own colour. */
+.mh .hv-dark {
+  --pop: #ffc83d;
+  --ink-soft: #cbc2de;
+  color: #fffdf9;
+  background: #1d1526;
+}
+.hv-dark .hv-team::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -30rem;
+  z-index: -1;
+  /* Sized to the first screen, with room below for the lowest glows to fade out. */
+  background:
+    radial-gradient(circle at 11% 27svh, rgba(122, 77, 255, 0.42), transparent 22rem),
+    radial-gradient(circle at 20% 54svh, rgba(255, 106, 69, 0.2), transparent 15rem),
+    radial-gradient(circle at 7% 74svh, rgba(20, 176, 113, 0.28), transparent 19rem),
+    radial-gradient(circle at 88% 25svh, rgba(255, 179, 31, 0.24), transparent 20rem),
+    radial-gradient(circle at 80% 51svh, rgba(47, 125, 255, 0.28), transparent 16rem),
+    radial-gradient(circle at 92% 73svh, rgba(242, 71, 143, 0.3), transparent 20rem);
+}
+.hv-dark .mh-btn-light {
+  background: #fffdf9;
+  color: #1d1526;
+}
+.hv-dark .mh-btn-light:hover {
+  background: #ffc83d;
+}
+.hv-dark .mh-btn-outline {
+  border-color: rgba(255, 253, 249, 0.34);
+  color: #fffdf9;
+}
+.hv-dark .mh-btn-outline:hover {
+  background: rgba(255, 253, 249, 0.1);
+}
+.hv-dark .mh-hero-note a {
+  color: #fffdf9;
+}
+.hv-dark .mh-backers {
+  background: rgba(255, 253, 249, 0.08);
+}
+.hv-dark .ds {
+  background: #32274a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 253, 249, 0.14),
+    0 0 120px -20px rgba(122, 77, 255, 0.55);
+}
+.hv-dark .d-kit {
+  fill: #fffdf9;
+}
+.hv-dark .d-kit-line {
+  stroke: #fffdf9;
+}
+.hv-dark .d-tick {
+  stroke: #1d1526;
+}
+@media (max-width: 1099px) {
+  .hv-dark .hv-team::before {
+    inset: -260px 0 -200px;
+    background:
+      radial-gradient(circle at 15% 50%, rgba(122, 77, 255, 0.4), transparent 16rem),
+      radial-gradient(circle at 85% 50%, rgba(242, 71, 143, 0.28), transparent 16rem);
   }
 }

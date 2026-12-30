@@ -27,8 +27,7 @@
 /* ---------- AI team ---------- */
 .ag {
   padding: 130px 0 110px;
-  background: var(--night);
-  color: #fff;
+  color: var(--ink);
   scroll-margin-top: 60px;
 }
 .ag header {
@@ -38,17 +37,14 @@
   align-items: end;
   margin-bottom: 64px;
 }
-.ag h2 {
-  color: #fff;
-}
 .ag h2 em {
-  color: var(--accent);
+  color: var(--pop);
 }
 .ag header p {
   margin: 0;
   font-size: 1.08rem;
   line-height: 1.6;
-  color: rgba(246, 239, 230, 0.76);
+  color: var(--ink-soft);
 }
 .ag-list {
   position: relative;
@@ -58,21 +54,20 @@
   list-style: none;
 }
 .ag-list > li {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(29, 21, 38, 0.14);
 }
 .ag-list > li:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(29, 21, 38, 0.14);
 }
 .ag-list button {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 19px 0;
+  padding: 11px 0;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--ink-soft);
   font: inherit;
   font-size: 1.45rem;
   letter-spacing: inherit;
@@ -82,10 +77,10 @@
 }
 .ag-list button:hover,
 .ag-list .is-open button {
-  color: #fff;
+  color: var(--ink);
 }
 .ag-list button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -93,15 +88,43 @@
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--accent);
+  color: var(--violet);
+}
+.ag-dot {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-left: -8px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+.ag-list button:hover .ag-dot,
+.ag-list .is-open .ag-dot {
+  transform: scale(1.18);
+}
+.ag-name {
+  flex: 1;
+}
+/* The agent whose turn it is looks out over its work. */
+.ag-star {
+  position: absolute;
+  right: 26px;
+  bottom: calc(100% - 26px);
+  width: 150px;
+  height: 150px;
+  animation: ag-up 0.6s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+}
+@keyframes ag-up {
+  from {
+    transform: translateY(70%) scale(0.7);
+  }
 }
 .ag-job {
-  margin: -6px 0 0;
-  padding-bottom: 22px;
+  margin: 0;
+  padding: 0 0 20px 56px;
   max-width: 34ch;
   font-size: 1.02rem;
   line-height: 1.55;
-  color: rgba(246, 239, 230, 0.76);
+  color: var(--ink-soft);
 }
 .ag-stage {
   position: absolute;
@@ -113,6 +136,7 @@
   border-radius: 32px;
 }
 .ag-card {
+  position: relative;
   width: 100%;
   max-width: 460px;
   padding: 30px;
@@ -122,7 +146,7 @@
   font-size: 15px;
   line-height: 1.5;
   box-shadow: 0 18px 44px -18px rgba(29, 21, 38, 0.24);
-  animation: ag-in 0.35s ease both;
+  animation: ag-in 0.35s ease backwards;
 }
 @keyframes ag-in {
   from {
@@ -169,7 +193,7 @@
   font-weight: 500;
 }
 .ag-found li + li {
-  background: #ece4f3;
+  background: #e3dafc;
   color: var(--violet);
 }
 .ag-card .ag-score {
@@ -218,7 +242,7 @@
   align-items: center;
   gap: 6px;
   padding: 9px 18px;
-  border: 1px solid rgba(61, 26, 85, 0.18);
+  border: 1px solid rgba(29, 21, 38, 0.18);
   border-radius: 99px;
   font-size: 14px;
   font-weight: 500;
@@ -250,7 +274,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #ece4f3;
+  background: #e3dafc;
   color: var(--violet);
   font-size: 13px;
   font-weight: 600;
@@ -258,7 +282,7 @@
 .ag-foot {
   margin: 36px 0 0;
   line-height: 1.6;
-  color: rgba(246, 239, 230, 0.76);
+  color: var(--ink-soft);
 }
 .ag-foot a,
 .pf a,
@@ -271,7 +295,7 @@
   text-underline-offset: 4px;
 }
 .ag-foot a {
-  color: #fff;
+  color: var(--ink);
 }
 
 /* ---------- proof ---------- */
@@ -291,7 +315,7 @@
 }
 .pf h2 em,
 .gs h2 em {
-  color: var(--violet);
+  color: var(--pop);
 }
 .pf p {
   margin: 22px 0 0;
@@ -321,17 +345,21 @@
   aspect-ratio: 1;
   border-radius: 50%;
 }
+/* The ones we caught have their eyes open. */
 .pf i.is-caught {
-  background: var(--violet);
+  background:
+    radial-gradient(circle at 34% 44%, #1d1526 0 8%, #fff 9% 18%, transparent 19%),
+    radial-gradient(circle at 66% 44%, #1d1526 0 8%, #fff 9% 18%, transparent 19%),
+    #7a4dff;
 }
 .pf i.is-missed {
   border: 2px solid var(--risk);
 }
 .pf i.is-false {
-  background: #e0a526;
+  background: #ffb31f;
 }
 .pf i.is-quiet {
-  background: #e4dbec;
+  background: #ece5da;
 }
 .pf figcaption ul {
   display: grid;
@@ -363,26 +391,24 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
-  margin: 60px 0 0;
+  margin: 110px 0 0;
   padding: 0;
   list-style: none;
 }
 .gs ol li {
   position: relative;
   padding-top: 26px;
-  border-top: 2px solid #ddd2e7;
+  border-top: 2px solid #eadfca;
 }
-.gs ol li::before {
-  content: "";
+.gs-dot {
+  display: block;
   position: absolute;
-  top: -8px;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--violet);
+  top: -61px;
+  left: -10px;
+  width: 74px;
+  height: 74px;
 }
-.gs ol span {
+.gs .gs-when {
   font-size: 15px;
   color: var(--violet);
 }
@@ -406,7 +432,7 @@
   margin-top: 56px;
   padding: 26px 32px;
   border-radius: 24px;
-  background: #ece4f3;
+  background: #ffe9b0;
 }
 .gs-price p {
   display: flex;
@@ -469,19 +495,21 @@
   .gs ol {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    margin-top: 40px;
+    margin: 48px 0 0 14px;
   }
   .gs ol li {
-    padding: 0 0 32px 30px;
+    padding: 0 0 36px 40px;
     border-top: 0;
-    border-left: 2px solid #ddd2e7;
+    border-left: 2px solid #eadfca;
   }
   .gs ol li:last-child {
     padding-bottom: 0;
   }
-  .gs ol li::before {
-    top: 4px;
-    left: -8px;
+  .gs-dot {
+    top: -14px;
+    left: -27px;
+    width: 52px;
+    height: 52px;
   }
   .gs-price {
     margin-top: 40px;
@@ -498,7 +526,15 @@
     font-size: 1.25rem;
   }
   .ag-stage {
-    padding: 14px;
+    padding: 78px 14px 14px;
+  }
+  .ag-star {
+    width: 100px;
+    height: 100px;
+    bottom: calc(100% - 17px);
+  }
+  .ag-job {
+    padding-left: 0;
   }
   .ag-card {
     padding: 20px;
@@ -508,7 +544,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ag-card {
+  .ag-card,
+  .ag-star {
     animation: none;
   }
 }

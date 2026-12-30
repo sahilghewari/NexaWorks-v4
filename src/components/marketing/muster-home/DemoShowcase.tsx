@@ -17,12 +17,12 @@ const DEMOS: Demo[] = [
     id: "save",
     label: "Save accounts at risk",
     film: {
-      src: "/video/muster-demo.mp4",
-      srcSmall: "/video/muster-demo-720.mp4",
-      poster: "/video/muster-demo-poster.webp",
-      length: 48.6,
+      src: "/video/muster-risk.mp4",
+      srcSmall: "/video/muster-risk-720.mp4",
+      poster: "/video/muster-risk-poster.webp",
+      length: 28.8,
       description:
-        "A 48 second demo: a customer's health score falls, Muster shows the proof, drafts the email, and a CSM approves it.",
+        "A 28 second cartoon: an orange dot stands on a wire holding up a customer's health score. Three warnings land like weights and the score sinks from 72 to 41. Muster shows the proof behind each one and drafts an email, a person approves it, and the dots knock the weights off until the score is back to 72.",
     },
   },
   {

@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { BOOK_DEMO_LINK } from "@/lib/booking";
+import Dot, { type Who } from "@/components/dots/Dot";
 import "./free-month.css";
+
+/** The team files out of the door, one after another, as it opens. */
+const OUT: Who[] = ["watcher", "champion", "support", "renewal"];
 
 /**
  * Closing call to action above the footer, in the style of steep.app's "Get started for free":
  * a calm headline with two actions on the left, and a line-drawn door on the right that swings
- * open as the section scrolls into view, letting out Muster's violet glow.
+ * open as the section scrolls into view, letting the agents walk out.
  */
 export default function FreeMonth() {
   const ref = useRef<HTMLElement>(null);
@@ -45,7 +49,7 @@ export default function FreeMonth() {
   }, []);
 
   return (
-    <section ref={ref} className="fm" aria-labelledby="fm-title">
+    <section ref={ref} className="fm t-pink" aria-labelledby="fm-title">
       <div className="fm-wrap">
         <div className="fm-copy">
           <h2 id="fm-title">Start your free month</h2>
@@ -76,6 +80,13 @@ export default function FreeMonth() {
           </div>
           <div className="fm-door">
             <span className="fm-handle" />
+          </div>
+          <div className="fm-team" data-dots>
+            {OUT.map((who, i) => (
+              <span key={who} style={{ "--n": i } as CSSProperties}>
+                <Dot who={who} />
+              </span>
+            ))}
           </div>
         </div>
       </div>

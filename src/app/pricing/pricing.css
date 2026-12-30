@@ -1,13 +1,13 @@
 /* Muster pricing page. Dark warm background, cream text, purple accent. Scoped to .pr. */
 .pr {
-  --pr-bg: #1f1919;
-  --pr-surface: #2a2222;
-  --pr-surface-2: #332a2a;
+  --pr-bg: #1d1526;
+  --pr-surface: #2a2036;
+  --pr-surface-2: #352a43;
   --pr-line: rgba(244, 241, 226, 0.12);
-  --pr-text: #f4f1e2;
+  --pr-text: #fffdf9;
   --pr-muted: rgba(244, 241, 226, 0.68);
-  --pr-violet: #5b2a7b;
-  --pr-violet-soft: #b896d6;
+  --pr-violet: #6d43f0;
+  --pr-violet-soft: #c6b4ff;
   background: var(--pr-bg);
   color: var(--pr-text);
   font-family: var(--font-interface), Inter, system-ui, sans-serif;
@@ -87,14 +87,14 @@
 }
 .pr-toggle button[aria-pressed="true"] {
   background: var(--pr-text);
-  color: #1f1919;
+  color: #1d1526;
 }
 .pr-toggle-save {
   font-size: 12px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(184, 150, 214, 0.2);
+  background: rgba(198, 180, 255, 0.2);
   color: var(--pr-violet-soft);
 }
 .pr-toggle button[aria-pressed="true"] .pr-toggle-save {
@@ -130,8 +130,8 @@
 }
 .pr-card.is-featured {
   border: 2px solid var(--pr-violet-soft);
-  background: linear-gradient(180deg, rgba(91, 42, 123, 0.35), var(--pr-surface) 46%);
-  box-shadow: 0 24px 60px -30px rgba(91, 42, 123, 0.9);
+  background: linear-gradient(180deg, rgba(109, 67, 240, 0.35), var(--pr-surface) 46%);
+  box-shadow: 0 24px 60px -30px rgba(109, 67, 240, 0.9);
 }
 .pr-badge {
   position: absolute;
@@ -258,7 +258,7 @@
   color: #fff;
 }
 .pr .pr-btn-primary:hover {
-  background: #6d3592;
+  background: #7f59f5;
   color: #fff;
 }
 .pr .pr-btn-secondary {
@@ -316,7 +316,7 @@
   background: var(--pr-surface-2);
 }
 .pr-table .is-featured {
-  background: rgba(91, 42, 123, 0.22);
+  background: rgba(109, 67, 240, 0.22);
 }
 .pr-table thead .is-featured {
   color: var(--pr-violet-soft);
@@ -329,7 +329,7 @@
   color: var(--pr-muted) !important;
 }
 .pr-table td.is-no {
-  color: rgba(244, 241, 226, 0.35);
+  color: rgba(255, 253, 249, 0.6);
 }
 
 /* Why it costs less */
@@ -338,7 +338,7 @@
   padding: 40px 32px;
   border-radius: 22px;
   border: 1px solid var(--pr-line);
-  background: radial-gradient(circle at 20% 0%, rgba(91, 42, 123, 0.4), transparent 60%), var(--pr-surface);
+  background: radial-gradient(circle at 20% 0%, rgba(109, 67, 240, 0.4), transparent 60%), var(--pr-surface);
   text-align: center;
 }
 .pr-why .pr-why-link {
@@ -426,7 +426,7 @@
   padding: 32px;
   border-radius: 22px;
   background: var(--pr-text);
-  color: #1f1919;
+  color: #1d1526;
 }
 .pr-signup-card :is(p, span, legend, label) {
   color: inherit;

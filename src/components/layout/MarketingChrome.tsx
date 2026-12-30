@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import DotLife from "@/components/dots/DotLife";
 
 // The ad landing pages supply its own focused navigation and footer.
 export default function MarketingChrome({
@@ -31,6 +32,7 @@ export default function MarketingChrome({
         >
           {children}
         </main>
+        <DotLife />
         <Footer enterprise={pathname === "/"} />
       </div>
     </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { HERO_THEME } from "@/components/marketing/muster-home/hero-theme";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -113,6 +114,7 @@ export default function Navbar({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(!enterprise);
+  const [overHero, setOverHero] = useState(enterprise && HERO_THEME === "dark");
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -134,7 +136,11 @@ export default function Navbar({
 
   useEffect(() => {
     if (!enterprise) return;
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const hero = document.querySelector(".hv-dark");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 76);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -183,12 +189,12 @@ export default function Navbar({
     };
   }, [isOpen]);
 
-  const dark = darkPage || (enterprise && !scrolled);
+  const dark = darkPage || overHero;
 
   return (
     <>
       <header
-        className={`mx-header ${enterprise ? "is-overlay" : ""} ${dark ? "is-dark" : "is-light"} ${darkPage && scrolled ? "is-dark-glass" : ""}`}
+        className={`mx-header ${enterprise ? "is-overlay" : ""} ${dark ? "is-dark" : "is-light"} ${enterprise && !dark && !scrolled ? "is-clear" : ""} ${dark && scrolled ? "is-dark-glass" : ""}`}
       >
         <div className="mx-header-inner">
           <Link href="/" aria-label="Muster AI home" className="mx-header-logo">
@@ -327,7 +333,7 @@ export default function Navbar({
             <Link
               href={TRIAL.href}
               className="flex h-14 items-center justify-center rounded-full text-base font-medium text-white"
-              style={{ backgroundColor: "#5B2A7A" }}
+              style={{ backgroundColor: "#1d1526" }}
               onClick={() => setIsOpen(false)}
             >
               {TRIAL.name}
@@ -335,7 +341,7 @@ export default function Navbar({
             <Link
               {...BOOK_DEMO_LINK}
               className="flex h-14 items-center justify-center rounded-full border text-base font-medium"
-              style={{ borderColor: "rgba(61,26,85,0.2)", color: "#3d1a55" }}
+              style={{ borderColor: "rgba(29,21,38,0.2)", color: "#1d1526" }}
               onClick={() => setIsOpen(false)}
             >
               Book a demo

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import SoftAurora from "./SoftAurora";
 import Backers from "./Backers";
 import DemoShowcase from "./DemoShowcase";
+import { HERO_THEME } from "./hero-theme";
+import { Floaters, type Floater } from "@/components/dots/Dot";
 import { BOOK_DEMO_LINK } from "@/lib/booking";
 import "./assemble-hero.css";
 import "./hero-video.css";
@@ -31,10 +32,18 @@ function Words({ text, from = 0 }: { text: string; from?: number }) {
   );
 }
 
+/** The team around the headline on wide screens. On small ones they sit on top of the demo frame. */
+const TEAM: Floater[] = [
+  { who: "watcher", x: 11, y: 27, size: 132 },
+  { who: "health", x: 20, y: 54, size: 96, delay: 3 },
+  { who: "champion", x: 7, y: 74, size: 112, delay: 5 },
+  { who: "support", x: 88, y: 25, size: 124, delay: 2 },
+  { who: "promise", x: 80, y: 51, size: 96, delay: 6 },
+  { who: "renewal", x: 92, y: 73, size: 116, delay: 4 },
+];
+
 export default function Hero() {
   const trackRef = useRef<HTMLDivElement>(null);
-  // Hovering or focusing "Start free trial" speeds the aurora and its colour shift up.
-  const [boost, setBoost] = useState(false);
 
   // --grow goes 0 to 1 as the frame travels from its first position to the middle of the screen.
   useEffect(() => {
@@ -62,25 +71,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hv" aria-labelledby="mh-hero-title">
-      <div className="hv-sky" aria-hidden="true">
-        <div className="mh-hero-glow" />
-        <SoftAurora
-          className="hv-aurora"
-          color1="#f0a58a"
-          color2="#9b5fd4"
-          spectrum={0.2}
-          colorSpeed={boost ? 3.2 : 0.6}
-          speed={boost ? 1.6 : 0.45}
-          scale={1.4}
-          brightness={0.85}
-          bandHeight={0.27}
-          bandSpread={0.95}
-          mouseInfluence={0.2}
-          clickPulse={false}
-          opacity={0.9}
-        />
-      </div>
+    <section className={`hv ${HERO_THEME === "dark" ? "hv-dark" : "t-yellow"}`} aria-labelledby="mh-hero-title">
+      <Floaters crew={TEAM} className="hv-team" />
 
       <div className="hv-copy">
         <div className="ah-rise" style={{ "--d": "0s" } as CSSProperties}>
@@ -100,10 +92,6 @@ export default function Hero() {
           <Link
             href="/free-trial"
             className="mh-btn mh-btn-light"
-            onMouseEnter={() => setBoost(true)}
-            onMouseLeave={() => setBoost(false)}
-            onFocus={() => setBoost(true)}
-            onBlur={() => setBoost(false)}
           >
             Start free trial
           </Link>

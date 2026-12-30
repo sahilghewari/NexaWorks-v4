@@ -21,7 +21,7 @@
   font-size: clamp(2.3rem, 4.6vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: #140c1c;
+  color: #1d1526;
 }
 .lg-updated {
   display: inline-block;
@@ -30,7 +30,7 @@
   border-radius: 999px;
   background: #f4f2f6;
   font: 500 12.5px/1 var(--font-interface), system-ui, sans-serif;
-  color: #6b6175;
+  color: #5d5286;
 }
 .lg-lead p,
 .lg-sec p {
@@ -40,13 +40,13 @@
 }
 .lg-lead strong,
 .lg-sec strong {
-  color: #140c1c;
+  color: #1d1526;
   font-weight: 600;
 }
 .lg-main a {
-  color: #5b2a7a;
+  color: #5a35e0;
   text-decoration: underline;
-  text-decoration-color: rgba(91, 42, 122, 0.3);
+  text-decoration-color: rgba(90, 53, 224, 0.3);
   text-underline-offset: 3px;
 }
 .lg-main a:hover {
@@ -65,7 +65,7 @@
   font-size: 1.75rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: #140c1c;
+  color: #1d1526;
 }
 .lg-clause {
   margin-top: 26px;
@@ -74,7 +74,7 @@
 .lg-clause h3 {
   margin: 0 0 10px;
   font: 600 16.5px/1.35 var(--font-interface), system-ui, sans-serif;
-  color: #140c1c;
+  color: #1d1526;
 }
 .lg-side {
   display: none;
@@ -97,7 +97,7 @@
   padding-bottom: 12px;
   border-bottom: 1px solid #ebe7ef;
   font: 600 14px/1 var(--font-interface), system-ui, sans-serif;
-  color: #140c1c;
+  color: #1d1526;
 }
 .lg-side nav {
   display: flex;
@@ -106,14 +106,14 @@
 .lg-side nav a {
   padding: 7px 0;
   font: 400 14.5px/1.3 var(--font-interface), system-ui, sans-serif;
-  color: #8a7f95;
+  color: #70659a;
   transition: color 0.15s ease;
 }
 .lg-side nav a:hover {
-  color: #5b2a7a;
+  color: #5a35e0;
 }
 .lg-side nav a[aria-current="page"] {
-  color: #140c1c;
+  color: #1d1526;
   font-weight: 500;
 }
 .lg-side-contact {
@@ -122,13 +122,13 @@
   border-radius: 12px;
   background: #f7f5f9;
   font: 400 13.5px/1.5 var(--font-interface), system-ui, sans-serif;
-  color: #6b6175;
+  color: #5d5286;
 }
 .lg-side-contact p {
   margin: 0 0 4px;
 }
 .lg-side-contact a {
-  color: #5b2a7a;
+  color: #5a35e0;
   font-weight: 500;
 }
 
@@ -183,10 +183,10 @@
   background: #f7f5f9;
   font-weight: 600;
   font-size: 13px;
-  color: #6b6175;
+  color: #5d5286;
 }
 .lg-table tbody th {
   font-weight: 600;
-  color: #140c1c;
+  color: #1d1526;
   white-space: nowrap;
 }

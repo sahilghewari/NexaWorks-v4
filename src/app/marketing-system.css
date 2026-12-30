@@ -1,19 +1,19 @@
 /* NexaWorks: liquid material, editorial typography, precise product surfaces. */
 .nw-designed-site {
-  --nw-canvas: #f8f8ff;
-  --nw-ink: #191a32;
-  --nw-ink-soft: #5e6178;
-  --nw-accent: #6555e8;
-  --nw-accent-hover: #5041c5;
+  --nw-canvas: #fffdf9;
+  --nw-ink: #1d1526;
+  --nw-ink-soft: #51457c;
+  --nw-accent: #5a35e0;
+  --nw-accent-hover: #4524bd;
   --nw-accent-glow: #b4a7ff;
   --nw-dark: #0f102a;
   --nw-dark-mid: #242441;
   --nw-dark-soft: #b8b8cd;
   --nw-amber: #875500;
-  --nw-line-light: #dcddeb;
+  --nw-line-light: #e9e2d6;
   --nw-line-dark: #3d3c60;
-  --nw-warm-100: #eeeffa;
-  --nw-warm-200: #e3e4f4;
+  --nw-warm-100: #fff4da;
+  --nw-warm-200: #f3e7cb;
   --nw-warm-300: #cccee2;
   --nw-warm-400: #b8b8cd;
   --nw-font-serif: var(--font-editorial), Georgia, serif;
@@ -83,7 +83,7 @@
   background: var(--nw-accent) !important;
 }
 .nw-designed-site .ed-site-header {
-  background: #f8f8ffdc !important;
+  background: #fffdf9dc !important;
   border-color: #d9dced70 !important;
 }
 .nw-designed-site .ed-wordmark {
@@ -131,11 +131,7 @@
   color: var(--glass-critical) !important;
 }
 .nw-designed-site .nw-inner > section:first-child {
-  background-image: linear-gradient(
-    120deg,
-    var(--glass-lavender),
-    #f8f8ff00 70%
-  );
+  background-image: linear-gradient(#ffe9b0, #fffdf900 520px);
   border-bottom: 1px solid var(--glass-line);
 }
 .nw-designed-site .nw-inner :is(h1, h2, h3) {
@@ -180,9 +176,8 @@
   --nw-line-dark: #dcddeb;
   position: relative;
   isolation: isolate;
-  overflow: clip;
-  color: var(--nw-ink);
-  background: linear-gradient(120deg, #f0edff, #f8f8ff 65%) !important;
+  color: #fffdf9;
+  background: #1d1526 !important;
   font-family: var(--nw-font-sans);
 }
 .nw-footer-art {

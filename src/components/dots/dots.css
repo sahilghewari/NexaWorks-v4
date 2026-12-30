@@ -1,0 +1,210 @@
+/* The agent dots (Dot.tsx). --lx and --ly are the cursor's pull on the eyes, set by DotLife.tsx. */
+
+.dot {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dot .d-look {
+  transform: translate(calc((var(--lx, 0) + var(--wx, 0)) * 1px), calc(var(--ly, 0) * 1px));
+  transition: transform 0.25s ease-out;
+}
+.dot .d-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: d-blink 5.2s infinite;
+}
+.dot-health .d-lid {
+  animation-delay: -1.3s;
+}
+.dot-champion .d-lid {
+  animation-delay: -2.7s;
+}
+.dot-support .d-lid {
+  animation-delay: -3.8s;
+}
+.dot-renewal .d-lid {
+  animation-delay: -4.4s;
+}
+@keyframes d-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.dot .d-spin {
+  transform-origin: 100px 100px;
+  animation: d-spin 9s linear infinite;
+}
+@keyframes d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dot .d-buddy {
+  animation: d-buddy 1.6s ease-in-out infinite alternate;
+}
+@keyframes d-buddy {
+  to {
+    transform: translate(3px, -9px);
+  }
+}
+
+/* ---------- walkers: along the floor of a section ---------- */
+.dw {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.dw-i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  /* The drawing has air under it: sink it so the dot stands on the edge. */
+  margin-bottom: calc(var(--s) * -0.165);
+  transform: translateX(calc((100cqw - var(--s)) * var(--a) / 100));
+  animation:
+    dw-walk var(--t) ease-in-out var(--dl) infinite,
+    dw-face var(--t) linear var(--dl) infinite;
+}
+.dw-i:has(.dot-renewal) {
+  margin-bottom: calc(var(--s) * -0.1);
+}
+@keyframes dw-walk {
+  0%,
+  8% {
+    transform: translateX(calc((100cqw - var(--s)) * var(--a) / 100));
+  }
+  44%,
+  58% {
+    transform: translateX(calc((100cqw - var(--s)) * var(--b) / 100));
+  }
+  94%,
+  100% {
+    transform: translateX(calc((100cqw - var(--s)) * var(--a) / 100));
+  }
+}
+/* Eyes lead the way, and steps are bigger while walking than while standing. */
+@keyframes dw-face {
+  0%,
+  5% {
+    --wx: 0;
+    --hop: 0.03;
+  }
+  10%,
+  40% {
+    --wx: 8;
+    --hop: 0.13;
+  }
+  46%,
+  54% {
+    --wx: 0;
+    --hop: 0.03;
+  }
+  60%,
+  90% {
+    --wx: -8;
+    --hop: 0.13;
+  }
+  96%,
+  100% {
+    --wx: 0;
+    --hop: 0.03;
+  }
+}
+.dw-hop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 84%;
+  animation: dw-hop 0.42s cubic-bezier(0.3, 0, 0.6, 1) infinite alternate;
+  pointer-events: auto;
+}
+@keyframes dw-hop {
+  from {
+    transform: scale(1.04, 0.96);
+  }
+  to {
+    transform: translateY(calc(var(--s) * var(--hop, 0.03) * -1)) scale(0.98, 1.02);
+  }
+}
+
+/* ---------- floaters: around a headline ---------- */
+.df {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.df-i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  animation: df-drift 7s ease-in-out var(--dl) infinite alternate;
+}
+.df-i .dot {
+  pointer-events: auto;
+}
+@keyframes df-drift {
+  0% {
+    transform: translate(-8px, 10px) rotate(-5deg);
+  }
+  50% {
+    transform: translate(10px, -4px) rotate(3deg);
+  }
+  100% {
+    transform: translate(-4px, -16px) rotate(6deg);
+  }
+}
+
+/* A tapped dot jumps. */
+.dot.is-jump {
+  animation: d-jump 0.7s cubic-bezier(0.3, 0, 0.4, 1);
+}
+@keyframes d-jump {
+  15% {
+    transform: scale(1.12, 0.84);
+  }
+  50% {
+    transform: translateY(-55%) rotate(180deg);
+  }
+  85% {
+    transform: rotate(360deg) scale(1.1, 0.88);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Nothing off screen keeps moving (DotLife.tsx sets data-off). */
+[data-dots][data-off],
+[data-dots][data-off] * {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .dw-i {
+    --s: 52px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-i,
+  .dw-hop,
+  .df-i,
+  .dot,
+  .dot * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

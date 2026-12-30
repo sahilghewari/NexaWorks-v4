@@ -57,7 +57,7 @@
   font: 500 12px/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a59db0;
+  color: #6f6596;
 }
 .cp-vs-label {
   margin: 20px 0 8px;
@@ -167,7 +167,7 @@
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a59db0;
+  color: #6f6596;
 }
 .cp-card-name {
   margin-left: 4px;
@@ -362,7 +362,7 @@
   font: 500 10px/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #a59db0;
+  color: #6f6596;
 }
 
 /* ---------- responsive ---------- */

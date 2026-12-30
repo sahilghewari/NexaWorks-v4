@@ -10,10 +10,10 @@
   --copy: 1;
   --swap: 0;
   --app-ink: #1d1526;
-  --app-muted: #77708a;
+  --app-muted: #675d8f;
   --app-line: #ebe7f0;
   --app-soft: #f6f3f9;
-  --app-primary: #5b47d6;
+  --app-primary: #5a35e0;
   --app-accent: #eeebfc;
   --app-accent-fg: #3f2fa8;
   --c-risk: #c4513a;
@@ -21,8 +21,8 @@
   --c-ok: #3f8f6b;
   position: relative;
   height: 330vh;
-  background: var(--night);
-  color: #fff;
+  background: #cfe0ff;
+  color: var(--ink);
 }
 .ah-stage {
   position: sticky;
@@ -66,7 +66,7 @@
 }
 .ah-copy h2 em {
   display: block;
-  color: var(--accent);
+  color: #1f63ee;
 }
 
 /* ---------- frame (final size and place of the app) ---------- */
@@ -101,7 +101,7 @@
     radial-gradient(50% 60% at 100% 100%, rgba(252, 222, 204, 0.45), transparent 60%),
     #f9f7f3;
   box-shadow:
-    0 60px 160px -50px rgba(91, 42, 122, 0.75),
+    0 60px 160px -50px rgba(90, 53, 224, 0.75),
     0 0 0 1px rgba(255, 255, 255, 0.14);
   transform-origin: 50% 0;
   transform: translateY(calc(58vh * (1 - var(--app)))) scale(calc(0.82 + 0.18 * var(--app)));
@@ -225,7 +225,7 @@
   font: 500 0.72em/1.2 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8b5fb0;
+  color: #7a4dff;
 }
 .ah-app small,
 .ah-card small {
@@ -584,7 +584,7 @@
   overflow: hidden;
 }
 .ah-ph {
-  color: #a59db0;
+  color: #6f6596;
 }
 .ah:not([data-typing="empty"]) .ah-ph {
   display: none;
@@ -683,7 +683,7 @@
 .ah-bars span {
   flex: 1;
   border-radius: 0.3em 0.3em 0 0;
-  background: linear-gradient(to top, #8b5fb0, #cdb2e6);
+  background: linear-gradient(to top, #7a4dff, #cdb2e6);
 }
 
 /* draft */

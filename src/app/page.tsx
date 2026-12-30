@@ -10,6 +10,7 @@ import SmoothScroll from "@/components/marketing/muster-home/SmoothScroll";
 import FreeMonth from "@/components/marketing/muster-home/FreeMonth";
 import ProductTour from "@/components/marketing/muster-home/ProductTour";
 import Connectors from "@/components/marketing/muster-home/Connectors";
+import { Walkers } from "@/components/dots/Dot";
 import Faq from "@/components/marketing/muster-home/Faq";
 import "./signal-surfaces.css";
 import "./muster-home.css";
@@ -46,12 +47,18 @@ export default function Home() {
           </header>
         </div>
         <ProductTour />
+        <Walkers
+          crew={[
+            { who: "champion", from: 3, to: 20, every: 26, delay: 6 },
+            { who: "health", from: 72, to: 90, every: 30, delay: 14 },
+          ]}
+        />
       </section>
 
       <Guardrails />
       <UseCasesStrip />
 
-      <section className="mh-section mh-section-tint" id="integrations" aria-labelledby="int-title">
+      <section className="mh-section t-yellow" id="integrations" aria-labelledby="int-title">
         <div className="mh-wrap">
           <header className="mh-head">
             <p className="mh-eyebrow">Integrations</p>
@@ -62,11 +69,17 @@ export default function Home() {
           </header>
         </div>
         <Connectors />
+        <Walkers
+          crew={[
+            { who: "promise", from: 6, to: 30, every: 30, delay: 3 },
+            { who: "support", from: 60, to: 88, every: 36, delay: 15 },
+          ]}
+        />
       </section>
 
       <GetStarted />
 
-      <section className="mh-section" id="faq" aria-labelledby="faq-title">
+      <section className="mh-section t-violet" id="faq" aria-labelledby="faq-title">
         <div className="mh-wrap mh-faq-layout">
           <header className="mh-head mh-head-left">
             <p className="mh-eyebrow">FAQ</p>
@@ -76,6 +89,7 @@ export default function Home() {
           </header>
           <Faq />
         </div>
+        <Walkers crew={[{ who: "watcher", from: 5, to: 30, every: 30, delay: 8 }]} />
       </section>
 
       <FreeMonth />
